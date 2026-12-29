@@ -1,0 +1,13 @@
+Đặt ảnh vào thư mục này với đúng tên file để trang tự hiển thị (không cần sửa mã):
+
+logo.png     - Logo trung tâm (ảnh vuông, nên nền trong suốt, khoảng 256x256)
+banner.jpg   - Ảnh banner trang chủ (ảnh ngang tỉ lệ 3:1, ví dụ 1500x500)
+anh1.jpg     - Ảnh hoạt động 1 (tỉ lệ 4:3, ví dụ 1200x900)
+anh2.jpg     - Ảnh hoạt động 2
+anh3.jpg     - Ảnh hoạt động 3
+anh4.jpg     - Ảnh hoạt động 4
+
+Chú thích ảnh sửa trong index.html, mục CONFIG > ANH_TRANG_CHU.
+Khi dùng chính thức, đổi HIEN_O_ANH_TRONG thành false để ẩn các ô chưa có ảnh.
+Nên nén ảnh dưới 300 KB mỗi ảnh để học viên tải nhanh trên điện thoại.
+Lưu ý: chỉ dùng ảnh học viên khi đã được sự đồng ý của học viên/gia đình.
