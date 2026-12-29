@@ -44,12 +44,15 @@ function doPost(e) {
     }
 
     // ----- Chức năng quản trị -----
-    if (['TraLoi', 'accounts', 'saveAccounts', 'deleteAccount'].indexOf(type) >= 0) {
+    if (['TraLoi', 'accounts', 'saveAccounts', 'deleteAccount', 'saveContent', 'deleteContent'].indexOf(type) >= 0) {
       if (!isAdmin(body.user, body.token)) return out({ ok: false, error: 'Phiên quản trị không hợp lệ, hãy đăng nhập lại' });
       if (type === 'TraLoi') return out(answerQuestion(String(body.id || ''), String(body.text || '')));
       if (type === 'accounts') return out({ ok: true, data: readAccounts() });
       if (type === 'saveAccounts') { saveAccounts(body.rows || []); return out({ ok: true, data: readAccounts() }); }
       if (type === 'deleteAccount') { deleteAccount(norm(body.ma)); return out({ ok: true, data: readAccounts() }); }
+      const ad = ADMINS.filter(a => a.user === String(body.user))[0];
+      if (type === 'saveContent') return out(saveContent(String(body.key || ''), body.value, ad ? ad.ten : body.user));
+      if (type === 'deleteContent') return out(deleteContent(String(body.key || '')));
     }
 
     // ----- Ghi dữ liệu học tập (cần đăng nhập) -----
@@ -80,6 +83,7 @@ function doGet(e) {
         .map(r => ({ ChuDe: r.ChuDe, CauHoi: r.CauHoi, TraLoi: r.TraLoi, ThoiGianTraLoi: r.ThoiGianTraLoi }));
       return out({ ok: true, data: rows });
     }
+    if (p.action === 'content') return out({ ok: true, data: readContent() });
     if (p.action === 'all') {
       if (!isAdmin(p.user, p.token)) return out({ ok: false, error: 'Phiên quản trị không hợp lệ, hãy đăng nhập lại' });
       const data = {};
@@ -169,6 +173,61 @@ function studentData(ma) {
     data[t] = readSheet(t).filter(r => norm(r.MaHV) === ma);
   });
   return data;
+}
+
+/* ---------- Nội dung đăng tải (ngân hàng câu hỏi, bài học) ---------- */
+const CONTENT_SHEET = 'NoiDung';
+const CONTENT_KEY = /^(SURVEY_HT|SURVEY_TH|TEST|QUIZ_[1-9]|LESSON_[1-9])$/;
+function contentSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(CONTENT_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(CONTENT_SHEET);
+    sh.getRange(1, 1, 1, 4).setValues([['Khoa', 'GiaTri', 'CapNhat', 'NguoiSua']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.getRange('A:D').setNumberFormat('@');
+  }
+  return sh;
+}
+function readContent() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONTENT_SHEET);
+  const out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues().forEach(r => {
+    const k = String(r[0]).trim(); if (!CONTENT_KEY.test(k)) return;
+    try { out[k] = { value: JSON.parse(String(r[1])), CapNhat: String(r[2]), NguoiSua: String(r[3]) }; } catch (e) { }
+  });
+  return out;
+}
+function saveContent(key, value, who) {
+  if (!CONTENT_KEY.test(key)) return { ok: false, error: 'Mục nội dung không hợp lệ' };
+  const str = JSON.stringify(value);
+  if (!str || str.length > 48000) return { ok: false, error: 'Nội dung quá dài (tối đa khoảng 48.000 kí tự cho một mục). Hãy rút gọn hoặc tách bớt.' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = contentSheet();
+    const n = sh.getLastRow() - 1;
+    const keys = n > 0 ? sh.getRange(2, 1, n, 1).getValues().map(r => String(r[0]).trim()) : [];
+    const i = keys.indexOf(key);
+    const row = i >= 0 ? i + 2 : sh.getLastRow() + 1;
+    const rng = sh.getRange(row, 1, 1, 4);
+    rng.setNumberFormat('@');
+    rng.setValues([[key, str, new Date().toISOString(), String(who || '')]]);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function deleteContent(key) {
+  if (!CONTENT_KEY.test(key)) return { ok: false, error: 'Mục nội dung không hợp lệ' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = contentSheet();
+    const n = sh.getLastRow() - 1;
+    if (n > 0) {
+      const keys = sh.getRange(2, 1, n, 1).getValues().map(r => String(r[0]).trim());
+      for (let i = keys.length - 1; i >= 0; i--) if (keys[i] === key) sh.deleteRow(i + 2);
+    }
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
 
 /* ---------- Ghi / đọc dữ liệu ---------- */

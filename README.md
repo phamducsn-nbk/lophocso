@@ -28,6 +28,8 @@ Lớp đối chứng chỉ làm khảo sát và kiểm tra đầu/cuối để s
 - Bảng học viên (tô màu học viên cần hỗ trợ)
 - **Kết quả thực nghiệm tự động:** trung bình, độ lệch chuẩn, t-test độc lập (kiểm chứng tương đương trước tác động, so sánh sau tác động), t-test phụ thuộc (trước – sau), mức ảnh hưởng SMD; tính cho kiến thức, hứng thú và tự học; điểm trung bình từng câu khảo sát
 - Xem sản phẩm, nhật kí, ý kiến học viên; trả lời câu hỏi ẩn danh
+- **Ngân hàng câu hỏi:** đăng tải, sửa bộ khảo sát hứng thú (HT), tự học (TH), bài kiểm tra đầu vào/cuối chủ đề và kiểm tra nhanh của 6 bài; dán cả bộ từ Word hoặc Excel; xem trước; khôi phục bộ mặc định; in toàn bộ ngân hàng câu hỏi (kèm đáp án) làm phụ lục
+- **Nội dung bài học:** sửa tên bài, chủ đề sức khỏe, câu hỏi khởi động, mục tiêu, học liệu 3 mức, link video từng mức, tài liệu thêm, bảng nhiệm vụ của từng bài
 - **Quản lý tài khoản học viên:** thêm từng tài khoản, dán cả danh sách từ Excel, tự tạo mật khẩu ngẫu nhiên, cấp lại mật khẩu, xóa, tải danh sách để in phát cho học viên
 - Xuất CSV từng bảng và bảng tổng hợp để đưa vào phụ lục sáng kiến
 
@@ -84,6 +86,27 @@ Mở `index.html`, sửa phần `CONFIG` ở đầu thẻ `<script>`:
 - Mật khẩu được lưu dạng chữ thường trong trang tính `TaiKhoan` để giáo viên tra cứu, phát lại; không chia sẻ file Google Sheets cho người khác.
 - Nội dung sức khỏe sinh sản nên được cán bộ y tế xem lại trước khi triển khai.
 
+## Đăng tải câu hỏi và nội dung bài học
+
+Thực hiện ở trang quản trị, thẻ **Ngân hàng câu hỏi** và **Nội dung bài học**. Nội dung lưu trong trang tính `NoiDung` của Google Sheets; học viên mở lại trang sẽ nhận bản mới nhất. Mục nào chưa đăng tải sẽ dùng nội dung mặc định có sẵn.
+
+**Mẫu dán câu trắc nghiệm từ Word:**
+```
+Câu 1. Bào quan tổng hợp protein là
+*A. Ribosome
+B. Lysosome
+C. Không bào
+D. Trung thể
+Giải thích: Ribosome lắp ráp amino acid thành protein.
+```
+Đánh dấu đáp án đúng bằng `*` trước chữ cái, hoặc thêm `(đúng)` cuối phương án, hoặc dòng `Đáp án: A`.
+
+**Mẫu dán từ Excel** (7 cột): `Câu hỏi | A | B | C | D | Đáp án | Giải thích`.
+
+**Khảo sát Likert:** mỗi dòng một câu.
+
+Lưu ý: bộ khảo sát và bài kiểm tra đầu vào dùng chung cho đầu kì và cuối kì. Khi đã có học viên làm bài, trang sẽ cảnh báo; chỉ nên sửa lỗi chính tả để số liệu trước – sau còn so sánh được.
+
 ## Cấu trúc dữ liệu chính
 | Trang tính | Nội dung |
 |---|---|
@@ -96,3 +119,5 @@ Mở `index.html`, sửa phần `CONFIG` ở đầu thẻ `<script>`:
 | NhatKy | Mục tiêu, điều đã học, khó khăn, tự đánh giá 1–5, kế hoạch |
 | HoiDap | Chủ đề, câu hỏi (ẩn danh), câu trả lời |
 | HoatDong | Lượt xem học liệu theo bài và mức |
+| NoiDung | Nội dung đăng tải từ trang quản trị (ngân hàng câu hỏi, bài học), dạng JSON — không sửa tay |
+| TaiKhoan | Tài khoản học viên: MaHV, MatKhau, HoTen, Lop |
