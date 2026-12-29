@@ -1,6 +1,6 @@
 # LỚP HỌC SỐ - SINH HỌC TẾ BÀO VÀ SKSS
 
-Trang web dạy học cá nhân hóa chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe vị thành niên, dùng cho học viên Trung tâm GDNN–GDTX KV3, Phân hiệu 5.
+Trang web dạy học cá nhân hóa chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản (SKSS) vị thành niên, dùng cho học viên Trung tâm GDNN–GDTX KV3, Phân hiệu 5.
 
 - `index.html`: toàn bộ trang web (học viên + bảng điều khiển giáo viên), chạy trên GitHub Pages.
 - `Code.gs`: mã Google Apps Script, lưu dữ liệu và tài khoản vào Google Sheets (miễn phí).
@@ -12,12 +12,12 @@ Trang web dạy học cá nhân hóa chủ đề "Sinh học tế bào" gắn v�
 1. Khảo sát đầu kì: hứng thú học tập (8 câu) và năng lực tự học (10 câu), thang Likert 1–5.
 2. Kiểm tra và chẩn đoán đầu vào: 15 câu trắc nghiệm, khảo sát phong cách học, thiết bị, thời gian tự học, chủ đề sức khỏe quan tâm. Hệ thống tự xếp mức **Nền tảng / Vận dụng / Mở rộng**.
 3. Lộ trình 6 bài (chỉ lớp thực nghiệm). Mỗi bài gồm:
-   - Khởi động bằng câu hỏi sức khỏe vị thành niên
+   - Khởi động bằng câu hỏi về sức khỏe sinh sản
    - Học liệu theo 3 mức (có thể chèn video)
    - Kiểm tra nhanh 5 câu, tự chấm, **tự điều chỉnh mức** theo kết quả
    - Bảng lựa chọn 6 nhiệm vụ và nộp sản phẩm bằng link
    - Nhật kí tự học
-4. Hỏi đáp sức khỏe vị thành niên **ẩn danh**.
+4. Hỏi đáp sức khỏe sinh sản **ẩn danh**.
 5. Hồ sơ học tập cá nhân.
 6. Kiểm tra cuối chủ đề (cùng 15 câu, đảo thứ tự) và khảo sát cuối kì.
 

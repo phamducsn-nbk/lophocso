@@ -181,7 +181,7 @@ const CONFIG = {
     BANNER: { src: 'images/banner.jpg', chuthich: '' },
     THU_VIEN: [
       { src: 'images/anh1.jpg', chuthich: 'Học viên học tập trên lớp học số' },
-      { src: 'images/anh2.jpg', chuthich: 'Sản phẩm tuyên truyền sức khỏe vị thành niên' },
+      { src: 'images/anh2.jpg', chuthich: 'Sản phẩm tuyên truyền sức khỏe sinh sản' },
       { src: 'images/anh3.jpg', chuthich: 'Thực hành, thí nghiệm tế bào' },
       { src: 'images/anh4.jpg', chuthich: 'Hoạt động tư vấn sức khỏe sinh sản' }
     ]
@@ -221,7 +221,7 @@ const CONFIG = {
    ===================================================================== */
 const LEVELS = {
   nen:     { ten: 'Nền tảng', mota: 'Nắm chắc kiến thức cốt lõi' },
-  vandung: { ten: 'Vận dụng', mota: 'Giải thích hiện tượng sức khỏe bằng kiến thức tế bào' },
+  vandung: { ten: 'Vận dụng', mota: 'Giải thích các vấn đề sức khỏe sinh sản bằng kiến thức tế bào' },
   morong:  { ten: 'Mở rộng',  mota: 'Tìm tòi, sáng tạo, tuyên truyền' }
 };
 const LV = ['nen', 'vandung', 'morong'];
@@ -235,204 +235,207 @@ const TEST = [
   { q: 'Tế bào nhân sơ khác tế bào nhân thực chủ yếu ở điểm', a: ['Chưa có màng nhân', 'Không có màng sinh chất', 'Không có ribosome', 'Không có vật chất di truyền'], c: 0 },
   { q: 'Bào quan thực hiện hô hấp tế bào, tạo ra nhiều ATP nhất là', a: ['Ti thể', 'Lục lạp', 'Bộ máy Golgi', 'Lysosome'], c: 0 },
   { q: 'Bào quan chứa enzyme phân giải, được ví như "hệ tiêu hóa" của tế bào là', a: ['Lysosome', 'Ribosome', 'Trung thể', 'Không bào'], c: 0 },
-  { q: 'Ở tế bào gan, bào quan tham gia khử độc rượu, thuốc là', a: ['Lưới nội chất trơn', 'Lưới nội chất hạt', 'Ribosome', 'Lục lạp'], c: 0 },
+  { q: 'Hormone sinh dục estrogen và testosterone có bản chất là', a: ['Lipid (steroid)', 'Protein', 'Carbohydrate', 'Nucleic acid'], c: 0 },
   { q: 'Sự di chuyển của chất từ nơi có nồng độ cao đến nơi có nồng độ thấp, không tiêu tốn năng lượng, gọi là', a: ['Vận chuyển thụ động', 'Vận chuyển chủ động', 'Nhập bào', 'Xuất bào'], c: 0 },
-  { q: 'Nicotine trong khói thuốc đi vào máu rất nhanh qua phổi vì', a: ['Phân tử nhỏ, tan trong lipid nên khuếch tán nhanh qua màng', 'Được tế bào phổi bơm chủ động bằng ATP', 'Được tế bào phổi nhập bào', 'Cần kháng thể vận chuyển'], c: 0 },
+  { q: 'HIV xâm nhập được vào tế bào lympho T là nhờ gắn vào', a: ['Thụ thể (protein) trên màng tế bào', 'Lục lạp của tế bào', 'Thành cellulose của tế bào', 'Ribosome của tế bào'], c: 0 },
   { q: 'Sự kiện quan trọng nhất ở pha S của kì trung gian là', a: ['ADN và nhiễm sắc thể nhân đôi', 'Nhiễm sắc thể co xoắn cực đại', 'Tế bào chất phân chia', 'Màng nhân xuất hiện trở lại'], c: 0 },
   { q: 'Từ 1 tế bào 2n, qua một lần nguyên phân tạo ra', a: ['2 tế bào con 2n', '4 tế bào con n', '2 tế bào con n', '4 tế bào con 2n'], c: 0 },
-  { q: 'Ung thư là hậu quả của hiện tượng', a: ['Tế bào phân chia mất kiểm soát', 'Tế bào ngừng phân chia', 'Tế bào bị mất nước', 'Tế bào không hô hấp'], c: 0 },
+  { q: 'Một số chủng virus HPV có thể gây ung thư cổ tử cung vì chúng làm tế bào', a: ['Phân chia mất kiểm soát', 'Ngừng phân chia', 'Bị mất nước', 'Không hô hấp được'], c: 0 },
   { q: 'Giảm phân xảy ra ở loại tế bào nào?', a: ['Tế bào sinh dục chín (tạo giao tử)', 'Tế bào da', 'Tế bào gan', 'Tế bào hồng cầu'], c: 0 },
   { q: 'Sự thụ tinh giữa tinh trùng (n) và trứng (n) tạo ra', a: ['Hợp tử 2n', 'Hợp tử n', 'Hợp tử 4n', 'Giao tử 2n'], c: 0 }
 ];
 
 const LESSONS = [
 {
-  id: 1, ten: 'Thành phần hóa học của tế bào', skvtn: 'Dinh dưỡng tuổi dậy thì',
-  hook: 'Vì sao tuổi dậy thì cần đủ protein, sắt và canxi? Cốc trà sữa mỗi ngày "đi" vào tế bào của em như thế nào?',
-  muctieu: ['Nêu được các nguyên tố và hợp chất chính cấu tạo nên tế bào', 'Trình bày được vai trò của nước, carbohydrate, lipid, protein, nucleic acid', 'Vận dụng giải thích nhu cầu dinh dưỡng ở tuổi vị thành niên'],
+  id: 1, ten: 'Thành phần hóa học của tế bào', skvtn: 'Dinh dưỡng và hormone sinh dục tuổi dậy thì',
+  hook: 'Những thay đổi của cơ thể ở tuổi dậy thì do hormone sinh dục điều khiển. Các hormone này được tạo từ chất gì? Vì sao bạn nữ dễ bị thiếu máu khi đã có kinh nguyệt?',
+  muctieu: ['Nêu được các nguyên tố và hợp chất chính cấu tạo nên tế bào', 'Trình bày được vai trò của nước, carbohydrate, lipid, protein, nucleic acid', 'Vận dụng giải thích vai trò của lipid (hormone sinh dục), sắt, acid folic, kẽm đối với sức khỏe sinh sản tuổi vị thành niên'],
   noidung: {
     nen: [
       'Tế bào được cấu tạo từ các nguyên tố hóa học. Các nguyên tố <b>C, H, O, N</b> chiếm phần lớn khối lượng cơ thể. <b>Carbon</b> là "bộ khung" của các phân tử hữu cơ.',
       '<b>Nước</b> chiếm tỉ lệ lớn nhất trong tế bào: là dung môi, là môi trường của các phản ứng và giúp điều hòa nhiệt độ.',
       '<b>Carbohydrate</b> (glucose, tinh bột, glycogen): nguồn năng lượng chính.',
-      '<b>Lipid</b>: dự trữ năng lượng, phospholipid cấu tạo màng tế bào, một số hormone có bản chất lipid (steroid).',
+      '<b>Lipid</b>: dự trữ năng lượng, phospholipid cấu tạo màng tế bào. <b>Hormone sinh dục</b> estrogen (chủ yếu ở nữ) và testosterone (chủ yếu ở nam) là lipid loại steroid, được tạo từ cholesterol.',
       '<b>Protein</b> (cấu tạo từ amino acid): làm enzyme, kháng thể, hormone, cấu tạo cơ, da, tóc.',
-      '<b>Nucleic acid</b> (ADN, ARN): mang và truyền đạt thông tin di truyền.',
-      '<b>Liên hệ:</b> Tuổi dậy thì, tế bào phân chia và lớn lên rất nhanh nên cần đủ protein (thịt, cá, trứng, sữa, đậu), sắt, canxi và nước.'
+      '<b>Nucleic acid</b> (ADN, ARN): mang và truyền đạt thông tin di truyền từ bố mẹ sang con.',
+      '<b>Liên hệ:</b> ở tuổi dậy thì, hormone sinh dục tăng lên làm cơ quan sinh dục phát triển, xuất hiện kinh nguyệt ở nữ và xuất tinh ở nam. Cơ thể cần đủ protein, lipid, vitamin và khoáng chất cho giai đoạn này.'
     ],
     vandung: [
-      '<b>Đọc nhãn dinh dưỡng:</b> đồ uống có đường chứa nhiều carbohydrate. Đường dư thừa lâu ngày được chuyển thành mỡ dự trữ (lipid), làm tăng nguy cơ béo phì và sâu răng.',
-      '<b>Thiếu protein:</b> cơ thể chậm lớn, sức đề kháng giảm vì kháng thể có bản chất là protein.',
-      '<b>Thiếu sắt:</b> hemoglobin (protein chứa sắt) vận chuyển oxygen kém, gây thiếu máu, mệt mỏi, kém tập trung. Bạn nữ có kinh nguyệt hằng tháng dễ thiếu sắt hơn.',
-      '<b>Vì sao không nên bỏ hẳn chất béo?</b> Lipid cần để tạo màng tế bào và giúp hấp thu các vitamin A, D, E, K.',
-      '<b>Nước:</b> uống không đủ nước làm các phản ứng trong tế bào kém hiệu quả, dễ mệt và đau đầu.'
+      '<b>Sắt và kinh nguyệt:</b> hemoglobin (protein chứa sắt) trong hồng cầu vận chuyển oxygen. Mỗi kì kinh bạn nữ mất một lượng máu nên dễ thiếu sắt, gây thiếu máu, mệt mỏi, kém tập trung. Nên ăn thực phẩm giàu sắt (thịt, gan, trứng, rau lá xanh đậm) kèm rau quả có vitamin C để hấp thu sắt tốt hơn.',
+      '<b>Acid folic (vitamin B9)</b> cần cho tổng hợp nucleic acid khi tế bào phân chia. Người mẹ thiếu acid folic trước và trong giai đoạn đầu mang thai làm tăng nguy cơ dị tật ống thần kinh ở thai nhi. Bạn nữ nên ăn đủ rau lá xanh, các loại đậu từ tuổi vị thành niên.',
+      '<b>Kẽm</b> cần cho sự phát triển cơ quan sinh dục và quá trình tạo tinh trùng ở nam (có nhiều trong hải sản, thịt, các loại hạt).',
+      '<b>Ăn kiêng quá mức:</b> cơ thể thiếu năng lượng và lipid có thể làm rối loạn hoặc mất kinh nguyệt ở bạn nữ, ảnh hưởng đến sự phát triển. Tuổi dậy thì cần ăn đủ và cân đối, không nhịn ăn để giảm cân.',
+      '<b>Thừa đường, béo phì</b> có thể gây rối loạn nội tiết, ảnh hưởng đến chu kì kinh nguyệt và sức khỏe sinh sản về sau.'
     ],
     morong: [
-      '<b>Nguyên tố vi lượng</b> (Fe, I, Zn…) chỉ cần lượng rất nhỏ nhưng thiếu sẽ gây bệnh. Ví dụ: thiếu iodine gây bướu cổ, ảnh hưởng phát triển trí tuệ.',
-      '<b>Cấu trúc quyết định chức năng:</b> protein có các bậc cấu trúc không gian. Nhiệt độ cao làm protein biến tính (lòng trắng trứng đông lại khi luộc).',
-      '<b>Dự án nhỏ:</b> phân tích thực đơn một ngày của bản thân theo 4 nhóm chất, đề xuất điều chỉnh hợp lí, cân đối. Không ăn kiêng cực đoan ở tuổi đang lớn.',
-      '<b>Kiểm chứng thông tin:</b> tìm 1 quảng cáo thực phẩm chức năng trên mạng, đánh giá xem thông tin có cơ sở khoa học không.'
+      '<b>Vì sao lipid không hoàn toàn là "chất xấu"?</b> Cholesterol là nguyên liệu để tạo hormone sinh dục và màng tế bào. Vấn đề nằm ở lượng và loại chất béo.',
+      '<b>Iodine</b> là nguyên tố vi lượng. Người mẹ thiếu iodine khi mang thai có thể ảnh hưởng đến sự phát triển trí tuệ của thai nhi.',
+      '<b>Dự án nhỏ:</b> xây dựng thực đơn một ngày giàu sắt, acid folic, kẽm, phù hợp túi tiền, cho bạn nữ trong kì kinh nguyệt hoặc cho bạn nam tuổi dậy thì.',
+      '<b>Kiểm chứng thông tin:</b> tìm một quảng cáo "thuốc tăng vòng 1", "thực phẩm tăng sinh lí" hoặc "thuốc tăng chiều cao" trên mạng, đánh giá xem thông tin có cơ sở khoa học không.'
     ]
   },
   quiz: [
-    { q: 'Nguyên tố nào là "bộ khung" của các phân tử hữu cơ?', a: ['Carbon', 'Oxygen', 'Sắt', 'Iodine'], c: 0, e: 'Carbon có thể liên kết với nhiều nguyên tử khác tạo mạch dài, là khung của mọi phân tử hữu cơ.' },
-    { q: 'Chức năng chính của carbohydrate là', a: ['Cung cấp năng lượng', 'Mang thông tin di truyền', 'Làm kháng thể', 'Vận chuyển oxygen'], c: 0, e: 'Glucose, tinh bột, glycogen là nguồn năng lượng chính của tế bào.' },
-    { q: 'Kháng thể giúp cơ thể chống bệnh có bản chất là', a: ['Protein', 'Lipid', 'Carbohydrate', 'Nucleic acid'], c: 0, e: 'Kháng thể là protein, vì vậy thiếu protein làm giảm sức đề kháng.' },
-    { q: 'Bạn nữ tuổi dậy thì dễ thiếu chất nào do mất máu kinh nguyệt hằng tháng?', a: ['Sắt', 'Iodine', 'Chất xơ', 'Vitamin K'], c: 0, e: 'Sắt là thành phần của hemoglobin trong hồng cầu; mất máu làm mất sắt.' },
-    { q: 'Uống nhiều đồ uống có đường trong thời gian dài, lượng đường dư thừa sẽ', a: ['Chuyển thành mỡ dự trữ', 'Được đào thải hết qua mồ hôi', 'Chuyển hết thành protein xây cơ', 'Biến thành nước'], c: 0, e: 'Đường dư thừa được chuyển hóa thành lipid dự trữ, tăng nguy cơ béo phì.' }
+    { q: 'Hormone sinh dục estrogen và testosterone có bản chất là', a: ['Lipid (steroid)', 'Protein', 'Carbohydrate', 'Nucleic acid'], c: 0, e: 'Hormone sinh dục là steroid, một loại lipid được tạo từ cholesterol.' },
+    { q: 'Bạn nữ đã có kinh nguyệt dễ thiếu chất nào nhất?', a: ['Sắt', 'Iodine', 'Chất xơ', 'Vitamin K'], c: 0, e: 'Mất máu kinh nguyệt hằng tháng làm mất sắt – thành phần của hemoglobin.' },
+    { q: 'Vitamin cần cho tổng hợp nucleic acid, nếu người mẹ thiếu khi mang thai sẽ tăng nguy cơ dị tật ống thần kinh ở thai nhi, là', a: ['Acid folic (vitamin B9)', 'Vitamin C', 'Vitamin D', 'Vitamin K'], c: 0, e: 'Acid folic cần cho tổng hợp ADN khi tế bào phôi phân chia nhanh.' },
+    { q: 'Đơn phân cấu tạo nên protein là', a: ['Amino acid', 'Glucose', 'Nucleotide', 'Acid béo'], c: 0, e: 'Protein là chuỗi các amino acid.' },
+    { q: 'Ăn kiêng quá mức ở tuổi dậy thì có thể dẫn đến', a: ['Rối loạn hoặc mất kinh nguyệt ở bạn nữ', 'Tăng chiều cao nhanh hơn', 'Tăng sản sinh hormone sinh dục', 'Không ảnh hưởng gì đến cơ thể'], c: 0, e: 'Thiếu năng lượng và lipid làm cơ thể giảm tạo hormone sinh dục.' }
   ],
   nhiemvu: [
-    { m: 'nen', t: 'Infographic "4 nhóm chất trong tế bào"', d: 'Dùng Canva làm 1 trang infographic: tên chất, đơn phân, vai trò, thực phẩm chứa nhiều.' },
-    { m: 'nen', t: 'Bữa ăn của em', d: 'Chụp ảnh các bữa ăn trong 1 ngày, ghi chú mỗi món cung cấp chủ yếu nhóm chất nào.' },
-    { m: 'vandung', t: 'Thám tử nhãn dinh dưỡng', d: 'Chụp nhãn 2 loại đồ uống em hay dùng, so sánh lượng đường và nhận xét ảnh hưởng đến cơ thể.' },
-    { m: 'vandung', t: 'Vì sao tuổi dậy thì cần protein và sắt?', d: 'Viết đoạn văn khoảng 150 chữ giải thích bằng kiến thức tế bào.' },
-    { m: 'morong', t: 'Thực đơn cho học viên học nghề', d: 'Thiết kế thực đơn 1 ngày cân đối, phù hợp túi tiền, giải thích theo vai trò các nhóm chất.' },
-    { m: 'morong', t: 'Video 1 phút "Ăn gì để tế bào khỏe?"', d: 'Quay và dựng video ngắn (CapCut) tuyên truyền cho bạn bè trong trung tâm.' }
+    { m: 'nen', t: 'Infographic "4 nhóm chất trong tế bào"', d: 'Dùng Canva làm 1 trang: tên chất, đơn phân, vai trò; đánh dấu chất liên quan đến hormone sinh dục và kinh nguyệt.' },
+    { m: 'nen', t: 'Bữa ăn của em', d: 'Chụp ảnh các bữa ăn trong 1 ngày, ghi chú món nào cung cấp sắt, acid folic, kẽm, protein.' },
+    { m: 'vandung', t: 'Thực phẩm tốt cho sức khỏe sinh sản', d: 'Lập bảng 10 thực phẩm dễ mua ở địa phương giàu sắt, acid folic hoặc kẽm, nêu vai trò của từng chất.' },
+    { m: 'vandung', t: 'Vì sao bạn nữ dễ thiếu máu?', d: 'Viết đoạn văn khoảng 150 chữ giải thích bằng kiến thức về thành phần hóa học của tế bào.' },
+    { m: 'morong', t: 'Thực đơn tuổi dậy thì', d: 'Thiết kế thực đơn 1 ngày cho bạn nữ trong kì kinh nguyệt hoặc bạn nam tuổi dậy thì, giải thích theo vai trò các nhóm chất.' },
+    { m: 'morong', t: 'Video 1 phút "Hormone tuổi dậy thì từ đâu ra?"', d: 'Quay và dựng video ngắn (CapCut) giải thích hormone sinh dục là lipid và vì sao không nên nhịn ăn.' }
   ]
 },
 {
-  id: 2, ten: 'Cấu trúc tế bào', skvtn: 'Rượu bia và tế bào gan',
-  hook: 'Vì sao người uống rượu bia thường xuyên dễ bị gan nhiễm mỡ, xơ gan? Tế bào gan đã phải "gánh" những gì?',
-  muctieu: ['Phân biệt tế bào nhân sơ và tế bào nhân thực', 'Nêu được cấu trúc và chức năng các bào quan chính', 'Giải thích tác hại của rượu bia đối với tế bào gan'],
+  id: 2, ten: 'Cấu trúc tế bào', skvtn: 'Tế bào sinh dục: tinh trùng và trứng',
+  hook: 'Tinh trùng là một trong những tế bào nhỏ nhất, còn trứng là tế bào lớn nhất cơ thể người. Vì sao hai loại tế bào sinh dục lại có cấu tạo khác nhau đến vậy?',
+  muctieu: ['Phân biệt tế bào nhân sơ và tế bào nhân thực', 'Nêu được cấu trúc và chức năng các bào quan chính', 'Giải thích cấu tạo của tinh trùng, trứng phù hợp với chức năng; nhận biết bệnh lây truyền qua đường tình dục do vi khuẩn'],
   noidung: {
     nen: [
       'Tế bào gồm 3 thành phần chính: <b>màng sinh chất</b>, <b>tế bào chất</b> và <b>nhân</b> (hoặc vùng nhân).',
       '<b>Tế bào nhân sơ</b> (vi khuẩn): chưa có màng nhân, không có bào quan có màng bao bọc, kích thước nhỏ.',
       '<b>Tế bào nhân thực</b> (người, động vật, thực vật, nấm): có màng nhân và nhiều bào quan có màng.',
       '<b>Nhân:</b> chứa ADN, điều khiển hoạt động của tế bào. <b>Ribosome:</b> tổng hợp protein.',
-      '<b>Lưới nội chất hạt:</b> tổng hợp protein. <b>Lưới nội chất trơn:</b> tổng hợp lipid, khử độc.',
-      '<b>Bộ máy Golgi:</b> chế biến, đóng gói, vận chuyển sản phẩm. <b>Lysosome:</b> phân giải chất, bào quan già.',
-      '<b>Ti thể:</b> tạo năng lượng ATP. <b>Lục lạp:</b> quang hợp (chỉ có ở tế bào thực vật).'
+      '<b>Lưới nội chất hạt:</b> tổng hợp protein. <b>Lưới nội chất trơn:</b> tổng hợp lipid (trong đó có hormone steroid), khử độc.',
+      '<b>Bộ máy Golgi:</b> chế biến, đóng gói, vận chuyển sản phẩm. <b>Lysosome:</b> chứa enzyme phân giải.',
+      '<b>Ti thể:</b> tạo năng lượng ATP. <b>Lục lạp:</b> quang hợp (chỉ có ở tế bào thực vật).',
+      '<b>Liên hệ:</b> tinh trùng và trứng là tế bào nhân thực đặc biệt, mỗi tế bào chỉ mang một nửa bộ nhiễm sắc thể (n).'
     ],
     vandung: [
-      'Rượu (ethanol) được gan xử lí nhờ các enzyme, trong đó có hệ enzyme ở <b>lưới nội chất trơn</b>. Quá trình này tạo ra <b>acetaldehyde</b> – một chất độc gây tổn thương tế bào.',
-      'Uống nhiều và thường xuyên: tế bào gan tích mỡ (gan nhiễm mỡ) → viêm gan → xơ gan (tế bào gan chết, bị thay bằng mô xơ, gan mất chức năng).',
-      'Ở tuổi vị thành niên, não và gan đang phát triển nên nhạy cảm hơn với rượu bia; uống sớm làm tăng nguy cơ phụ thuộc. Pháp luật Việt Nam cấm bán rượu bia cho người chưa đủ 18 tuổi.',
-      '<b>Cấu trúc phù hợp chức năng:</b> bạch cầu có nhiều lysosome (tiêu diệt vi khuẩn), tế bào cơ tim có nhiều ti thể (cần nhiều năng lượng), tế bào tuyến có nhiều lưới nội chất hạt và Golgi (tiết enzyme, hormone).'
+      '<b>Tinh trùng</b> gồm 3 phần: <b>đầu</b> chứa nhân (vật chất di truyền của bố) và <b>thể đỉnh</b> – túi enzyme do bộ máy Golgi tạo ra, giúp phân giải lớp vỏ bao quanh trứng; <b>cổ (đoạn giữa)</b> chứa nhiều ti thể cung cấp ATP; <b>đuôi</b> giúp tinh trùng di chuyển.',
+      '<b>Trứng</b> có kích thước lớn vì tế bào chất chứa nhiều chất dự trữ để nuôi hợp tử trong những ngày đầu; trứng không tự di chuyển.',
+      '<b>Tế bào tiết hormone sinh dục</b> (ví dụ tế bào kẽ trong tinh hoàn tiết testosterone) có rất nhiều lưới nội chất trơn, vì hormone sinh dục có bản chất lipid.',
+      '<b>Rượu bia, thuốc lá, ma túy</b> làm giảm số lượng và chất lượng tinh trùng, gây rối loạn nội tiết và kinh nguyệt. Cơ quan sinh sản tuổi vị thành niên đang hoàn thiện nên càng dễ bị ảnh hưởng. Pháp luật Việt Nam cấm bán rượu bia cho người chưa đủ 18 tuổi.'
     ],
     morong: [
-      '<b>Hành trình của một protein tiết</b> (ví dụ insulin): ribosome trên lưới nội chất hạt → túi vận chuyển → bộ máy Golgi → túi tiết → màng sinh chất → ra ngoài tế bào.',
-      '<b>Kháng sinh và vi khuẩn:</b> nhiều kháng sinh tác động vào thành tế bào hoặc ribosome của vi khuẩn. Kháng sinh không diệt được virus; dùng sai cách làm vi khuẩn kháng thuốc.',
-      '<b>Sáng tạo:</b> làm mô hình tế bào nhân thực bằng vật liệu tái chế, thuyết minh chức năng từng bào quan.'
+      '<b>Bệnh lây truyền qua đường tình dục do vi khuẩn (tế bào nhân sơ):</b> lậu, giang mai, Chlamydia. Các bệnh này điều trị bằng kháng sinh theo chỉ định của bác sĩ. Kháng sinh tác động vào thành tế bào hoặc ribosome của vi khuẩn.',
+      '<b>Không tự mua kháng sinh:</b> dùng sai liều, bỏ dở làm vi khuẩn kháng thuốc. Kháng sinh không diệt được virus (HIV, HPV, herpes).',
+      '<b>Dấu hiệu cần đi khám:</b> tiết dịch bất thường, đau rát khi đi tiểu, vết loét ở bộ phận sinh dục. Có thể đến cơ sở y tế thân thiện với vị thành niên, thông tin được giữ bí mật.',
+      '<b>Sáng tạo:</b> làm mô hình tinh trùng và trứng bằng vật liệu tái chế, thể hiện sự chênh lệch kích thước và các bào quan nổi bật.'
     ]
   },
   quiz: [
     { q: 'Đặc điểm của tế bào nhân sơ là', a: ['Chưa có màng nhân', 'Có nhiều ti thể', 'Có lục lạp', 'Có bộ máy Golgi'], c: 0, e: 'Tế bào nhân sơ chỉ có vùng nhân, chưa có màng nhân và không có bào quan có màng.' },
-    { q: 'Bào quan tổng hợp protein là', a: ['Ribosome', 'Lysosome', 'Không bào', 'Trung thể'], c: 0, e: 'Ribosome là nơi lắp ráp amino acid thành chuỗi protein.' },
-    { q: 'Ở người uống rượu nhiều, bào quan nào trong tế bào gan phát triển mạnh để khử độc?', a: ['Lưới nội chất trơn', 'Lục lạp', 'Lưới nội chất hạt', 'Không bào trung tâm'], c: 0, e: 'Lưới nội chất trơn chứa enzyme khử độc; uống rượu nhiều làm bào quan này tăng sinh.' },
-    { q: 'Bào quan được ví như "nhà máy năng lượng" của tế bào là', a: ['Ti thể', 'Nhân', 'Golgi', 'Ribosome'], c: 0, e: 'Ti thể thực hiện hô hấp tế bào, tạo ra phần lớn ATP.' },
-    { q: 'Vì sao người dưới 18 tuổi cần tránh rượu bia?', a: ['Não và gan đang phát triển, dễ bị tổn thương và dễ phụ thuộc', 'Người dưới 18 tuổi không có enzyme tiêu hóa', 'Rượu không thể đi vào tế bào người trẻ', 'Rượu chỉ gây hại cho người trên 18 tuổi'], c: 0, e: 'Cơ quan đang phát triển nhạy cảm hơn với chất độc và nguy cơ nghiện cao hơn.' }
+    { q: 'Ở tinh trùng, phần chứa nhiều ti thể để cung cấp năng lượng là', a: ['Cổ (đoạn giữa)', 'Thể đỉnh', 'Nhân', 'Chóp đuôi'], c: 0, e: 'Ti thể tập trung ở đoạn giữa, tạo ATP cho đuôi chuyển động.' },
+    { q: 'Thể đỉnh của tinh trùng chứa enzyme phân giải vỏ trứng, được tạo ra từ', a: ['Bộ máy Golgi', 'Ti thể', 'Lục lạp', 'Nhân'], c: 0, e: 'Thể đỉnh là túi enzyme do bộ máy Golgi đóng gói.' },
+    { q: 'Tế bào trứng có kích thước lớn vì', a: ['Tế bào chất chứa nhiều chất dự trữ để nuôi hợp tử', 'Có nhiều nhân', 'Có thành cellulose dày', 'Có nhiều lục lạp'], c: 0, e: 'Chất dự trữ trong trứng nuôi hợp tử những ngày đầu.' },
+    { q: 'Bệnh lậu, giang mai do vi khuẩn gây ra, vì vậy', a: ['Cần điều trị bằng kháng sinh theo chỉ định của bác sĩ', 'Bệnh tự khỏi, không cần chữa', 'Chữa bằng vắc-xin HPV', 'Tự mua kháng sinh uống vài ngày là đủ'], c: 0, e: 'Vi khuẩn nhạy với kháng sinh, nhưng phải dùng đúng thuốc, đủ liều theo chỉ định.' }
   ],
   nhiemvu: [
     { m: 'nen', t: 'Sơ đồ tế bào nhân thực', d: 'Vẽ hoặc ghép sơ đồ tế bào, ghi chức năng của 6 bào quan chính, chụp ảnh nộp.' },
-    { m: 'nen', t: 'Bộ thẻ ghi nhớ bào quan', d: 'Tạo bộ thẻ trên Quizlet hoặc Wordwall: mặt trước tên bào quan, mặt sau chức năng.' },
-    { m: 'vandung', t: 'Tế bào gan "tâm sự"', d: 'Viết bài đăng mạng xã hội dưới dạng lời kể của tế bào gan khi chủ nhân uống rượu bia.' },
-    { m: 'vandung', t: 'So sánh nhân sơ – nhân thực', d: 'Lập bảng so sánh ít nhất 5 tiêu chí, kèm ví dụ sinh vật.' },
-    { m: 'morong', t: 'Mô hình tế bào tái chế', d: 'Làm mô hình tế bào bằng vật liệu tái chế, quay video thuyết minh 1–2 phút.' },
-    { m: 'morong', t: 'Phỏng vấn về rượu bia', d: 'Phỏng vấn nhân viên y tế hoặc người thân về tác hại rượu bia, tóm tắt 5 ý chính kèm giải thích bằng kiến thức tế bào.' }
+    { m: 'nen', t: 'Tinh trùng và trứng', d: 'Vẽ và chú thích cấu tạo tinh trùng, trứng; ghi chức năng của từng phần.' },
+    { m: 'vandung', t: 'So sánh tinh trùng – trứng', d: 'Lập bảng so sánh: kích thước, hình dạng, khả năng di chuyển, bào quan nổi bật, chức năng.' },
+    { m: 'vandung', t: 'Tế bào sinh dục "lên tiếng"', d: 'Viết bài đăng mạng xã hội: tinh trùng hoặc trứng kể về tác hại của rượu bia, thuốc lá đối với mình.' },
+    { m: 'morong', t: 'Mô hình tinh trùng – trứng', d: 'Làm mô hình bằng vật liệu tái chế, quay video thuyết minh 1–2 phút.' },
+    { m: 'morong', t: 'Tờ rơi "Không tự dùng kháng sinh"', d: 'Thiết kế tờ rơi về bệnh lây truyền qua đường tình dục do vi khuẩn: dấu hiệu, khi nào cần đi khám, vì sao không tự mua kháng sinh.' }
   ]
 },
 {
-  id: 3, ten: 'Màng tế bào và trao đổi chất qua màng', skvtn: 'Thuốc lá, thuốc lá điện tử',
-  hook: 'Chỉ vài giây sau khi hít, nicotine đã lên đến não. Vì sao nó vượt qua các lớp màng tế bào nhanh như vậy, và vì sao lại gây nghiện?',
-  muctieu: ['Mô tả cấu trúc màng sinh chất theo mô hình khảm động', 'Phân biệt vận chuyển thụ động, chủ động, nhập bào, xuất bào', 'Giải thích cơ chế gây nghiện của nicotine ở mức tế bào'],
+  id: 3, ten: 'Màng tế bào và trao đổi chất qua màng', skvtn: 'HIV và các bệnh lây truyền qua đường tình dục',
+  hook: 'Vì sao HIV chỉ tấn công một số loại bạch cầu mà không tấn công mọi tế bào? Bao cao su ngăn được tinh trùng và virus bằng cách nào?',
+  muctieu: ['Mô tả cấu trúc màng sinh chất theo mô hình khảm động', 'Phân biệt vận chuyển thụ động, chủ động, nhập bào, xuất bào', 'Giải thích vai trò của thụ thể màng trong sự lây nhiễm HIV và trong sự thụ tinh; vận dụng phòng tránh HIV và bệnh lây truyền qua đường tình dục'],
   noidung: {
     nen: [
-      'Màng sinh chất có cấu trúc <b>khảm động</b>: lớp kép phospholipid làm nền, xen kẽ các phân tử protein; tế bào động vật có thêm cholesterol; glycoprotein làm "dấu chuẩn" nhận biết tế bào.',
-      '<b>Chức năng:</b> bao bọc tế bào, trao đổi chất có chọn lọc (bán thấm), tiếp nhận thông tin nhờ thụ thể, nhận biết tế bào.',
+      'Màng sinh chất có cấu trúc <b>khảm động</b>: lớp kép phospholipid làm nền, xen kẽ các phân tử protein; tế bào động vật có thêm cholesterol; glycoprotein làm "dấu chuẩn" giúp nhận biết tế bào.',
+      '<b>Chức năng:</b> bao bọc tế bào, trao đổi chất có chọn lọc (bán thấm), tiếp nhận thông tin nhờ <b>thụ thể</b>, nhận biết tế bào.',
       '<b>Vận chuyển thụ động:</b> chất đi từ nơi nồng độ cao đến nơi nồng độ thấp, không tốn năng lượng (khuếch tán qua lớp phospholipid hoặc qua kênh protein). <b>Thẩm thấu</b> là sự khuếch tán của nước qua màng.',
       '<b>Vận chuyển chủ động:</b> chất đi ngược chiều nồng độ, tốn ATP, cần protein "bơm".',
-      '<b>Nhập bào, xuất bào:</b> màng biến dạng để đưa chất có kích thước lớn vào hoặc ra khỏi tế bào.'
+      '<b>Nhập bào, xuất bào:</b> màng biến dạng để đưa chất có kích thước lớn vào hoặc ra khỏi tế bào.',
+      '<b>Liên hệ:</b> hormone sinh dục (steroid) tan trong lipid nên đi thẳng qua lớp phospholipid vào trong tế bào để phát huy tác dụng.'
     ],
     vandung: [
-      '<b>Nicotine</b> là phân tử nhỏ, dễ tan trong lipid nên khuếch tán nhanh qua màng tế bào phế nang vào máu rồi lên não.',
-      'Ở não, nicotine gắn vào <b>thụ thể trên màng tế bào thần kinh</b>, kích thích giải phóng dopamine tạo cảm giác dễ chịu tạm thời → não "đòi" lặp lại → nghiện.',
-      '<b>Thuốc lá điện tử</b> vẫn chứa nicotine (nhiều loại có hàm lượng cao) cùng nhiều hóa chất tạo hương; hơi của nó có thể gây tổn thương tế bào đường hô hấp. Não tuổi vị thành niên đang phát triển nên càng dễ nghiện.',
-      '<b>Hiện tượng đời sống:</b> rau sống ngâm nước muối quá mặn bị héo vì nước trong tế bào đi ra ngoài do thẩm thấu.'
+      '<b>HIV xâm nhập tế bào:</b> protein trên vỏ HIV gắn đặc hiệu vào <b>thụ thể CD4</b> trên màng tế bào lympho T (một loại bạch cầu). Sau đó màng virus hòa vào màng tế bào, vật chất di truyền của virus đi vào trong. Vì vậy HIV tấn công chủ yếu tế bào miễn dịch, dần gây suy giảm miễn dịch (AIDS).',
+      '<b>HIV lây qua 3 đường:</b> quan hệ tình dục không an toàn, đường máu (dùng chung bơm kim tiêm, dụng cụ xăm, xỏ khuyên không vô trùng), mẹ truyền sang con. HIV <b>không lây</b> qua ôm, bắt tay, ăn chung, dùng chung nhà vệ sinh, muỗi đốt.',
+      '<b>Bao cao su</b> là lớp màng chắn không cho tinh trùng, virus, vi khuẩn đi qua. Khác với màng tế bào (bán thấm), bao cao su là màng không thấm, nên vừa giúp tránh thai vừa giảm nguy cơ lây HIV và bệnh lây truyền qua đường tình dục.',
+      '<b>Sự thụ tinh:</b> protein trên màng tinh trùng nhận biết thụ thể ở lớp vỏ trứng. Khi một tinh trùng đã vào, màng trứng thay đổi để ngăn các tinh trùng khác.'
     ],
     morong: [
-      '<b>"Ổ khóa và chìa khóa":</b> thụ thể trên màng là ổ khóa, chất truyền tin thần kinh là chìa khóa thật, nicotine là "chìa giả". Dùng lâu, tế bào thay đổi số lượng và độ nhạy của thụ thể → cần nhiều nicotine hơn mới có cùng cảm giác (dung nạp).',
+      '<b>"Ổ khóa và chìa khóa":</b> thụ thể trên màng là ổ khóa, protein vỏ virus là chìa khóa. Một số người mang đột biến làm thay đổi thụ thể phụ trên màng bạch cầu nên khó bị nhiễm HIV hơn – minh chứng cho vai trò của protein màng.',
       '<b>Thí nghiệm tại nhà:</b> ngâm lát khoai tây trong nước muối đậm và nước lọc, quan sát sau 30 phút, giải thích bằng thẩm thấu.',
-      '<b>Kĩ năng sống:</b> xây dựng 3 cách từ chối khi được mời hút thử, vừa giữ được quan hệ bạn bè vừa bảo vệ bản thân.'
+      '<b>Sống tích cực:</b> người nhiễm HIV điều trị thuốc kháng virus đều đặn có thể sống khỏe mạnh lâu dài. Xét nghiệm HIV là tự nguyện và được giữ bí mật. Không kì thị, xa lánh người nhiễm HIV.'
     ]
   },
   quiz: [
     { q: 'Lớp nền của màng sinh chất được cấu tạo từ', a: ['Lớp kép phospholipid', 'Cellulose', 'Tinh bột', 'ADN'], c: 0, e: 'Mô hình khảm động: lớp kép phospholipid làm nền, protein xen kẽ.' },
-    { q: 'Vận chuyển chủ động khác vận chuyển thụ động ở chỗ', a: ['Cần tiêu tốn năng lượng ATP', 'Chất đi từ nơi nồng độ cao đến thấp', 'Không cần protein màng', 'Chỉ vận chuyển nước'], c: 0, e: 'Vận chuyển chủ động đi ngược gradient nồng độ nên cần ATP.' },
-    { q: 'Nicotine vào máu nhanh qua phổi chủ yếu vì', a: ['Phân tử nhỏ, tan trong lipid, khuếch tán nhanh qua màng', 'Được tế bào phổi nhập bào', 'Được bơm chủ động', 'Phải có kháng thể vận chuyển'], c: 0, e: 'Chất nhỏ, tan trong lipid đi trực tiếp qua lớp phospholipid.' },
-    { q: 'Rau ngâm trong nước muối đậm đặc bị héo vì', a: ['Nước đi ra khỏi tế bào do thẩm thấu', 'Muối phá hủy nhân tế bào', 'Tế bào hút thêm nước', 'Màng tế bào bị tan'], c: 0, e: 'Môi trường ưu trương làm nước khuếch tán ra ngoài tế bào.' },
-    { q: 'Nhận định nào đúng về thuốc lá điện tử?', a: ['Vẫn chứa nicotine gây nghiện và hóa chất có hại', 'Chỉ là hơi nước vô hại', 'Không gây nghiện vì không có khói', 'Giúp tế bào phổi khỏe hơn'], c: 0, e: 'Thuốc lá điện tử chứa nicotine và nhiều chất có hại cho tế bào hô hấp.' }
+    { q: 'Vận chuyển chủ động khác vận chuyển thụ động ở chỗ', a: ['Cần tiêu tốn năng lượng ATP', 'Chất đi từ nơi nồng độ cao đến thấp', 'Không cần protein màng', 'Chỉ vận chuyển nước'], c: 0, e: 'Vận chuyển chủ động đi ngược chiều nồng độ nên cần ATP.' },
+    { q: 'HIV tấn công chủ yếu tế bào lympho T vì', a: ['Màng tế bào này có thụ thể mà protein vỏ HIV gắn vào được', 'Tế bào này không có màng sinh chất', 'HIV phá được mọi loại tế bào', 'Tế bào này có lục lạp'], c: 0, e: 'Thụ thể CD4 trên màng lympho T là "ổ khóa" cho HIV.' },
+    { q: 'HIV KHÔNG lây qua con đường nào?', a: ['Ôm, bắt tay, ăn chung', 'Quan hệ tình dục không an toàn', 'Dùng chung bơm kim tiêm', 'Mẹ truyền sang con'], c: 0, e: 'HIV chỉ lây qua máu, dịch sinh dục và từ mẹ sang con.' },
+    { q: 'Hormone sinh dục (steroid) đi vào tế bào dễ dàng vì', a: ['Tan trong lipid nên khuếch tán qua lớp phospholipid', 'Được tế bào nhập bào', 'Cần protein bơm và ATP', 'Đi qua lỗ màng nhân'], c: 0, e: 'Chất tan trong lipid đi trực tiếp qua lớp kép phospholipid.' }
   ],
   nhiemvu: [
-    { m: 'nen', t: 'Sơ đồ màng sinh chất', d: 'Vẽ sơ đồ màng theo mô hình khảm động, chú thích các thành phần.' },
-    { m: 'nen', t: 'Thí nghiệm khoai tây', d: 'Làm thí nghiệm ngâm khoai tây trong nước muối và nước lọc, chụp ảnh trước – sau.' },
-    { m: 'vandung', t: 'Hành trình của nicotine', d: 'Làm infographic mô tả đường đi của nicotine từ phổi đến não và cơ chế gây nghiện.' },
-    { m: 'vandung', t: 'Em sẽ từ chối thế nào?', d: 'Viết một tình huống bị rủ hút thuốc lá điện tử và cách em từ chối, có giải thích bằng kiến thức tế bào.' },
-    { m: 'morong', t: 'Video "Nói không với thuốc lá điện tử"', d: 'Quay video 1 phút tuyên truyền cho học viên trong trung tâm.' },
-    { m: 'morong', t: 'Khảo sát nhanh', d: 'Tạo Google Forms khảo sát 10 bạn về hiểu biết thuốc lá điện tử, trình bày kết quả bằng biểu đồ.' }
+    { m: 'nen', t: 'Sơ đồ màng sinh chất', d: 'Vẽ sơ đồ màng theo mô hình khảm động, chú thích các thành phần, đánh dấu thụ thể.' },
+    { m: 'nen', t: 'Thí nghiệm khoai tây', d: 'Làm thí nghiệm ngâm khoai tây trong nước muối và nước lọc, chụp ảnh trước – sau, giải thích.' },
+    { m: 'vandung', t: 'HIV vào tế bào như thế nào?', d: 'Làm infographic mô tả các bước HIV gắn thụ thể và xâm nhập tế bào lympho T.' },
+    { m: 'vandung', t: 'Đúng hay sai về HIV', d: 'Chọn 5 hiểu lầm thường gặp về HIV, giải thích đúng – sai bằng kiến thức về màng tế bào và đường lây.' },
+    { m: 'morong', t: 'Video "Hiểu đúng về HIV"', d: 'Quay video 1 phút về phòng lây nhiễm HIV và chống kì thị người nhiễm HIV.' },
+    { m: 'morong', t: 'Khảo sát nhanh', d: 'Tạo Google Forms khảo sát 10 bạn về hiểu biết HIV và bệnh lây truyền qua đường tình dục, trình bày kết quả bằng biểu đồ.' }
   ]
 },
 {
-  id: 4, ten: 'Chuyển hóa năng lượng trong tế bào', skvtn: 'Bữa sáng, giấc ngủ và vận động',
-  hook: 'Vì sao bỏ bữa sáng thì đến tiết 3 thường mệt, khó tập trung? Chạy bộ đều đặn làm thay đổi gì trong tế bào cơ?',
-  muctieu: ['Nêu được vai trò của ATP và enzyme', 'Trình bày khái quát các giai đoạn hô hấp tế bào', 'Vận dụng xây dựng thói quen ăn, ngủ, vận động hợp lí'],
+  id: 4, ten: 'Chuyển hóa năng lượng trong tế bào', skvtn: 'Năng lượng, enzyme và sức khỏe cơ quan sinh sản',
+  hook: 'Tinh trùng phải di chuyển một quãng đường rất dài so với kích thước của nó. Năng lượng lấy từ đâu? Vì sao tinh hoàn lại nằm ngoài ổ bụng?',
+  muctieu: ['Nêu được vai trò của ATP và enzyme', 'Trình bày khái quát các giai đoạn hô hấp tế bào', 'Vận dụng giải thích các thói quen bảo vệ cơ quan sinh sản và chăm sóc bản thân trong kì kinh nguyệt'],
   noidung: {
     nen: [
       'Năng lượng trong tế bào được sử dụng chủ yếu dưới dạng <b>ATP</b> – "đồng tiền năng lượng" của tế bào.',
       '<b>Enzyme</b> là chất xúc tác sinh học (bản chất protein), làm tăng tốc độ phản ứng; hoạt động tốt nhất ở nhiệt độ và pH thích hợp.',
       '<b>Hô hấp tế bào</b>: phân giải glucose thành CO₂, H₂O và giải phóng năng lượng (tích lũy trong ATP).',
       'Ba giai đoạn: <b>đường phân</b> (tế bào chất) → <b>chu trình Krebs</b> và <b>chuỗi truyền electron</b> (ti thể). Hô hấp hiếu khí cần oxygen.',
-      '<b>Liên hệ:</b> tế bào não sử dụng glucose làm nguồn năng lượng chủ yếu.'
+      '<b>Liên hệ:</b> ti thể ở đoạn giữa tinh trùng thực hiện hô hấp tạo ATP cho đuôi chuyển động.'
     ],
     vandung: [
-      'Sau một đêm, lượng đường dự trữ giảm. <b>Bỏ bữa sáng</b> → não thiếu nguyên liệu tạo ATP → mệt, khó tập trung, dễ cáu gắt.',
-      'Khi vận động quá sức, cơ thiếu oxygen → một phần tế bào cơ chuyển sang <b>lên men</b> tạo lactic acid, tạo rất ít ATP → mỏi cơ.',
-      '<b>Tập luyện đều đặn</b> → tế bào cơ tăng số lượng ti thể, tim phổi khỏe hơn → bền sức hơn. Tổ chức Y tế Thế giới khuyến nghị vị thành niên vận động trung bình khoảng 60 phút mỗi ngày.',
-      '<b>Giấc ngủ:</b> khi ngủ sâu, cơ thể tiết hormone tăng trưởng và phục hồi tế bào; thức khuya kéo dài ảnh hưởng đến sự phát triển và khả năng học.',
-      '<b>Sốt rất cao</b> nguy hiểm vì enzyme có thể bị biến tính, các phản ứng trong tế bào bị rối loạn.'
+      '<b>Nhiên liệu cho tinh trùng:</b> tinh trùng sử dụng đường (chủ yếu là fructose có trong tinh dịch) để tạo ATP.',
+      '<b>Nhiệt độ và tinh trùng:</b> các enzyme tham gia tạo tinh trùng hoạt động tốt ở nhiệt độ thấp hơn thân nhiệt vài độ, vì vậy tinh hoàn nằm trong bìu, ngoài ổ bụng. Mặc quần quá chật, ngồi lâu, để máy tính trên đùi, tắm nước quá nóng thường xuyên có thể làm giảm chất lượng tinh trùng. Sốt cao cũng có thể làm giảm tạm thời việc tạo tinh trùng.',
+      '<b>Kì kinh nguyệt:</b> cơ tử cung co bóp (tiêu tốn ATP) để đẩy lớp niêm mạc bong ra, có thể gây đau bụng. Vận động nhẹ nhàng, chườm ấm có thể giúp giảm đau. Đau dữ dội, kéo dài hoặc ra máu quá nhiều cần đi khám.',
+      '<b>Thói quen sống:</b> căng thẳng, thức khuya kéo dài, ăn uống thất thường có thể làm rối loạn chu kì kinh nguyệt. Ngủ đủ giấc, vận động đều đặn (khuyến nghị cho vị thành niên khoảng 60 phút mỗi ngày) giúp cơ thể phát triển cân đối.'
     ],
     morong: [
-      '<b>So sánh:</b> hô hấp hiếu khí tạo ra nhiều ATP hơn lên men rất nhiều lần từ cùng một phân tử glucose. Hãy giải thích vì sao vận động nhẹ nhàng, đều đặn hiệu quả hơn gắng sức đột ngột.',
-      '<b>Ứng dụng lên men:</b> làm sữa chua, muối dưa nhờ vi khuẩn lactic.',
-      '<b>Thử thách 1 tuần:</b> lập và thực hiện kế hoạch ăn sáng – ngủ đủ giấc – vận động, ghi lại mức độ tập trung mỗi ngày.'
+      '<b>Hô hấp hiếu khí và lên men:</b> hô hấp hiếu khí tạo ra nhiều ATP hơn lên men rất nhiều lần từ cùng một phân tử glucose.',
+      '<b>Vi khuẩn lactic có lợi:</b> ở âm đạo có các vi khuẩn lactic lên men tạo acid, giữ môi trường hơi acid giúp hạn chế vi khuẩn, nấm gây bệnh. Thụt rửa sâu, dùng dung dịch vệ sinh mạnh thường xuyên làm mất cân bằng này, dễ gây viêm nhiễm.',
+      '<b>Thử thách 1 tuần:</b> lập và thực hiện kế hoạch giữ thói quen tốt cho sức khỏe sinh sản (ngủ đủ, vận động, quần áo thoáng, vệ sinh đúng cách), ghi lại kết quả.'
     ]
   },
   quiz: [
     { q: '"Đồng tiền năng lượng" của tế bào là', a: ['ATP', 'Glucose', 'ADN', 'CO₂'], c: 0, e: 'ATP cung cấp năng lượng trực tiếp cho hầu hết hoạt động của tế bào.' },
-    { q: 'Chu trình Krebs và chuỗi truyền electron diễn ra ở', a: ['Ti thể', 'Lục lạp', 'Ribosome', 'Nhân'], c: 0, e: 'Hai giai đoạn này diễn ra trong ti thể; đường phân diễn ra ở tế bào chất.' },
-    { q: 'Enzyme mất hoạt tính khi sốt rất cao vì', a: ['Protein enzyme bị biến tính', 'Enzyme bị biến thành ATP', 'Enzyme bị đào thải qua mồ hôi', 'Enzyme nhân đôi quá nhanh'], c: 0, e: 'Nhiệt độ cao làm thay đổi cấu trúc không gian của protein enzyme.' },
-    { q: 'Bỏ bữa sáng dễ làm khó tập trung vì', a: ['Não thiếu glucose để tạo năng lượng', 'Não có quá nhiều ATP', 'Tế bào não ngừng phân chia', 'Ti thể bị phá hủy'], c: 0, e: 'Glucose là nguyên liệu chính để tế bào não tạo ATP.' },
-    { q: 'Tập thể dục đều đặn giúp tế bào cơ', a: ['Tăng số lượng ti thể, tạo nhiều năng lượng hơn', 'Mất bớt ti thể', 'Chỉ còn lên men', 'Không cần oxygen nữa'], c: 0, e: 'Tế bào cơ thích nghi với luyện tập bằng cách tăng số ti thể.' }
+    { q: 'Vai trò của ti thể ở tinh trùng là', a: ['Tạo ATP cung cấp năng lượng cho đuôi chuyển động', 'Chứa vật chất di truyền của bố', 'Phân giải lớp vỏ trứng', 'Thực hiện quang hợp'], c: 0, e: 'Ti thể ở đoạn giữa hô hấp tạo ATP để đuôi chuyển động.' },
+    { q: 'Tinh hoàn nằm trong bìu, ngoài ổ bụng vì', a: ['Quá trình tạo tinh trùng cần nhiệt độ thấp hơn thân nhiệt', 'Tinh trùng cần ánh sáng', 'Tinh hoàn cần nhiều oxygen hơn', 'Ổ bụng không có mạch máu'], c: 0, e: 'Enzyme tạo tinh trùng hoạt động tốt ở nhiệt độ thấp hơn thân nhiệt vài độ.' },
+    { q: 'Enzyme mất hoạt tính khi nhiệt độ quá cao vì', a: ['Protein enzyme bị biến tính', 'Enzyme bị biến thành ATP', 'Enzyme bị đào thải qua mồ hôi', 'Enzyme nhân đôi quá nhanh'], c: 0, e: 'Nhiệt độ cao làm thay đổi cấu trúc không gian của protein enzyme.' },
+    { q: 'Vi khuẩn lactic có lợi ở âm đạo giúp', a: ['Tạo môi trường acid hạn chế vi khuẩn, nấm gây bệnh', 'Gây viêm nhiễm', 'Cung cấp ATP cho trứng', 'Làm tăng nhiệt độ cơ thể'], c: 0, e: 'Lên men lactic tạo acid, bảo vệ cơ quan sinh dục nữ.' }
   ],
   nhiemvu: [
     { m: 'nen', t: 'Sơ đồ hô hấp tế bào', d: 'Vẽ sơ đồ 3 giai đoạn hô hấp tế bào: nơi diễn ra, nguyên liệu, sản phẩm.' },
-    { m: 'nen', t: 'Nhật kí 3 ngày', d: 'Ghi lại 3 ngày: giờ ăn sáng, giờ ngủ, mức độ tập trung trên lớp (thang 1–5).' },
-    { m: 'vandung', t: 'Phân tích nhật kí của em', d: 'Từ nhật kí 3 ngày, giải thích mối liên hệ giữa ăn uống, giấc ngủ và sự tập trung bằng kiến thức hô hấp tế bào.' },
-    { m: 'vandung', t: 'Infographic "Đừng bỏ bữa sáng"', d: 'Làm infographic giải thích vì sao không nên bỏ bữa sáng.' },
-    { m: 'morong', t: 'Thử thách 1 tuần', d: 'Lập kế hoạch ăn – ngủ – vận động 1 tuần, thực hiện và báo cáo kết quả.' },
-    { m: 'morong', t: 'Làm sữa chua', d: 'Làm sữa chua tại nhà, quay video giải thích quá trình lên men lactic.' }
+    { m: 'nen', t: 'Năng lượng cho tinh trùng', d: 'Vẽ sơ đồ: đường trong tinh dịch → ti thể → ATP → đuôi chuyển động.' },
+    { m: 'vandung', t: '5 thói quen bảo vệ cơ quan sinh sản', d: 'Làm infographic, mỗi thói quen kèm 1 câu giải thích bằng kiến thức enzyme, ATP hoặc vi khuẩn có lợi.' },
+    { m: 'vandung', t: 'Đau bụng kinh – hiểu đúng', d: 'Viết đoạn văn giải thích nguyên nhân và cách chăm sóc bản thân khi đau bụng kinh, khi nào cần đi khám (có thể không ghi tên).' },
+    { m: 'morong', t: 'Thử thách 1 tuần', d: 'Lập kế hoạch 1 tuần giữ thói quen tốt cho sức khỏe sinh sản, thực hiện và báo cáo kết quả.' },
+    { m: 'morong', t: 'Làm sữa chua', d: 'Làm sữa chua tại nhà, quay video giải thích quá trình lên men lactic và liên hệ vai trò của vi khuẩn lactic có lợi.' }
   ]
 },
 {
-  id: 5, ten: 'Chu kì tế bào và nguyên phân', skvtn: 'Ung thư và phòng ngừa',
-  hook: 'Mỗi ngày cơ thể tạo ra hàng tỉ tế bào mới để thay thế tế bào già. Điều gì xảy ra khi tế bào "mất phanh"?',
-  muctieu: ['Trình bày các giai đoạn của chu kì tế bào và các kì nguyên phân', 'Nêu ý nghĩa của nguyên phân', 'Giải thích cơ sở tế bào của ung thư và biện pháp phòng ngừa'],
+  id: 5, ten: 'Chu kì tế bào và nguyên phân', skvtn: 'Kinh nguyệt, sự phát triển của thai và phòng ung thư cổ tử cung',
+  hook: 'Mỗi tháng, lớp niêm mạc tử cung bong ra rồi được tái tạo lại. Tế bào làm điều đó bằng cách nào? Vì sao virus HPV có thể gây ung thư cổ tử cung?',
+  muctieu: ['Trình bày các giai đoạn của chu kì tế bào và các kì nguyên phân', 'Nêu ý nghĩa của nguyên phân trong tái tạo niêm mạc tử cung và phát triển phôi, thai', 'Giải thích cơ sở tế bào của ung thư cổ tử cung do HPV và biện pháp phòng ngừa'],
   noidung: {
     nen: [
       '<b>Chu kì tế bào</b> gồm kì trung gian và quá trình nguyên phân (pha M).',
       '<b>Kì trung gian:</b> pha G1 (tế bào lớn lên), pha S (ADN và nhiễm sắc thể nhân đôi), pha G2 (chuẩn bị phân chia).',
       '<b>Nguyên phân:</b> kì đầu (NST co xoắn, màng nhân biến mất) → kì giữa (NST xếp thành 1 hàng ở mặt phẳng xích đạo) → kì sau (NST tách về 2 cực) → kì cuối (hình thành 2 nhân mới) → phân chia tế bào chất.',
       '<b>Kết quả:</b> 1 tế bào mẹ 2n → 2 tế bào con 2n giống hệt nhau.',
-      '<b>Ý nghĩa:</b> giúp cơ thể lớn lên, thay thế tế bào già, tái tạo vết thương.'
+      '<b>Ý nghĩa:</b> giúp cơ thể lớn lên, thay thế tế bào già, tái tạo mô. Từ một hợp tử, nguyên phân liên tiếp tạo thành phôi và thai.'
     ],
     vandung: [
-      'Chu kì tế bào được kiểm soát chặt chẽ tại các <b>điểm kiểm soát</b>. Khi gen điều hòa chu kì bị sai hỏng → tế bào phân chia liên tục, không kiểm soát → hình thành <b>khối u</b>.',
-      '<b>U lành</b> không lan sang mô khác; <b>u ác (ung thư)</b> xâm lấn và có thể di căn theo máu, bạch huyết.',
-      '<b>Yếu tố nguy cơ:</b> khói thuốc lá, rượu bia, tia UV, một số virus (HPV liên quan ung thư cổ tử cung, virus viêm gan B liên quan ung thư gan), thực phẩm mốc, cháy khét.',
-      '<b>Phòng ngừa:</b> không hút thuốc, hạn chế rượu bia, che chắn nắng, ăn nhiều rau quả, tiêm vắc-xin (HPV, viêm gan B) theo tư vấn của cơ sở y tế, khám sức khỏe định kì.'
+      '<b>Niêm mạc tử cung:</b> sau mỗi kì kinh, các tế bào niêm mạc tử cung nguyên phân dưới tác động của hormone estrogen để tái tạo lớp niêm mạc mới, chuẩn bị đón trứng đã thụ tinh.',
+      '<b>Phôi, thai:</b> những tuần đầu mang thai, tế bào phôi nguyên phân rất nhanh nên rất nhạy cảm. Rượu bia, thuốc lá, một số loại thuốc có thể gây dị tật. Người mang thai không tự ý dùng thuốc.',
+      '<b>HPV và ung thư cổ tử cung:</b> HPV lây chủ yếu qua quan hệ tình dục. Một số chủng HPV làm hỏng cơ chế kiểm soát chu kì tế bào ở cổ tử cung → tế bào phân chia không kiểm soát → sau nhiều năm có thể thành ung thư. HPV cũng liên quan đến một số ung thư khác ở cả nam và nữ.',
+      '<b>Phòng ngừa:</b> tiêm vắc-xin HPV theo tư vấn của cơ sở y tế (hiệu quả nhất khi tiêm ở tuổi vị thành niên, trước khi có quan hệ tình dục), quan hệ tình dục an toàn, khám phụ khoa và tầm soát định kì khi trưởng thành.'
     ],
     morong: [
-      '<b>Vì sao hóa trị có thể gây rụng tóc?</b> Thuốc tác động mạnh lên tế bào phân chia nhanh; tế bào nang tóc cũng phân chia nhanh nên bị ảnh hưởng.',
+      '<b>Ung thư tinh hoàn</b> thường gặp ở nam giới trẻ. Khi tự kiểm tra thấy khối cứng hoặc thay đổi bất thường ở tinh hoàn cần đi khám sớm.',
+      '<b>Nguồn tế bào tạo tinh trùng:</b> ở nam, tinh nguyên bào trong tinh hoàn nguyên phân liên tục để duy trì nguồn tế bào, sau đó mới bước vào giảm phân tạo tinh trùng.',
       '<b>Kiểm chứng thông tin:</b> tìm thông tin về vắc-xin HPV từ nguồn chính thống (Bộ Y tế, WHO), so sánh với một bài viết trên mạng xã hội.',
       '<b>Sáng tạo:</b> làm mô hình động các kì nguyên phân bằng đất nặn, quay video tua nhanh.'
     ]
@@ -440,21 +443,21 @@ const LESSONS = [
   quiz: [
     { q: 'Trong kì trung gian, ADN nhân đôi ở pha', a: ['S', 'G1', 'G2', 'M'], c: 0, e: 'Pha S (synthesis) là pha tổng hợp – ADN nhân đôi.' },
     { q: 'Ở kì giữa của nguyên phân, nhiễm sắc thể', a: ['Xếp thành một hàng ở mặt phẳng xích đạo', 'Tách về hai cực tế bào', 'Dãn xoắn hoàn toàn', 'Bắt đầu nhân đôi'], c: 0, e: 'Kì giữa NST co xoắn cực đại và xếp thành 1 hàng.' },
-    { q: 'Từ 1 tế bào 2n qua nguyên phân tạo ra', a: ['2 tế bào 2n', '4 tế bào n', '2 tế bào n', '1 tế bào 4n'], c: 0, e: 'Nguyên phân giữ nguyên bộ NST 2n ở tế bào con.' },
-    { q: 'Ung thư hình thành khi', a: ['Tế bào phân chia không kiểm soát do sai hỏng gen điều hòa chu kì', 'Tế bào ngừng phân chia hoàn toàn', 'Tế bào thiếu nước', 'Tế bào có quá nhiều ti thể'], c: 0, e: 'Mất kiểm soát chu kì tế bào là cơ sở hình thành khối u.' },
-    { q: 'Biện pháp giúp phòng ung thư cổ tử cung hiệu quả là', a: ['Tiêm vắc-xin HPV theo tư vấn y tế', 'Uống nhiều nước ngọt', 'Dùng kháng sinh thường xuyên', 'Phơi nắng nhiều'], c: 0, e: 'Phần lớn ung thư cổ tử cung liên quan đến nhiễm HPV; vắc-xin giúp phòng ngừa.' }
+    { q: 'Niêm mạc tử cung được tái tạo sau mỗi kì kinh nhờ quá trình', a: ['Nguyên phân', 'Giảm phân', 'Thụ tinh', 'Lên men'], c: 0, e: 'Tế bào niêm mạc nguyên phân dưới tác động của estrogen.' },
+    { q: 'Một số chủng HPV có thể gây ung thư cổ tử cung vì chúng', a: ['Làm tế bào cổ tử cung phân chia mất kiểm soát', 'Phá hủy toàn bộ ti thể', 'Làm tế bào ngừng phân chia', 'Biến tế bào thành giao tử'], c: 0, e: 'HPV làm hỏng cơ chế kiểm soát chu kì tế bào.' },
+    { q: 'Biện pháp giúp phòng ung thư cổ tử cung hiệu quả là', a: ['Tiêm vắc-xin HPV theo tư vấn y tế', 'Uống kháng sinh thường xuyên', 'Thụt rửa âm đạo hằng ngày', 'Ăn kiêng chất béo'], c: 0, e: 'Vắc-xin HPV phòng các chủng HPV nguy cơ cao.' }
   ],
   nhiemvu: [
     { m: 'nen', t: 'Sơ đồ các kì nguyên phân', d: 'Vẽ sơ đồ các kì nguyên phân (tế bào 2n = 4), chụp ảnh nộp.' },
     { m: 'nen', t: 'Trò chơi sắp xếp', d: 'Tạo trò chơi Wordwall sắp xếp đúng thứ tự các kì nguyên phân, gửi link.' },
-    { m: 'vandung', t: '6 thói quen giảm nguy cơ ung thư', d: 'Làm infographic, mỗi thói quen kèm 1 câu giải thích ở mức tế bào.' },
-    { m: 'vandung', t: 'Khói thuốc và ung thư phổi', d: 'Viết đoạn văn giải thích vì sao khói thuốc lá có thể gây ung thư phổi.' },
-    { m: 'morong', t: 'Tờ rơi vắc-xin', d: 'Thiết kế tờ rơi về vắc-xin HPV hoặc viêm gan B dựa trên nguồn chính thống (ghi rõ nguồn).' },
+    { m: 'vandung', t: 'Từ hợp tử đến thai nhi', d: 'Làm infographic về vai trò của nguyên phân trong sự phát triển phôi, thai và những điều người mẹ cần tránh.' },
+    { m: 'vandung', t: 'Vì sao nên tiêm vắc-xin HPV sớm?', d: 'Viết đoạn văn giải thích bằng kiến thức chu kì tế bào.' },
+    { m: 'morong', t: 'Tờ rơi vắc-xin HPV', d: 'Thiết kế tờ rơi về HPV và ung thư cổ tử cung dựa trên nguồn chính thống (ghi rõ nguồn).' },
     { m: 'morong', t: 'Mô hình động nguyên phân', d: 'Làm mô hình bằng đất nặn và quay video tua nhanh có thuyết minh.' }
   ]
 },
 {
-  id: 6, ten: 'Giảm phân', skvtn: 'Sức khỏe sinh sản vị thành niên',
+  id: 6, ten: 'Giảm phân', skvtn: 'Dậy thì, thụ tinh, phòng tránh mang thai sớm',
   hook: 'Vì sao từ tuổi dậy thì cơ thể đã có thể sinh con dù chưa trưởng thành? Những thay đổi ấy bắt đầu từ loại tế bào nào?',
   muctieu: ['Trình bày diễn biến và kết quả của giảm phân', 'So sánh nguyên phân và giảm phân', 'Vận dụng hiểu biết để chăm sóc sức khỏe sinh sản, phòng tránh mang thai sớm'],
   noidung: {
@@ -472,6 +475,7 @@ const LESSONS = [
     ],
     morong: [
       '<b>Rối loạn giảm phân:</b> NST phân li không bình thường → giao tử thừa hoặc thiếu NST → có thể gây hội chứng Down (3 NST số 21). Nguy cơ tăng khi mẹ sinh con ở tuổi cao.',
+      '<b>Kết hôn cận huyết</b> làm tăng khả năng con nhận cùng lúc hai bản gen bệnh từ bố và mẹ, dễ mắc bệnh di truyền.',
       '<b>Bảng so sánh</b> nguyên phân và giảm phân: loại tế bào, số lần phân bào, số tế bào con, bộ NST, ý nghĩa.',
       '<b>Kết nối cộng đồng:</b> tìm hiểu và giới thiệu các kênh tư vấn sức khỏe sinh sản tin cậy cho vị thành niên ở địa phương.'
     ]
@@ -502,7 +506,7 @@ const SURVEY = {
     'Tôi thích thực hiện các nhiệm vụ học tập môn Sinh học.',
     'Tôi tập trung trong suốt giờ học Sinh học.',
     'Tôi muốn chia sẻ kiến thức Sinh học đã học với bạn bè, người thân.',
-    'Hiểu biết về tế bào giúp tôi chăm sóc sức khỏe bản thân tốt hơn.',
+    'Hiểu biết về tế bào giúp tôi chăm sóc sức khỏe sinh sản của bản thân tốt hơn.',
     'Tôi cảm thấy tự tin khi học môn Sinh học.'
   ],
   TH: [
@@ -520,7 +524,7 @@ const SURVEY = {
   SCALE: ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Phân vân', 'Đồng ý', 'Hoàn toàn đồng ý']
 };
 
-const QA_TOPICS = ['Dinh dưỡng, ăn uống', 'Rượu bia, thuốc lá, chất gây nghiện', 'Dậy thì, kinh nguyệt, cơ thể', 'Sức khỏe sinh sản, tình dục an toàn', 'Bệnh tật, ung thư, vắc-xin', 'Giấc ngủ, vận động, tâm lí', 'Kiến thức Sinh học khác'];
+const QA_TOPICS = ['Dậy thì, thay đổi cơ thể, hormone', 'Kinh nguyệt, vệ sinh cơ quan sinh dục', 'Tinh trùng, trứng, thụ tinh, mang thai', 'Tình dục an toàn, biện pháp tránh thai', 'HIV, bệnh lây truyền qua đường tình dục', 'HPV, vắc-xin, ung thư cơ quan sinh sản', 'Kiến thức Sinh học khác'];
 
 /* =====================================================================
    3. LƯU TRỮ & KẾT NỐI
@@ -690,11 +694,11 @@ function viewLogin() {
     <button class="${LOGIN_TAB === 'hv' ? 'on' : ''}" onclick="LOGIN_TAB='hv';viewLogin()">Học viên</button>
     <button class="${LOGIN_TAB === 'gv' ? 'on' : ''}" onclick="LOGIN_TAB='gv';viewLogin()">Giáo viên – Quản trị</button></div>`;
   if (LOGIN_TAB === 'gv') return render(`
-  <div class="hero"><h1>Chào mừng đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản, sức khỏe vị thành niên</p></div>
+  <div class="hero"><h1>Chào mừng đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản vị thành niên</p></div>
   <div class="card" style="max-width:480px;margin:0 auto">${tabs}${teacherLoginForm()}</div>
   ${gallerySection()}`);
   render(`
-  <div class="hero"><h1>Chào mừng em đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản, sức khỏe vị thành niên</p></div>
+  <div class="hero"><h1>Chào mừng em đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản vị thành niên</p></div>
   <div class="card" style="max-width:480px;margin:0 auto">
     ${tabs}
     <form onsubmit="doLogin(event)">
@@ -784,7 +788,7 @@ function viewHome() {
       return `<div class="card lesson">
         <div class="small muted">Bài ${l.id}</div>
         <h3>${esc(l.ten)}</h3>
-        <span class="tag">Sức khỏe: ${esc(l.skvtn)}</span>
+        <span class="tag">SKSS: ${esc(l.skvtn)}</span>
         <div class="prog"><i style="width:${st.parts / 3 * 100}%"></i></div>
         <div class="small muted">${st.done ? 'Đã hoàn thành' : st.parts + '/3 phần (kiểm tra, nhiệm vụ, nhật kí)'}${st.best != null ? ' · Điểm cao nhất: ' + fx(st.best) : ''}</div>
         ${s2 ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : '<span class="badge b-lock">Chưa mở</span>'}
@@ -882,7 +886,7 @@ function viewDiagnostic() {
       <div class="q"><div class="t">Em học hiệu quả nhất bằng cách nào? (chọn nhiều)</div>${ck('pc', ['Xem video, hình ảnh', 'Đọc tài liệu, ghi chép', 'Nghe giảng, thảo luận', 'Làm thực hành, sản phẩm'])}</div>
       <div class="q"><div class="t">Thiết bị em dùng để học (chọn nhiều)</div>${ck('tb', ['Điện thoại thông minh', 'Máy tính, laptop', 'Có mạng Internet ổn định ở nhà', 'Chỉ dùng được mạng ở trung tâm'])}</div>
       <div class="q"><div class="t">Thời gian em có thể tự học môn Sinh mỗi tuần</div>${rd('tg', ['Dưới 30 phút', '30–60 phút', '1–2 giờ', 'Trên 2 giờ'])}</div>
-      <div class="q"><div class="t">Chủ đề sức khỏe em quan tâm (chọn nhiều)</div>${ck('qt', QA_TOPICS.slice(0, 6))}</div>
+      <div class="q"><div class="t">Chủ đề sức khỏe sinh sản em quan tâm (chọn nhiều)</div>${ck('qt', QA_TOPICS.slice(0, 6))}</div>
     </div>
     <button class="btn" type="submit">Nộp bài</button>
   </form>`);
@@ -998,7 +1002,7 @@ function viewLesson(id, tab) {
   }
   render(`<div class="small muted"><a href="#">Trang chính</a> › Bài ${id}</div>
     <h1>Bài ${id}. ${esc(L.ten)}</h1>
-    <div class="row"><span class="lesson"><span class="tag">Sức khỏe vị thành niên: ${esc(L.skvtn)}</span></span> ${lvBadge(lv)}</div>
+    <div class="row"><span class="lesson"><span class="tag">Sức khỏe sinh sản: ${esc(L.skvtn)}</span></span> ${lvBadge(lv)}</div>
     <div class="tabs">${tabs.map(([k, t]) => `<a class="${k === tab ? 'on' : ''}" href="#bai/${id}/${k}">${t}</a>`).join('')}</div>
     ${body}
     ${st.done ? `<div class="note" style="margin-top:16px">Em đã hoàn thành bài này. ${id < LESSONS.length ? `<a href="#bai/${id + 1}">Sang bài ${id + 1}</a>` : '<a href="#hoso">Xem hồ sơ học tập</a>'}</div>` : ''}`);
@@ -1063,7 +1067,7 @@ function viewProfile() {
 
 /* ---------- Hỏi đáp ẩn danh ---------- */
 async function viewQA() {
-  render(`<h1>Hỏi đáp sức khỏe vị thành niên</h1>
+  render(`<h1>Hỏi đáp sức khỏe sinh sản</h1>
   <div class="note">Câu hỏi được gửi <b>ẩn danh</b>: hệ thống không lưu tên hay mã học viên của em. Giáo viên (và nhân viên y tế nếu cần) sẽ trả lời công khai bên dưới.</div>
   <div class="card" style="margin-top:14px"><form onsubmit="submitQA(event)">
     <label class="f" for="qaTopic">Chủ đề</label><select id="qaTopic">${QA_TOPICS.map(t => `<option>${esc(t)}</option>`).join('')}</select>
@@ -1441,7 +1445,7 @@ function makeDemo() {
       }
     }
   });
-  add('HoiDap', { ThoiGian: day(10), ChuDe: QA_TOPICS[1], CauHoi: '(Mẫu) Thuốc lá điện tử có hại hơn thuốc lá thường không?', TraLoi: '', ThoiGianTraLoi: '' });
+  add('HoiDap', { ThoiGian: day(10), ChuDe: QA_TOPICS[1], CauHoi: '(Mẫu) Kinh nguyệt không đều ở tuổi dậy thì có bình thường không?', TraLoi: '', ThoiGianTraLoi: '' });
   saveDB(); TEACHER.data = dedupe(DB); toast('Đã tạo dữ liệu mẫu (mã bắt đầu bằng MAU-).'); TEACHER.tab = 'tongquan'; renderTeacher();
 }
 
@@ -1704,7 +1708,7 @@ function lsView() {
   <div id="lsPrev"></div>
   <div class="card" style="margin-top:14px"><h3>1. Thông tin chung</h3>
     <label class="f">Tên bài</label><input type="text" value="${esc(d.ten)}" oninput="TEACHER.ls.draft.ten=this.value;lsDirty()">
-    <label class="f">Chủ đề sức khỏe vị thành niên / SKSS gắn kèm</label><input type="text" value="${esc(d.skvtn)}" oninput="TEACHER.ls.draft.skvtn=this.value;lsDirty()">
+    <label class="f">Chủ đề sức khỏe sinh sản gắn kèm</label><input type="text" value="${esc(d.skvtn)}" oninput="TEACHER.ls.draft.skvtn=this.value;lsDirty()">
     <label class="f">Câu hỏi khởi động</label>${ta(d.hook, 'TEACHER.ls.draft.hook=this.value', 60)}
     <label class="f">Mục tiêu bài học (mỗi dòng một mục tiêu)</label>${ta(d.muctieu.join('\n'), 'TEACHER.ls.draft.muctieu=linesOf(this.value)', 80)}</div>
   ${LV.map((m, k) => `<div class="card" style="margin-top:14px"><h3>${k + 2}. Học liệu mức ${lvBadge(m)}</h3>
@@ -1756,7 +1760,7 @@ async function lsReset() {
 function lsPreview() {
   const { value: d } = lsValidate(); const box = document.getElementById('lsPrev');
   box.innerHTML = `<div class="card" style="margin-top:14px;border:2px solid var(--primary)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Xem trước: Bài ${TEACHER.ls.id}. ${esc(d.ten)}</h3><button class="btn sm ghost" onclick="document.getElementById('lsPrev').innerHTML=''">Đóng</button></div>
-    <p><span class="lesson"><span class="tag">Sức khỏe vị thành niên: ${esc(d.skvtn)}</span></span></p>
+    <p><span class="lesson"><span class="tag">Sức khỏe sinh sản: ${esc(d.skvtn)}</span></span></p>
     <div class="hook"><b>Câu hỏi khởi động:</b> ${esc(d.hook)}</div>
     <h3 style="margin-top:12px">Mục tiêu</h3><ul>${d.muctieu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     ${LV.map(m => `<div class="content" style="margin-top:10px"><h3>${lvBadge(m)}</h3>${d.video[m] ? videoEmbed(d.video[m]) : ''}<ul>${d.noidung[m].map(x => `<li>${mdLite(x)}</li>`).join('')}</ul></div>`).join('')}
