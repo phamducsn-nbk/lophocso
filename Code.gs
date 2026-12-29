@@ -15,7 +15,10 @@ const ADMINS = [
 // Đổi chuỗi này sẽ làm mọi người (học viên và quản trị) phải đăng nhập lại.
 const SECRET = 'DOI_CHUOI_BI_MAT_NAY_THANH_CHUOI_DAI_BAT_KI';
 
+// Loại dữ liệu học viên được ghi
 const ALLOWED = ['HocVien', 'ChanDoan', 'KiemTra', 'KhaoSat', 'Quiz', 'NhiemVu', 'NhatKy', 'HoiDap', 'HoatDong'];
+// Loại dữ liệu được đọc (thêm DanhGia: nhận xét của giáo viên, chỉ quản trị được ghi)
+const READ_TYPES = ALLOWED.concat(['DanhGia']);
 const ACC_SHEET = 'TaiKhoan';
 const ACC_HEADERS = ['MaHV', 'MatKhau', 'HoTen', 'Lop', 'CapNhat'];
 const MAX_CELL = 5000; // giới hạn độ dài mỗi ô
@@ -36,6 +39,13 @@ function doPost(e) {
       return out({ ok: true, profile: { MaHV: ma, HoTen: acc.HoTen, Lop: acc.Lop }, token: makeToken(ma), data: studentData(ma) });
     }
 
+    // ----- Học viên tải lại dữ liệu của mình (ví dụ nhận xét mới của giáo viên) -----
+    if (type === 'myData') {
+      const ma = norm(body.ma);
+      if (!ma || body.token !== makeToken(ma) || !findAccount(ma)) return out({ ok: false, error: 'Phiên đăng nhập không hợp lệ' });
+      return out({ ok: true, data: studentData(ma) });
+    }
+
     // ----- Đăng nhập quản trị -----
     if (type === 'adminLogin') {
       const ad = ADMINS.filter(a => a.user === String(body.user || '').trim())[0];
@@ -44,7 +54,7 @@ function doPost(e) {
     }
 
     // ----- Chức năng quản trị -----
-    if (['TraLoi', 'accounts', 'saveAccounts', 'deleteAccount', 'saveContent', 'deleteContent'].indexOf(type) >= 0) {
+    if (['TraLoi', 'accounts', 'saveAccounts', 'deleteAccount', 'saveContent', 'deleteContent', 'review'].indexOf(type) >= 0) {
       if (!isAdmin(body.user, body.token)) return out({ ok: false, error: 'Phiên quản trị không hợp lệ, hãy đăng nhập lại' });
       if (type === 'TraLoi') return out(answerQuestion(String(body.id || ''), String(body.text || '')));
       if (type === 'accounts') return out({ ok: true, data: readAccounts() });
@@ -53,6 +63,13 @@ function doPost(e) {
       const ad = ADMINS.filter(a => a.user === String(body.user))[0];
       if (type === 'saveContent') return out(saveContent(String(body.key || ''), body.value, ad ? ad.ten : body.user));
       if (type === 'deleteContent') return out(deleteContent(String(body.key || '')));
+      if (type === 'review') {
+        const d = body.data || {};
+        if (!d.NhiemVuId || !d.MaHV) return out({ ok: false, error: 'Thiếu thông tin sản phẩm' });
+        d.NguoiDanhGia = ad ? ad.ten : String(body.user);
+        appendRow('DanhGia', d);
+        return out({ ok: true });
+      }
     }
 
     // ----- Ghi dữ liệu học tập (cần đăng nhập) -----
@@ -87,7 +104,7 @@ function doGet(e) {
     if (p.action === 'all') {
       if (!isAdmin(p.user, p.token)) return out({ ok: false, error: 'Phiên quản trị không hợp lệ, hãy đăng nhập lại' });
       const data = {};
-      ALLOWED.forEach(t => { data[t] = readSheet(t); });
+      READ_TYPES.forEach(t => { data[t] = readSheet(t); });
       return out({ ok: true, data: data });
     }
     return out({ ok: false, error: 'Thiếu tham số action' });
@@ -169,7 +186,7 @@ function deleteAccount(ma) {
 }
 function studentData(ma) {
   const data = {};
-  ALLOWED.filter(t => t !== 'HoiDap').forEach(t => {
+  READ_TYPES.filter(t => t !== 'HoiDap').forEach(t => {
     data[t] = readSheet(t).filter(r => norm(r.MaHV) === ma);
   });
   return data;
@@ -177,7 +194,7 @@ function studentData(ma) {
 
 /* ---------- Nội dung đăng tải (ngân hàng câu hỏi, bài học) ---------- */
 const CONTENT_SHEET = 'NoiDung';
-const CONTENT_KEY = /^(SURVEY_HT|SURVEY_TH|TEST|QUIZ_[1-9]|LESSON_[1-9])$/;
+const CONTENT_KEY = /^(SETTINGS|SURVEY_HT|SURVEY_TH|TEST|QUIZ_[1-9]|LESSON_[1-9])$/;
 function contentSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(CONTENT_SHEET);

@@ -41,6 +41,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav a,.nav button{color:var(--primary-ink);text-decoration:none;background:transparent;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
 .nav a:hover,.nav button:hover{background:var(--primary-soft)}
 .nav a.on{background:var(--primary);color:#fff}
+.gvtabs{display:flex;flex-direction:column;gap:6px;margin:14px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.gvtabs .tg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.gvtabs .tgl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:96px}
+.gvtabs a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--primary-ink);font-weight:600;font-size:14px}
+.gvtabs a:hover{background:var(--primary-soft)}
+.gvtabs a.on{background:var(--primary);color:#fff}
+@media print{.gvtabs,.navbar,.topbar,select{display:none}}
 .gallery .banner{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/1;background:#eef2f1}
 .gallery .grid{margin-top:14px;grid-template-columns:repeat(4,1fr)}
 @media (max-width:760px){.gallery .grid{grid-template-columns:repeat(2,1fr)}}
@@ -195,7 +202,7 @@ const CONFIG = {
     { ma: '10A2', nhom: 'DC' }
   ],
 
-  // Mở giai đoạn cuối (kiểm tra cuối chủ đề + khảo sát cuối kì). Đổi thành true khi kết thúc thực nghiệm.
+  // Giá trị mặc định khi chưa lưu cài đặt. Nên bật/tắt ở trang quản trị, thẻ "Cài đặt lớp học".
   MO_GIAI_DOAN_CUOI: false,
 
   // Ngưỡng xếp mức từ bài kiểm tra đầu vào (% số câu đúng)
@@ -529,7 +536,7 @@ const QA_TOPICS = ['Dậy thì, thay đổi cơ thể, hormone', 'Kinh nguyệt,
 /* =====================================================================
    3. LƯU TRỮ & KẾT NỐI
    ===================================================================== */
-const TYPES = ['HocVien', 'ChanDoan', 'KiemTra', 'KhaoSat', 'Quiz', 'NhiemVu', 'NhatKy', 'HoiDap', 'HoatDong'];
+const TYPES = ['HocVien', 'ChanDoan', 'KiemTra', 'KhaoSat', 'Quiz', 'NhiemVu', 'NhatKy', 'HoiDap', 'HoatDong', 'DanhGia'];
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return k in mem ? mem[k] : d; } },
@@ -747,6 +754,7 @@ function logout() { ME = null; store.del('lhs_me'); go('#'); }
 
 /* ---------- Trang chính ---------- */
 function viewHome() {
+  maybeReloadContent();
   const tn = ME.Nhom === 'TN';
   const s1 = hasDone('KhaoSat', 'TRUOC');
   const s2 = hasDone('KiemTra', 'TRUOC');
@@ -777,7 +785,7 @@ function viewHome() {
       <div class="prog" style="margin-top:10px"><i style="width:${doneLessons / LESSONS.length * 100}%"></i></div>
       <div class="small muted" style="margin-top:4px">Đã hoàn thành ${doneLessons}/${LESSONS.length} bài</div></div></div>` : ''}
     ${stepCard(tn ? 4 : 3, s4a && s4b, 'Kiểm tra cuối chủ đề và khảo sát cuối kì', 'Làm khi giáo viên mở giai đoạn cuối.',
-      !s4a ? '#kiemtra' : '#khaosat/sau', !CONFIG.MO_GIAI_DOAN_CUOI || !s2, !CONFIG.MO_GIAI_DOAN_CUOI ? 'Chưa mở' : 'Làm bước 2 trước')}
+      !s4a ? '#kiemtra' : '#khaosat/sau', !finalOpen() || !s2, !finalOpen() ? 'Chưa mở' : 'Làm bước 2 trước')}
   </div>`;
   if (tn) {
     html += `<h2>Lộ trình học ${lv ? lvBadge(lv) : ''}</h2>
@@ -791,7 +799,7 @@ function viewHome() {
         <span class="tag">SKSS: ${esc(l.skvtn)}</span>
         <div class="prog"><i style="width:${st.parts / 3 * 100}%"></i></div>
         <div class="small muted">${st.done ? 'Đã hoàn thành' : st.parts + '/3 phần (kiểm tra, nhiệm vụ, nhật kí)'}${st.best != null ? ' · Điểm cao nhất: ' + fx(st.best) : ''}</div>
-        ${s2 ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : '<span class="badge b-lock">Chưa mở</span>'}
+        ${s2 && lessonOpen(l.id) ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : `<span class="badge b-lock">${s2 ? lessonLockText(l.id) : 'Chưa mở'}</span>`}
       </div>`;
     }).join('')}
     </div>`;
@@ -836,7 +844,7 @@ function likertItems(prefix, items) {
     <div class="likert">${SURVEY.SCALE.map((s, k) => `<label><input type="radio" name="${prefix}${i + 1}" value="${k + 1}"><b>${k + 1}</b><span>${s}</span></label>`).join('')}</div></div>`).join('');
 }
 function viewSurvey(loai) {
-  if (loai === 'SAU' && !CONFIG.MO_GIAI_DOAN_CUOI) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
+  if (loai === 'SAU' && !finalOpen()) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
   if (hasDone('KhaoSat', loai)) return render(`<div class="card"><h2 style="margin-top:0">Em đã hoàn thành khảo sát này.</h2><a class="btn" href="#">Về trang chính</a></div>`);
   render(`
   <h1>Khảo sát ${loai === 'TRUOC' ? 'đầu kì' : 'cuối kì'}</h1>
@@ -900,7 +908,7 @@ async function submitDiagnostic(ev) {
   if (!tg) return toast('Em hãy chọn thời gian tự học mỗi tuần.');
   const pct = g.correct / g.total * 100;
   const muc = pct >= CONFIG.NGUONG_DAU_VAO.MO_RONG ? 'morong' : pct >= CONFIG.NGUONG_DAU_VAO.VAN_DUNG ? 'vandung' : 'nen';
-  await send('KiemTra', Object.assign(base(), { Loai: 'TRUOC', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: g.detail.join('') }));
+  await send('KiemTra', Object.assign(base(), { Loai: 'TRUOC', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: g.detail.join(''), MaBo: qsig(TEST) }));
   await send('ChanDoan', Object.assign(base(), { PhongCach: vals('pc').join('; '), ThietBi: vals('tb').join('; '), ThoiGianTuHoc: tg, QuanTam: vals('qt').join('; '), DiemDauVao: round(g.correct / g.total * 10), Muc: muc }));
   toast('Đã nộp bài!');
   viewDiagnostic();
@@ -909,7 +917,7 @@ async function submitDiagnostic(ev) {
 /* ---------- Kiểm tra cuối chủ đề ---------- */
 let POST_ORDER = null;
 function viewPostTest() {
-  if (!CONFIG.MO_GIAI_DOAN_CUOI) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
+  if (!finalOpen()) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
   if (hasDone('KiemTra', 'SAU')) {
     const r = mine('KiemTra').find(x => x.Loai === 'SAU');
     return render(`<div class="card"><h2 style="margin-top:0">Em đã hoàn thành kiểm tra cuối chủ đề</h2><p>Điểm: <b>${fx(num(r.Diem))}/10</b></p>
@@ -927,7 +935,7 @@ async function submitPostTest(ev) {
   const g = gradeQs(list, 'st', false);
   if (g.missing) return toast(`Em còn ${g.missing} câu chưa chọn.`);
   const detail = TEST.map((_, i) => g.detail[POST_ORDER.indexOf(i)]).join('');
-  await send('KiemTra', Object.assign(base(), { Loai: 'SAU', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: detail }));
+  await send('KiemTra', Object.assign(base(), { Loai: 'SAU', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: detail, MaBo: qsig(TEST) }));
   toast('Đã nộp bài!');
   viewPostTest();
 }
@@ -947,6 +955,8 @@ let TASK_SEL = null;
 function viewLesson(id, tab) {
   const L = LESSONS.find(l => l.id === id);
   if (!L || !hasDone('KiemTra', 'TRUOC')) return go('#');
+  if (!lessonOpen(id)) return render(`<div class="card"><h2 style="margin-top:0">Bài ${id} chưa mở</h2><p>${lessonLockText(id)}. Em hãy học các bài đang mở trước nhé.</p><a class="btn" href="#">Về trang chính</a></div>`);
+  if (tab === 'nhiemvu') refreshMine(() => { if (location.hash === '#bai/' + id + '/nhiemvu') { KEEP_SCROLL = true; viewLesson(id, 'nhiemvu'); } });
   const lv = currentLevel() || 'nen';
   const st = lessonStatus(id);
   const tabs = [['khoidong', 'Khởi động'], ['hoclieu', 'Học liệu'], ['kiemtra', 'Kiểm tra nhanh' + (st.quiz ? ' ✓' : '')], ['nhiemvu', 'Nhiệm vụ' + (st.tasks ? ' ✓' : '')], ['nhatky', 'Nhật kí tự học' + (st.journal ? ' ✓' : '')]];
@@ -987,7 +997,7 @@ function viewLesson(id, tab) {
       <textarea id="tkText"></textarea>
       <p class="small muted">Với ảnh chụp: tải lên Google Drive, chọn "Bất kỳ ai có đường liên kết đều xem được" rồi dán link.</p>
       <button class="btn" type="submit">Nộp sản phẩm</button></form></div>` : ''}
-    ${done.length ? `<h3 style="margin-top:18px">Sản phẩm đã nộp</h3><ul>${done.map(r => `<li>${esc(r.NhiemVu)} – ${fmtTime(r.ThoiGian)}${r.SanPham ? ` · <a href="${esc(r.SanPham)}" target="_blank" rel="noopener">xem</a>` : ''}</li>`).join('')}</ul>` : ''}`;
+    ${done.length ? `<h3 style="margin-top:18px">Sản phẩm đã nộp</h3><div class="stack">${done.map(r => `<div class="card" style="padding:12px"><b>${esc(r.NhiemVu)}</b> <span class="small muted">– ${fmtTime(r.ThoiGian)}</span>${r.SanPham ? ` · <a href="${esc(r.SanPham)}" target="_blank" rel="noopener">xem</a>` : ''}<div style="margin-top:6px">${reviewHTMLForStudent(r.Id)}</div></div>`).join('')}</div>` : ''}`;
   } else if (tab === 'nhatky') {
     const js = mine('NhatKy').filter(r => +r.Bai === id);
     body = `<div class="card"><form onsubmit="submitJournal(event,${id})">
@@ -1020,7 +1030,7 @@ async function submitQuiz(ev, id) {
   if (pct >= CONFIG.NGUONG_QUIZ.LEN_MUC && idx < 2) idx++;
   else if (pct < CONFIG.NGUONG_QUIZ.XUONG_MUC && idx > 0) idx--;
   const after = LV[idx];
-  await send('Quiz', Object.assign(base(), { Bai: id, Muc: before, Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, MucSau: after }));
+  await send('Quiz', Object.assign(base(), { Bai: id, Muc: before, Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, MucSau: after, ChiTiet: g.detail.join(''), MaBo: qsig(L.quiz) }));
   const msg = after !== before ? (LV.indexOf(after) > LV.indexOf(before) ? `Tuyệt vời! Em được gợi ý lên mức ${lvBadge(after)}.` : `Em nên củng cố thêm ở mức ${lvBadge(after)}. Hãy xem lại học liệu nhé.`) : `Em tiếp tục ở mức ${lvBadge(after)}.`;
   document.getElementById('qzRes').innerHTML = `<div class="note" style="margin-top:14px"><b>Kết quả: ${g.correct}/${g.total} câu đúng (${fx(g.correct / g.total * 10)}/10).</b> ${msg}
     <div class="row" style="margin-top:8px"><button class="btn sm ghost" onclick="viewLesson(${id},'kiemtra')">Làm lại</button><a class="btn sm" href="#bai/${id}/nhiemvu">Sang phần Nhiệm vụ</a></div></div>`;
@@ -1045,6 +1055,7 @@ async function submitJournal(ev, id) {
 
 /* ---------- Hồ sơ học tập ---------- */
 function viewProfile() {
+  refreshMine(() => { if (location.hash === '#hoso') { KEEP_SCROLL = true; viewProfile(); } });
   const lv = currentLevel();
   const hist = mine('ChanDoan').map(r => ({ t: r.ThoiGian, m: r.Muc, s: 'Đầu vào' })).concat(mine('Quiz').map(r => ({ t: r.ThoiGian, m: r.MucSau, s: 'Sau kiểm tra nhanh bài ' + r.Bai })))
     .sort((a, b) => String(a.t).localeCompare(String(b.t)));
@@ -1062,7 +1073,7 @@ function viewProfile() {
   <h2>Hành trình mức học</h2>
   <div class="card">${hist.length ? `<table><tr><th>Thời gian</th><th>Sự kiện</th><th>Mức</th></tr>${hist.map(h => `<tr><td>${fmtTime(h.t)}</td><td>${esc(h.s)}</td><td>${lvBadge(h.m)}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
   <h2>Sản phẩm</h2>
-  <div class="card">${mine('NhiemVu').length ? `<table><tr><th>Bài</th><th>Nhiệm vụ</th><th>Sản phẩm</th></tr>${mine('NhiemVu').map(r => `<tr><td>${esc(r.Bai)}</td><td>${esc(r.NhiemVu)}</td><td>${r.SanPham ? `<a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở</a>` : esc((r.MoTa || '').slice(0, 80))}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có sản phẩm.</p>'}</div>`);
+  <div class="card">${mine('NhiemVu').length ? `<table><tr><th>Bài</th><th>Nhiệm vụ</th><th>Sản phẩm</th><th>Nhận xét của giáo viên</th></tr>${mine('NhiemVu').map(r => `<tr><td>${esc(r.Bai)}</td><td>${esc(r.NhiemVu)}</td><td>${r.SanPham ? `<a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở</a>` : esc((r.MoTa || '').slice(0, 80))}</td><td>${reviewHTMLForStudent(r.Id)}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có sản phẩm.</p>'}</div>`);
 }
 
 /* ---------- Hỏi đáp ẩn danh ---------- */
@@ -1230,7 +1241,13 @@ function renderTeacher() {
   const lopF = TEACHER.filterLop;
   const D = {}; TYPES.forEach(t => D[t] = lopF ? all[t].filter(r => t === 'HoiDap' || r.Lop === lopF) : all[t]);
   const S = studentsTable(D);
-  const tabs = [['tongquan', 'Tổng quan'], ['hocvien', 'Học viên'], ['thucnghiem', 'Kết quả thực nghiệm'], ['sanpham', 'Sản phẩm'], ['nhatky', 'Nhật kí tự học'], ['hoidap', 'Hỏi đáp'], ['ykien', 'Ý kiến học viên'], ['taikhoan', 'Tài khoản học viên'], ['nganhang', 'Ngân hàng câu hỏi'], ['noidung', 'Nội dung bài học'], ['xuat', 'Xuất dữ liệu']];
+  const pending = all.HoiDap.filter(r => !r.TraLoi).length, unrev = D.NhiemVu.filter(r => !latestReview(D.DanhGia, r.Id)).length;
+  const GROUPS = [
+    ['1. Chuẩn bị', [['taikhoan', 'Tài khoản học viên'], ['nganhang', 'Ngân hàng câu hỏi'], ['noidung', 'Nội dung bài học'], ['caidat', 'Cài đặt lớp học']]],
+    ['2. Theo dõi', [['tongquan', 'Tổng quan'], ['theodoi', 'Theo dõi bài học'], ['hocvien', 'Học viên'], ['sanpham', 'Sản phẩm' + (unrev ? ` (${unrev})` : '')], ['nhatky', 'Nhật kí tự học'], ['hoidap', 'Hỏi đáp' + (pending ? ` (${pending})` : '')]]],
+    ['3. Kết quả', [['thucnghiem', 'Kết quả thực nghiệm'], ['ykien', 'Ý kiến học viên'], ['xuat', 'Xuất dữ liệu']]]
+  ];
+  const tabs = GROUPS.flatMap(g => g[1]);
   const t = TEACHER.tab;
   let body = '';
   if (t === 'tongquan') {
@@ -1265,11 +1282,11 @@ function renderTeacher() {
     ${statsSection(S, 'KTTruoc', 'KTSau', 'Kết quả kiểm tra kiến thức', 10, '0–10 điểm')}
     ${statsSection(S, 'HTTruoc', 'HTSau', 'Hứng thú học tập (khảo sát)', 5, 'Likert 1–5')}
     ${statsSection(S, 'THTruoc', 'THSau', 'Năng lực tự học (khảo sát)', 5, 'Likert 1–5')}
-    <h2>Mức trung bình từng câu khảo sát</h2>${itemTable(D)}`;
+    <h2>Mức trung bình từng câu khảo sát</h2>${itemTable(D)}
+    ${reliabilitySection(D)}
+    ${testItemSection(D)}`;
   } else if (t === 'sanpham') {
-    const rows = D.NhiemVu.slice().sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
-    body = `<div class="tablewrap"><table><tr><th>Thời gian</th><th>Học viên</th><th>Lớp</th><th>Bài</th><th>Nhiệm vụ</th><th>Mức nhiệm vụ</th><th>Sản phẩm</th></tr>
-    ${rows.map(r => `<tr><td>${fmtTime(r.ThoiGian)}</td><td>${esc(r.HoTen)} (${esc(r.MaHV)})</td><td>${esc(r.Lop)}</td><td>${esc(r.Bai)}</td><td>${esc(r.NhiemVu)}</td><td>${LV.includes(r.Muc) ? lvBadge(r.Muc) : ''}</td><td>${r.SanPham ? `<a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở link</a><br>` : ''}<span class="small">${esc(r.MoTa || '')}</span></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Chưa có sản phẩm.</td></tr>'}</table></div>`;
+    body = reviewView(D);
   } else if (t === 'nhatky') {
     const rows = D.NhatKy.slice().sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
     body = `<div class="tablewrap"><table><tr><th>Thời gian</th><th>Học viên</th><th>Bài</th><th>Mục tiêu</th><th>Đã học được</th><th>Khó khăn</th><th class="num">Tự đánh giá</th><th>Kế hoạch</th></tr>
@@ -1283,6 +1300,10 @@ function renderTeacher() {
   } else if (t === 'ykien') {
     const rows = D.KhaoSat.filter(r => r.Loai === 'SAU' && (r.YKienThich || r.GopY));
     body = `<div class="tablewrap"><table><tr><th>Học viên</th><th>Lớp</th><th>Điều thích nhất</th><th>Góp ý</th></tr>${rows.map(r => `<tr><td>${esc(r.HoTen)}</td><td>${esc(r.Lop)}</td><td>${esc(r.YKienThich)}</td><td>${esc(r.GopY)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Chưa có ý kiến (khảo sát cuối kì).</td></tr>'}</table></div>`;
+  } else if (t === 'caidat') {
+    body = settingsView();
+  } else if (t === 'theodoi') {
+    body = trackView(D);
   } else if (t === 'taikhoan') {
     body = accountsView();
   } else if (t === 'nganhang') {
@@ -1302,7 +1323,7 @@ function renderTeacher() {
   <div class="row"><span class="muted small">${ONLINE() ? 'Dữ liệu từ Google Sheets' : 'Chế độ thử – dữ liệu trên trình duyệt này'}</span>
     <select style="width:auto" onchange="TEACHER.filterLop=this.value;renderTeacher()"><option value="">Tất cả lớp</option>${CONFIG.LOP.map(l => `<option ${lopF === l.ma ? 'selected' : ''} value="${esc(l.ma)}">${esc(l.ma)} (${l.nhom})</option>`).join('')}</select>
     ${ONLINE() ? '<button class="btn sm ghost" onclick="teacherRefresh()">Tải lại dữ liệu</button>' : ''}</div>
-  <div class="tabs">${tabs.map(([k, n]) => `<a class="${k === t ? 'on' : ''}" href="#gv/${k}">${n}</a>`).join('')}</div>
+  <div class="gvtabs">${GROUPS.map(([g, list]) => `<div class="tg"><span class="tgl">${g}</span>${list.map(([k, n]) => `<a class="${k === t ? 'on' : ''}" href="#gv/${k}">${n}</a>`).join('')}</div>`).join('')}</div>
   ${body}`);
 }
 function itemTable(D) {
@@ -1426,8 +1447,10 @@ function makeDemo() {
       add('HocVien', Object.assign({ ThoiGian: day(40) }, b));
       const ks = (loai, h, t, d) => { const r = Object.assign({ ThoiGian: day(d), Loai: loai }, b); let sh = 0, st = 0; SURVEY.HT.forEach((_, k) => { const v = clamp(Math.round(h + rnd(-0.8, 0.8)), 1, 5); r['HT' + (k + 1)] = v; sh += v; }); SURVEY.TH.forEach((_, k) => { const v = clamp(Math.round(t + rnd(-0.8, 0.8)), 1, 5); r['TH' + (k + 1)] = v; st += v; }); r.HT = round(sh / SURVEY.HT.length); r.TH = round(st / SURVEY.TH.length); add('KhaoSat', r); };
       ks('TRUOC', ht, th, 39); ks('SAU', ht + dh, th + dh, 1);
-      add('KiemTra', Object.assign({ ThoiGian: day(39), Loai: 'TRUOC', Diem: round(pre / 15 * 10), SoCauDung: pre, TongCau: 15 }, b));
-      add('KiemTra', Object.assign({ ThoiGian: day(1), Loai: 'SAU', Diem: round(post / 15 * 10), SoCauDung: post, TongCau: 15 }, b));
+      const det = (k, n, bias) => { const idx = shuffle([...Array(n).keys()].map(i => ({ i, w: Math.random() + (bias ? bias[i] || 0 : 0) }))).sort((x, y) => y.w - x.w).slice(0, k).map(x => x.i); return [...Array(n).keys()].map(i => idx.includes(i) ? '1' : '0').join(''); };
+      const ease = TEST.map((_, i) => (i % 5) * 0.25);
+      add('KiemTra', Object.assign({ ThoiGian: day(39), Loai: 'TRUOC', Diem: round(pre / 15 * 10), SoCauDung: pre, TongCau: 15, ChiTiet: det(pre, 15, ease), MaBo: qsig(TEST) }, b));
+      add('KiemTra', Object.assign({ ThoiGian: day(1), Loai: 'SAU', Diem: round(post / 15 * 10), SoCauDung: post, TongCau: 15, ChiTiet: det(post, 15, ease), MaBo: qsig(TEST) }, b));
       const pct = pre / 15 * 100; let m = pct >= CONFIG.NGUONG_DAU_VAO.MO_RONG ? 'morong' : pct >= CONFIG.NGUONG_DAU_VAO.VAN_DUNG ? 'vandung' : 'nen';
       add('ChanDoan', Object.assign({ ThoiGian: day(39), Muc: m, DiemDauVao: round(pre / 15 * 10) }, b));
       if (nhom === 'TN') {
@@ -1436,7 +1459,8 @@ function makeDemo() {
           const sc = clamp(Math.round(rnd(1, 5.4)), 0, 5); let idx = LV.indexOf(m);
           if (sc * 20 >= CONFIG.NGUONG_QUIZ.LEN_MUC && idx < 2) idx++; else if (sc * 20 < CONFIG.NGUONG_QUIZ.XUONG_MUC && idx > 0) idx--;
           add('HoatDong', Object.assign({ ThoiGian: day(38 - L * 6), Bai: L, Muc: m, HanhDong: 'XemHocLieu' }, b));
-          add('Quiz', Object.assign({ ThoiGian: day(37 - L * 6), Bai: L, Muc: m, Diem: sc * 2, SoCauDung: sc, TongCau: 5, MucSau: LV[idx] }, b));
+          const ql = LESSONS[L - 1].quiz;
+          add('Quiz', Object.assign({ ThoiGian: day(37 - L * 6), Bai: L, Muc: m, Diem: round(sc / ql.length * 10), SoCauDung: sc, TongCau: ql.length, MucSau: LV[idx], ChiTiet: det(Math.min(sc, ql.length), ql.length, ql.map((_, i) => i === 2 ? -0.6 : 0)), MaBo: qsig(ql) }, b));
           m = LV[idx];
           const tk = LESSONS[L - 1].nhiemvu[Math.floor(rnd(0, 6))];
           add('NhiemVu', Object.assign({ ThoiGian: day(36 - L * 6), Bai: L, Muc: tk.m, NhiemVu: tk.t, SanPham: '', MoTa: '(Dữ liệu mẫu)' }, b));
@@ -1466,6 +1490,7 @@ LESSONS.forEach(L => { DEFAULTS['QUIZ_' + L.id] = clone(L.quiz); DEFAULTS['LESSO
 let CONTENT_META = {};
 
 function getContent(key) {
+  if (key === 'SETTINGS') return clone(SETTINGS);
   if (key === 'SURVEY_HT') return clone(SURVEY.HT);
   if (key === 'SURVEY_TH') return clone(SURVEY.TH);
   if (key === 'TEST') return clone(TEST);
@@ -1474,6 +1499,7 @@ function getContent(key) {
 }
 function setContent(key, v) {
   v = clone(v);
+  if (key === 'SETTINGS') { SETTINGS = Object.assign({ final: false, lessons: {} }, v); return; }
   if (key === 'SURVEY_HT') SURVEY.HT = v;
   else if (key === 'SURVEY_TH') SURVEY.TH = v;
   else if (key === 'TEST') { TEST.length = 0; v.forEach(x => TEST.push(x)); }
@@ -1767,6 +1793,204 @@ function lsPreview() {
     ${d.tailieu.length ? `<h3>Tài liệu thêm</h3><ul>${d.tailieu.map(t => `<li><a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.ten)}</a></li>`).join('')}</ul>` : ''}
     <h3>Nhiệm vụ</h3><div class="grid g3">${d.nhiemvu.map(t => `<div class="choice"><div>${lvBadge(t.m)}</div><b>${esc(t.t)}</b><span class="small muted">${esc(t.d)}</span></div>`).join('')}</div></div>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* =====================================================================
+   9. CÀI ĐẶT LỚP HỌC, THEO DÕI BÀI HỌC, NHẬN XÉT SẢN PHẨM, PHÂN TÍCH
+   ===================================================================== */
+let SETTINGS = { final: !!CONFIG.MO_GIAI_DOAN_CUOI, lessons: {} };
+DEFAULTS.SETTINGS = clone(SETTINGS);
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function lessonRule(id) { return (SETTINGS.lessons && SETTINGS.lessons[id]) || { mode: 'open', date: '' }; }
+function lessonOpen(id) { const r = lessonRule(id); if (r.mode === 'closed') return false; if (r.mode === 'date') return !!r.date && todayStr() >= r.date; return true; }
+function fmtDate(s) { if (!s) return ''; const p = s.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : s; }
+function lessonLockText(id) { const r = lessonRule(id); return r.mode === 'date' && r.date ? 'Mở từ ' + fmtDate(r.date) : 'Chưa mở'; }
+function finalOpen() { return !!SETTINGS.final; }
+function qsig(list) { let h = 0; const s = list.map(q => q.q + '#' + q.a.length).join('|'); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+
+/* ---------- Thẻ Cài đặt lớp học ---------- */
+TEACHER.st = null;
+function stEnsure() { if (!TEACHER.st) TEACHER.st = clone(SETTINGS); if (!TEACHER.st.lessons) TEACHER.st.lessons = {}; }
+function settingsView() {
+  stEnsure(); const S = TEACHER.st;
+  const rule = id => S.lessons[id] || { mode: 'open', date: '' };
+  const status = id => { const r = rule(id); if (r.mode === 'closed') return '<span class="badge b-lock">Đóng</span>'; if (r.mode === 'date') return r.date && todayStr() >= r.date ? '<span class="badge b-ok">Đang mở</span>' : `<span class="badge b-wait">Sẽ mở ${fmtDate(r.date) || '(chưa chọn ngày)'}</span>`; return '<span class="badge b-ok">Đang mở</span>'; };
+  return `<p class="muted small" style="margin-top:0">Điều khiển nhịp học của lớp thực nghiệm. Học viên chỉ vào được bài đang mở. Bấm <b>Lưu cài đặt</b> sau khi thay đổi; học viên nhận cài đặt mới khi mở lại trang.</p>
+  <div class="row">${metaBadge('SETTINGS')}</div>
+  <div class="card" style="margin-top:14px"><h3>1. Lịch mở bài học</h3>
+    <div class="row" style="margin-bottom:10px"><button class="btn sm ghost" onclick="stAll('open')">Mở tất cả</button><button class="btn sm ghost" onclick="stAll('closed')">Đóng tất cả</button>
+      <span class="small muted">Xếp lịch mỗi tuần 1 bài, bắt đầu từ</span><input type="date" id="stStart" style="width:auto"><button class="btn sm ghost" onclick="stWeekly()">Tạo lịch</button></div>
+    <div class="tablewrap"><table><tr><th>Bài</th><th>Cách mở</th><th>Ngày mở</th><th>Trạng thái hôm nay</th></tr>
+    ${LESSONS.map(L => { const r = rule(L.id); return `<tr><td>Bài ${L.id}. ${esc(L.ten)}</td>
+      <td><select style="width:auto" onchange="stSet(${L.id},'mode',this.value)"><option value="open" ${r.mode === 'open' ? 'selected' : ''}>Mở ngay</option><option value="date" ${r.mode === 'date' ? 'selected' : ''}>Mở từ ngày</option><option value="closed" ${r.mode === 'closed' ? 'selected' : ''}>Đóng</option></select></td>
+      <td><input type="date" value="${esc(r.date || '')}" style="width:auto" ${r.mode === 'date' ? '' : 'disabled'} onchange="stSet(${L.id},'date',this.value)"></td><td>${status(L.id)}</td></tr>`; }).join('')}
+    </table></div>
+    <p class="small muted">Bài đã mở thì học viên vẫn vào lại được để ôn tập. Đóng một bài đang học không xóa dữ liệu học viên đã làm.</p></div>
+  <div class="card" style="margin-top:14px"><h3>2. Giai đoạn cuối (công đoạn 3)</h3>
+    <label class="opt" style="max-width:640px"><input type="checkbox" ${S.final ? 'checked' : ''} onchange="TEACHER.st.final=this.checked;rerenderKeep()"> <span><b>Mở kiểm tra cuối chủ đề và khảo sát cuối kì</b> cho cả lớp thực nghiệm và lớp đối chứng</span></label>
+    <p class="small muted">Chỉ bật khi lớp thực nghiệm đã học xong 6 bài. Hai lớp nên làm trong cùng một tuần.</p></div>
+  <div class="row" style="margin-top:14px"><button class="btn" onclick="stSave()">Lưu cài đặt</button><button class="btn sm ghost" onclick="TEACHER.st=null;rerenderKeep()">Hủy thay đổi chưa lưu</button></div>`;
+}
+function stSet(id, f, v) { stEnsure(); const r = TEACHER.st.lessons[id] || { mode: 'open', date: '' }; r[f] = v; if (f === 'mode' && v === 'date' && !r.date) r.date = todayStr(); TEACHER.st.lessons[id] = r; rerenderKeep(); }
+function stAll(mode) { stEnsure(); LESSONS.forEach(L => { TEACHER.st.lessons[L.id] = { mode, date: '' }; }); rerenderKeep(); }
+function stWeekly() {
+  const v = document.getElementById('stStart').value; if (!v) return toast('Hãy chọn ngày bắt đầu.');
+  stEnsure(); const d0 = new Date(v + 'T00:00:00');
+  LESSONS.forEach((L, i) => { const d = new Date(d0.getTime() + i * 7 * 86400000); TEACHER.st.lessons[L.id] = { mode: 'date', date: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }; });
+  rerenderKeep(); toast('Đã xếp lịch. Bấm Lưu cài đặt để áp dụng.');
+}
+async function stSave() {
+  stEnsure(); const v = clone(TEACHER.st);
+  const bad = LESSONS.filter(L => v.lessons[L.id] && v.lessons[L.id].mode === 'date' && !v.lessons[L.id].date);
+  if (bad.length) return alert('Chưa chọn ngày mở cho: ' + bad.map(L => 'Bài ' + L.id).join(', '));
+  if (v.final && !SETTINGS.final && !confirm('Mở giai đoạn cuối? Học viên sẽ làm được kiểm tra cuối chủ đề và khảo sát cuối kì.')) return;
+  try { await saveContentKey('SETTINGS', v); } catch (e) { return toast('Lỗi khi lưu: ' + e.message, 5000); }
+  TEACHER.st = null; toast('Đã lưu cài đặt lớp học.'); rerenderKeep();
+}
+
+/* ---------- Thẻ Theo dõi bài học ---------- */
+TEACHER.td = 1;
+function firstAttempts(D, bai) {
+  const by = {}; D.Quiz.filter(r => +r.Bai === bai).sort((a, b) => String(a.ThoiGian).localeCompare(String(b.ThoiGian))).forEach(r => { const k = String(r.MaHV); if (!by[k]) by[k] = r; });
+  return by;
+}
+function itemRates(recs, list) {
+  const sig = qsig(list), n = list.length;
+  const ok = recs.filter(r => r.ChiTiet && String(r.ChiTiet).length === n && (!r.MaBo || r.MaBo === sig));
+  return { n: ok.length, skipped: recs.length - ok.length, rate: list.map((_, i) => ok.length ? ok.filter(r => String(r.ChiTiet)[i] === '1').length / ok.length : null) };
+}
+function rateBar(v, warnBelow) {
+  if (v == null) return '–';
+  const pct = Math.round(v * 100); const warn = pct < warnBelow;
+  return `<div class="bar" style="grid-template-columns:1fr 48px" data-tip="${pct}% học viên làm đúng"><div class="track"><div class="fill" style="width:${pct}%;background:${warn ? 'var(--accent)' : 'var(--primary)'}"></div></div><span class="v">${pct}%</span></div>`;
+}
+function trackView(D) {
+  const id = TEACHER.td, L = LESSONS.find(l => l.id === id);
+  const S = studentsTable(D).filter(s => s.Nhom === 'TN');
+  const first = firstAttempts(D, id);
+  const has = (t, ma) => D[t].some(r => String(r.MaHV) === ma && +r.Bai === id);
+  const best = ma => { const q = D.Quiz.filter(r => String(r.MaHV) === ma && +r.Bai === id); return q.length ? Math.max(...q.map(r => num(r.Diem) || 0)) : null; };
+  const lvNow = s => s.MucHienTai || 'nen';
+  const groups = LV.map(m => ({ m, list: S.filter(s => lvNow(s) === m) }));
+  const cnt = f => S.filter(f).length;
+  const viewed = s => D.HoatDong.some(r => String(r.MaHV) === s.MaHV && +r.Bai === id);
+  const ir = itemRates(Object.values(first), L.quiz);
+  const hardest = L.quiz.map((q, i) => ({ q, i, v: ir.rate[i] })).filter(x => x.v != null).sort((a, b) => a.v - b.v);
+  const notes = D.NhatKy.filter(r => +r.Bai === id && String(r.KhoKhan || '').trim()).sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
+  const tick = b => b ? '<span style="color:var(--ok);font-weight:700">✓</span>' : '<span class="muted">–</span>';
+  return `<p class="muted small" style="margin-top:0">Dùng đầu giờ học: xem ai đã tự học trước ở nhà, chia nhóm theo mức, biết câu nào cần giảng lại. Chỉ tính lớp thực nghiệm.</p>
+  <div class="row"><select onchange="TEACHER.td=+this.value;rerenderKeep()" style="width:auto;max-width:100%">${LESSONS.map(l => `<option value="${l.id}" ${l.id === id ? 'selected' : ''}>Bài ${l.id}. ${esc(l.ten)}</option>`).join('')}</select>
+    ${lessonOpen(id) ? '<span class="badge b-ok">Đang mở</span>' : `<span class="badge b-lock">${lessonLockText(id)}</span>`}<button class="btn sm ghost" onclick="window.print()">In trang này</button></div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card"><div class="muted small">Đã xem học liệu</div><div class="kpi">${cnt(viewed)}/${S.length}</div></div>
+    <div class="card"><div class="muted small">Đã làm kiểm tra nhanh</div><div class="kpi">${cnt(s => !!first[s.MaHV])}/${S.length}</div></div>
+    <div class="card"><div class="muted small">Đã nộp sản phẩm</div><div class="kpi">${cnt(s => has('NhiemVu', s.MaHV))}/${S.length}</div></div>
+    <div class="card"><div class="muted small">Đã viết nhật kí</div><div class="kpi">${cnt(s => has('NhatKy', s.MaHV))}/${S.length}</div></div>
+  </div>
+  <h2>Chia nhóm theo mức hiện tại</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">${groups.map(g => `<div class="card"><h3>${lvBadge(g.m)} <span class="muted small">${g.list.length} học viên</span></h3>
+    <p class="small muted" style="margin-top:0">${g.m === 'nen' ? 'Giáo viên kèm trực tiếp, củng cố kiến thức cốt lõi.' : g.m === 'vandung' ? 'Thảo luận tình huống sức khỏe sinh sản, giải thích bằng kiến thức tế bào.' : 'Làm sản phẩm, dự án; hỗ trợ bạn ở nhóm khác.'}</p>
+    ${g.list.length ? `<table><tr><th>Học viên</th><th title="Đã xem học liệu">HL</th><th class="num" title="Điểm kiểm tra nhanh lần đầu / cao nhất">KTN</th><th title="Đã nộp sản phẩm">SP</th><th title="Đã viết nhật kí">NK</th></tr>
+    ${g.list.map(s => { const f = first[s.MaHV]; const b = best(s.MaHV); return `<tr style="${f ? '' : 'background:#fff4e5'}"><td>${esc(s.HoTen)}<div class="small muted">${esc(s.MaHV)}</div></td><td>${tick(viewed(s))}</td><td class="num">${f ? fx(num(f.Diem)) + (b != null && b !== num(f.Diem) ? ' / ' + fx(b) : '') : '–'}</td><td>${tick(has('NhiemVu', s.MaHV))}</td><td>${tick(has('NhatKy', s.MaHV))}</td></tr>`; }).join('')}</table>` : '<p class="muted small">Không có học viên.</p>'}</div>`).join('')}</div>
+  <p class="small muted">Dòng tô cam: chưa làm kiểm tra nhanh của bài này. HL: đã xem học liệu; KTN: điểm lần đầu / cao nhất; SP: đã nộp sản phẩm; NK: đã viết nhật kí.</p>
+  <h2>Câu kiểm tra nhanh nhiều học viên làm sai</h2>
+  <div class="card"><p class="small muted" style="margin-top:0">Tính theo lần làm đầu tiên của mỗi học viên (${ir.n} học viên${ir.skipped ? `; ${ir.skipped} bài làm với bộ câu hỏi cũ hoặc chưa có dữ liệu từng câu, không tính` : ''}). Câu dưới 60% làm đúng nên giảng lại đầu giờ.</p>
+    ${hardest.length ? `<table><tr><th>Câu</th><th>Nội dung</th><th style="width:220px">Tỉ lệ làm đúng</th></tr>${hardest.map(x => `<tr><td>${x.i + 1}</td><td>${esc(x.q.q)}<div class="small muted">Đáp án: ${esc(x.q.a[x.q.c])}</div></td><td>${rateBar(x.v, 60)}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
+  <h2>Học viên còn băn khoăn gì (từ nhật kí tự học)</h2>
+  <div class="card">${notes.length ? `<table><tr><th>Thời gian</th><th>Học viên</th><th>Điều còn băn khoăn</th><th class="num">Tự đánh giá</th></tr>${notes.map(r => `<tr><td>${fmtTime(r.ThoiGian)}</td><td>${esc(r.HoTen)}</td><td>${esc(r.KhoKhan)}</td><td class="num">${esc(r.MucHieu)}/5</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có.</p>'}</div>`;
+}
+
+/* ---------- Nhận xét, chấm sản phẩm ---------- */
+const XEP_LOAI = ['Tốt', 'Khá', 'Đạt', 'Cần hoàn thiện'];
+function latestReview(arr, nvId) { const r = (arr || []).filter(x => x.NhiemVuId === nvId).sort((a, b) => String(a.ThoiGian).localeCompare(String(b.ThoiGian))); return r.length ? r[r.length - 1] : null; }
+function reviewBadge(rv) {
+  if (!rv) return '<span class="badge b-wait">Chưa có nhận xét</span>';
+  const cls = rv.XepLoai === 'Cần hoàn thiện' ? 'b-lock' : 'b-ok';
+  return `<span class="badge ${cls}">${esc(rv.XepLoai)}${rv.Diem !== '' && rv.Diem != null ? ' · ' + fx(num(rv.Diem)) + ' điểm' : ''}</span>`;
+}
+TEACHER.rvFilter = { bai: '', only: 'chua' };
+function reviewView(D) {
+  const F = TEACHER.rvFilter;
+  let rows = D.NhiemVu.slice().sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
+  if (F.bai) rows = rows.filter(r => String(r.Bai) === F.bai);
+  const withRv = rows.map(r => ({ r, rv: latestReview(D.DanhGia, r.Id) }));
+  const shown = F.only === 'chua' ? withRv.filter(x => !x.rv) : F.only === 'roi' ? withRv.filter(x => x.rv) : withRv;
+  return `<div class="note small"><b>Gợi ý tiêu chí đánh giá:</b> (1) Đúng kiến thức tế bào; (2) Liên hệ đúng, phù hợp với sức khỏe sinh sản; (3) Sáng tạo, có đầu tư; (4) Trình bày rõ ràng, nộp đúng hạn. Nhận xét nên ngắn, nêu 1 điểm tốt và 1 điểm cần cải thiện. Học viên xem được nhận xét trong bài học và hồ sơ học tập.</div>
+  <div class="row" style="margin-top:12px"><select style="width:auto" onchange="TEACHER.rvFilter.bai=this.value;rerenderKeep()"><option value="">Tất cả các bài</option>${LESSONS.map(l => `<option value="${l.id}" ${F.bai === String(l.id) ? 'selected' : ''}>Bài ${l.id}</option>`).join('')}</select>
+    <select style="width:auto" onchange="TEACHER.rvFilter.only=this.value;rerenderKeep()"><option value="chua" ${F.only === 'chua' ? 'selected' : ''}>Chưa nhận xét (${withRv.filter(x => !x.rv).length})</option><option value="roi" ${F.only === 'roi' ? 'selected' : ''}>Đã nhận xét (${withRv.filter(x => x.rv).length})</option><option value="" ${F.only === '' ? 'selected' : ''}>Tất cả (${withRv.length})</option></select></div>
+  <div class="stack" style="margin-top:12px">${shown.map(({ r, rv }) => `<div class="card">
+    <div class="row" style="justify-content:space-between"><div><b>${esc(r.HoTen)}</b> <span class="muted small">(${esc(r.MaHV)} · ${esc(r.Lop)})</span><div class="small muted">Bài ${esc(r.Bai)} · ${fmtTime(r.ThoiGian)}</div></div><div class="row">${LV.includes(r.Muc) ? lvBadge(r.Muc) : ''}${reviewBadge(rv)}</div></div>
+    <div style="margin-top:6px"><b>${esc(r.NhiemVu)}</b></div>
+    ${r.SanPham ? `<div><a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở sản phẩm</a></div>` : ''}${r.MoTa ? `<div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(r.MoTa)}</div>` : ''}
+    <div class="grid" style="grid-template-columns:160px 120px 1fr auto;gap:8px;margin-top:10px;align-items:end">
+      <div><label class="f" style="margin-top:0">Xếp loại</label><select id="rvXL_${esc(r.Id)}">${XEP_LOAI.map(x => `<option ${rv && rv.XepLoai === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div><label class="f" style="margin-top:0">Điểm (0–10)</label><input type="text" inputmode="decimal" id="rvD_${esc(r.Id)}" value="${rv && rv.Diem !== '' && rv.Diem != null ? esc(rv.Diem) : ''}" placeholder="không bắt buộc"></div>
+      <div><label class="f" style="margin-top:0">Nhận xét</label><input type="text" id="rvNX_${esc(r.Id)}" value="${rv ? esc(rv.NhanXet) : ''}" placeholder="1 điểm tốt, 1 điểm cần cải thiện"></div>
+      <div><button class="btn sm" onclick="saveReview('${esc(r.Id)}')">${rv ? 'Cập nhật' : 'Lưu nhận xét'}</button></div>
+    </div></div>`).join('') || '<p class="muted">Không có sản phẩm nào trong mục này.</p>'}</div>`;
+}
+async function saveReview(nvId) {
+  const r = TEACHER.data.NhiemVu.find(x => x.Id === nvId); if (!r) return;
+  const dRaw = document.getElementById('rvD_' + nvId).value.trim(); const d = dRaw === '' ? '' : num(dRaw);
+  if (d !== '' && (d == null || d < 0 || d > 10)) return toast('Điểm phải từ 0 đến 10 (hoặc để trống).');
+  const rec = { Id: uid(), ThoiGian: new Date().toISOString(), NhiemVuId: nvId, MaHV: r.MaHV, HoTen: r.HoTen, Lop: r.Lop, Nhom: r.Nhom, Bai: r.Bai, NhiemVu: r.NhiemVu,
+    XepLoai: document.getElementById('rvXL_' + nvId).value, Diem: d, NhanXet: document.getElementById('rvNX_' + nvId).value.trim(), NguoiDanhGia: TEACHER.ten || TEACHER.user };
+  if (ONLINE()) { try { await apiPost({ type: 'review', ...gvAuth(), data: rec }); } catch (e) { return toast('Lỗi khi lưu: ' + e.message, 5000); } }
+  else { DB.DanhGia.push(rec); saveDB(); }
+  TEACHER.data.DanhGia.push(rec); toast('Đã lưu nhận xét cho ' + r.HoTen + '.'); rerenderKeep();
+}
+function reviewHTMLForStudent(nvId) {
+  const rv = latestReview(DB.DanhGia, nvId); if (!rv) return '<span class="small muted">Giáo viên chưa nhận xét.</span>';
+  return `${reviewBadge(rv)}${rv.NhanXet ? `<div class="small" style="margin-top:4px"><b>Nhận xét:</b> ${esc(rv.NhanXet)}</div>` : ''}`;
+}
+let LAST_REFRESH = 0;
+async function refreshMine(after) {
+  if (!ONLINE() || !ME || !ME.token || Date.now() - LAST_REFRESH < 30000) return;
+  LAST_REFRESH = Date.now();
+  try { const j = await apiPost({ type: 'myData', ma: ME.MaHV, token: ME.token }); mergeRecords(j.data); if (after) after(); } catch (e) { }
+}
+let CONTENT_AT = Date.now();
+function maybeReloadContent() {
+  if (!ONLINE() || Date.now() - CONTENT_AT < 10 * 60000) return;
+  CONTENT_AT = Date.now();
+  loadContent().then(() => { const h = location.hash || '#'; if (h === '#' && ME) viewHome(); });
+}
+
+/* ---------- Độ tin cậy thang đo và phân tích câu ---------- */
+function cronbach(rows, keys) {
+  const R = rows.map(r => keys.map(k => num(r[k]))).filter(v => v.every(x => x != null));
+  const k = keys.length; if (R.length < 3 || k < 2) return { n: R.length, a: null };
+  const varOf = a => { const m = ST.mean(a); return a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1); };
+  const sumItem = keys.reduce((s, _, j) => s + varOf(R.map(r => r[j])), 0);
+  const vt = varOf(R.map(r => r.reduce((s, x) => s + x, 0)));
+  return { n: R.length, a: vt ? (k / (k - 1)) * (1 - sumItem / vt) : null };
+}
+function alphaLabel(a) { if (a == null) return 'Chưa đủ dữ liệu (cần ít nhất 3 phiếu)'; return a >= 0.9 ? 'Rất tốt' : a >= 0.8 ? 'Tốt' : a >= 0.7 ? 'Chấp nhận được' : a >= 0.6 ? 'Tạm chấp nhận' : 'Chưa đạt – cần xem lại thang đo'; }
+function reliabilitySection(D) {
+  const rows = [];
+  [['TRUOC', 'Đầu kì'], ['SAU', 'Cuối kì']].forEach(([loai, ten]) => {
+    const ks = D.KhaoSat.filter(r => r.Loai === loai);
+    rows.push(['Hứng thú học tập (HT)', ten, SURVEY.HT.length, cronbach(ks, SURVEY.HT.map((_, i) => 'HT' + (i + 1)))]);
+    rows.push(['Năng lực tự học (TH)', ten, SURVEY.TH.length, cronbach(ks, SURVEY.TH.map((_, i) => 'TH' + (i + 1)))]);
+    const sig = qsig(TEST);
+    const kt = D.KiemTra.filter(r => r.Loai === loai && r.ChiTiet && String(r.ChiTiet).length === TEST.length && (!r.MaBo || r.MaBo === sig))
+      .map(r => { const o = {}; String(r.ChiTiet).split('').forEach((c, i) => o['c' + i] = c === '1' ? 1 : 0); return o; });
+    rows.push(['Bài kiểm tra kiến thức (KR-20)', ten, TEST.length, cronbach(kt, TEST.map((_, i) => 'c' + i))]);
+  });
+  return `<h2>Độ tin cậy của công cụ đo (Cronbach's alpha)</h2>
+  <div class="note small">Hệ số từ 0,7 trở lên cho thấy các câu trong cùng thang đo đo cùng một nội dung, kết quả đáng tin cậy. Với bài kiểm tra trắc nghiệm đúng/sai, hệ số này tương đương KR-20.</div>
+  <div class="tablewrap" style="margin-top:10px"><table><tr><th>Công cụ</th><th>Thời điểm</th><th class="num">Số câu</th><th class="num">Số phiếu</th><th class="num">Hệ số</th><th>Đánh giá</th></tr>
+  ${rows.map(([a, b, k, r]) => `<tr><td>${a}</td><td>${b}</td><td class="num">${k}</td><td class="num">${r.n}</td><td class="num">${r.a == null ? '–' : fx(r.a, 3)}</td><td>${alphaLabel(r.a)}</td></tr>`).join('')}</table></div>`;
+}
+function testItemSection(D) {
+  const pick = (loai, nhom) => itemRates(D.KiemTra.filter(r => r.Loai === loai && (!nhom || r.Nhom === nhom)), TEST);
+  const preAll = pick('TRUOC'), tnT = pick('TRUOC', 'TN'), tnS = pick('SAU', 'TN'), dcT = pick('TRUOC', 'DC'), dcS = pick('SAU', 'DC');
+  const diff = v => v == null ? '–' : v > 0.8 ? 'Dễ' : v >= 0.2 ? 'Vừa' : 'Khó';
+  return `<h2>Phân tích từng câu bài kiểm tra kiến thức</h2>
+  <div class="note small">Tỉ lệ học viên làm đúng mỗi câu. Độ khó tính theo đầu vào của cả hai lớp: trên 80% là câu dễ, 20–80% là câu vừa, dưới 20% là câu khó. Câu quá dễ hoặc quá khó nên thay ở lần áp dụng sau. Cột "Sau" cho biết kiến thức nào lớp thực nghiệm tiến bộ rõ nhất.</div>
+  <div class="tablewrap" style="margin-top:10px"><table><tr><th>Câu</th><th>Nội dung</th><th>Độ khó</th><th style="width:130px">TN trước</th><th style="width:130px">TN sau</th><th style="width:130px">ĐC trước</th><th style="width:130px">ĐC sau</th></tr>
+  ${TEST.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.q)}</td><td>${diff(preAll.rate[i])}</td><td>${rateBar(tnT.rate[i], 50)}</td><td>${rateBar(tnS.rate[i], 50)}</td><td>${rateBar(dcT.rate[i], 50)}</td><td>${rateBar(dcS.rate[i], 50)}</td></tr>`).join('')}</table></div>
+  <p class="small muted">Số bài: TN trước ${tnT.n}, TN sau ${tnS.n}, ĐC trước ${dcT.n}, ĐC sau ${dcS.n}.${preAll.skipped ? ' Một số bài làm với bộ câu hỏi cũ không được tính.' : ''}</p>`;
 }
 
 /* ---------- Chú thích khi rê chuột ---------- */

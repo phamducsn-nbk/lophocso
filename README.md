@@ -23,11 +23,15 @@ Trang web dạy học cá nhân hóa chủ đề "Sinh học tế bào" gắn v�
 
 Lớp đối chứng chỉ làm khảo sát và kiểm tra đầu/cuối để so sánh.
 
-**Giáo viên – Quản trị** (thẻ "Giáo viên – Quản trị" ở trang đăng nhập, hoặc đường dẫn `.../#gv`; đăng nhập bằng tên đăng nhập và mật khẩu khai báo trong `Code.gs`)
+**Giáo viên – Quản trị**: các thẻ chia 3 nhóm — *Chuẩn bị* (Tài khoản học viên, Ngân hàng câu hỏi, Nội dung bài học, Cài đặt lớp học), *Theo dõi* (Tổng quan, Theo dõi bài học, Học viên, Sản phẩm, Nhật kí tự học, Hỏi đáp), *Kết quả* (Kết quả thực nghiệm, Ý kiến học viên, Xuất dữ liệu). Vào bằng thẻ "Giáo viên – Quản trị" ở trang đăng nhập, hoặc đường dẫn `.../#gv`; đăng nhập bằng tên đăng nhập và mật khẩu khai báo trong `Code.gs`)
 - Tổng quan, phân bố mức học, tiến độ từng bài
 - Bảng học viên (tô màu học viên cần hỗ trợ)
 - **Kết quả thực nghiệm tự động:** trung bình, độ lệch chuẩn, t-test độc lập (kiểm chứng tương đương trước tác động, so sánh sau tác động), t-test phụ thuộc (trước – sau), mức ảnh hưởng SMD; tính cho kiến thức, hứng thú và tự học; điểm trung bình từng câu khảo sát
 - Xem sản phẩm, nhật kí, ý kiến học viên; trả lời câu hỏi ẩn danh
+- **Cài đặt lớp học:** mở từng bài ngay, đóng, hoặc mở từ một ngày; tạo lịch mỗi tuần 1 bài; bật giai đoạn cuối (kiểm tra cuối chủ đề + khảo sát cuối kì)
+- **Theo dõi bài học:** dùng đầu giờ — số học viên đã xem học liệu, làm kiểm tra nhanh, nộp sản phẩm, viết nhật kí; danh sách chia nhóm theo mức; câu kiểm tra nhanh nhiều em làm sai; những điều học viên còn băn khoăn
+- **Sản phẩm:** xếp loại (Tốt/Khá/Đạt/Cần hoàn thiện), chấm điểm, nhận xét; học viên xem nhận xét trong bài và hồ sơ học tập
+- **Kết quả thực nghiệm** có thêm độ tin cậy thang đo (Cronbach's alpha, KR-20) và phân tích từng câu bài kiểm tra (độ khó, tỉ lệ đúng trước – sau)
 - **Ngân hàng câu hỏi:** đăng tải, sửa bộ khảo sát hứng thú (HT), tự học (TH), bài kiểm tra đầu vào/cuối chủ đề và kiểm tra nhanh của 6 bài; dán cả bộ từ Word hoặc Excel; xem trước; khôi phục bộ mặc định; in toàn bộ ngân hàng câu hỏi (kèm đáp án) làm phụ lục
 - **Nội dung bài học:** sửa tên bài, chủ đề sức khỏe, câu hỏi khởi động, mục tiêu, học liệu 3 mức, link video từng mức, tài liệu thêm, bảng nhiệm vụ của từng bài
 - **Quản lý tài khoản học viên:** thêm từng tài khoản, dán cả danh sách từ Excel, tự tạo mật khẩu ngẫu nhiên, cấp lại mật khẩu, xóa, tải danh sách để in phát cho học viên
@@ -58,7 +62,7 @@ Mở `index.html`, sửa phần `CONFIG` ở đầu thẻ `<script>`:
 - `LOP`: danh sách lớp và nhóm (`TN` thực nghiệm, `DC` đối chứng).
 - `VIDEO`: dán link YouTube hoặc Google Drive cho từng bài, từng mức.
 - `TAI_LIEU_THEM`: thêm tài liệu cho từng bài.
-- `MO_GIAI_DOAN_CUOI`: đổi thành `true` khi kết thúc thực nghiệm để học viên làm kiểm tra và khảo sát cuối.
+- Lịch mở bài và giai đoạn cuối: điều chỉnh ở trang quản trị, thẻ **Cài đặt lớp học** (không cần sửa mã).
 
 ### Bước 3. Đưa lên GitHub Pages
 1. Tạo repository mới trên GitHub (ví dụ `lop-hoc-so-sinh-hoc`), chế độ Public.
@@ -121,3 +125,4 @@ Lưu ý: bộ khảo sát và bài kiểm tra đầu vào dùng chung cho đầu
 | HoatDong | Lượt xem học liệu theo bài và mức |
 | NoiDung | Nội dung đăng tải từ trang quản trị (ngân hàng câu hỏi, bài học), dạng JSON — không sửa tay |
 | TaiKhoan | Tài khoản học viên: MaHV, MatKhau, HoTen, Lop |
+| DanhGia | Nhận xét, xếp loại, điểm sản phẩm do giáo viên ghi |
