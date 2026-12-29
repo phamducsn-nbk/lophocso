@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lớp học số – Sinh học tế bào &amp; Sức khỏe vị thành niên</title>
+<title>LỚP HỌC SỐ - SINH HỌC TẾ BÀO VÀ SKSS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,13 +25,34 @@ html,body{margin:0}
 body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
 a{color:var(--primary-ink)}
 button,input,select,textarea{font:inherit;color:inherit}
-.topbar{background:var(--primary);color:#fff;position:sticky;top:0;z-index:20}
-.topbar .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;color:#fff}
-.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
-.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.nav a,.nav button{color:#fff;text-decoration:none;background:transparent;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:14px}
-.nav a:hover,.nav button:hover,.nav a.on{background:rgba(255,255,255,.16)}
+.topbar{background:linear-gradient(135deg,#0f766e 0%,#0b5a54 100%);color:#fff;border-bottom:4px solid #f2a600;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:12px}
+.logo{width:64px;height:64px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);text-decoration:none}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo .ph{font-size:11px;font-weight:700;color:var(--primary-ink);letter-spacing:.05em;text-align:center;line-height:1.2}
+.brand{text-align:center;color:#fff;text-decoration:none;display:block;min-width:0}
+.brand .t1,.brand .t2{white-space:nowrap}
+.brand .t1{display:block;font-size:24px;font-weight:800;letter-spacing:.03em;line-height:1.5;padding-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.brand .t2{display:block;font-size:16px;font-weight:500;margin-top:4px;color:#fdf3d6}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.navbar:empty{display:none}
+.nav{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav:empty{display:none}
+.nav a,.nav button{color:var(--primary-ink);text-decoration:none;background:transparent;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+.nav a:hover,.nav button:hover{background:var(--primary-soft)}
+.nav a.on{background:var(--primary);color:#fff}
+.gallery .banner{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/1;background:#eef2f1}
+.gallery .grid{margin-top:14px;grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.gallery .grid{grid-template-columns:repeat(2,1fr)}}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gallery .ph-img{aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery .ph-img img,.gallery .banner img{height:100%}
+.gallery figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
+.slot{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #b9c7c3;color:var(--muted);font-size:13px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,#f7faf9,#f7faf9 10px,#eff4f3 10px,#eff4f3 20px)}
+.banner .slot{border-radius:var(--radius)}
+.pwwrap{position:relative}
+.pwwrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--primary-ink);font-size:13px;font-weight:600;cursor:pointer;padding:6px}
 main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:24px;margin:0 0 6px;line-height:1.3}
 h2{font-size:19px;margin:24px 0 10px}
@@ -122,15 +143,17 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:10px 0}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .placeholder{border:1px dashed #b9c7c3;border-radius:10px;padding:12px;color:var(--muted);font-size:14px;background:#fafcfb}
-@media (max-width:600px){h1{font-size:21px}.bar{grid-template-columns:96px 1fr 48px}.likert label{font-size:11px}}
+@media (max-width:600px){.topbar .in{grid-template-columns:40px 1fr 40px;gap:6px;padding:10px 8px}.logo{width:40px;height:40px;border-radius:9px}.brand .t1{font-size:17px;letter-spacing:0}.brand .t2{font-size:12px;margin-top:2px}h1{font-size:21px}.bar{grid-template-columns:96px 1fr 48px}.likert label{font-size:11px}}
 @media print{.topbar,.nav,.btn{display:none}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="in">
-  <a class="brand" href="#"><span id="brandTitle">Lớp học số Sinh học tế bào</span><small id="brandSub"></small></a>
-  <nav class="nav" id="nav"></nav>
+  <a class="logo" href="#" id="logoBox" aria-label="Trang chủ"><span class="ph">LOGO</span></a>
+  <a class="brand" href="#"><span class="t1" id="brandTitle">LỚP HỌC SỐ - SINH HỌC TẾ BÀO VÀ SKSS</span><span class="t2" id="brandSub">Trung tâm GDNN–GDTX KV3 – Phân hiệu 5</span></a>
+  <span aria-hidden="true"></span>
 </div></header>
+<div class="navbar"><nav class="nav" id="nav"></nav></div>
 <main id="app"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tip"></div>
@@ -145,8 +168,26 @@ const CONFIG = {
   API_URL: '',
 
   TEN_DON_VI: 'Trung tâm GDNN–GDTX KV3 – Phân hiệu 5',
-  TEN_LOP_HOC: 'Lớp học số Sinh học tế bào',
+  TEN_LOP_HOC: 'LỚP HỌC SỐ - SINH HỌC TẾ BÀO VÀ SKSS',
   GIAO_VIEN: '',            // tên giáo viên phụ trách (tùy chọn)
+
+  // Logo: đặt file ảnh vào thư mục images/ với đúng tên này (khuyên dùng ảnh vuông, nền trong suốt)
+  LOGO: 'images/logo.png',
+
+  // Ảnh trang chủ: chỉ cần tải ảnh vào thư mục images/ đúng tên file, không cần sửa mã.
+  // Có thể đổi chú thích tùy ý.
+  ANH_TRANG_CHU: {
+    TIEU_DE: 'Hoạt động của lớp học',
+    BANNER: { src: 'images/banner.jpg', chuthich: '' },
+    THU_VIEN: [
+      { src: 'images/anh1.jpg', chuthich: 'Học viên học tập trên lớp học số' },
+      { src: 'images/anh2.jpg', chuthich: 'Sản phẩm tuyên truyền sức khỏe vị thành niên' },
+      { src: 'images/anh3.jpg', chuthich: 'Thực hành, thí nghiệm tế bào' },
+      { src: 'images/anh4.jpg', chuthich: 'Hoạt động tư vấn sức khỏe sinh sản' }
+    ]
+  },
+  // true: hiện ô chờ có ghi tên file khi chưa có ảnh. Đổi thành false khi đưa vào dùng chính thức để ẩn ô trống.
+  HIEN_O_ANH_TRONG: true,
 
   // Danh sách lớp. nhom: 'TN' = thực nghiệm (học trên lớp học số), 'DC' = đối chứng (chỉ làm khảo sát và kiểm tra)
   LOP: [
@@ -494,6 +535,17 @@ const store = {
 let DB = store.get('lhs_db', {});
 TYPES.forEach(t => { if (!Array.isArray(DB[t])) DB[t] = []; });
 let QUEUE = store.get('lhs_queue', []);
+// Tài khoản ở chế độ thử (khi dùng thật, tài khoản nằm trong trang tính TaiKhoan của Google Sheets)
+let ACC = store.get('lhs_acc', []);
+const saveAcc = () => store.set('lhs_acc', ACC);
+if (!CONFIG.API_URL && !ACC.length) { ACC = [{ MaHV: 'HV001', MatKhau: '123456', HoTen: 'Học viên thử', Lop: (CONFIG.LOP[0] || { ma: '' }).ma }]; saveAcc(); }
+function genPassword(n) {
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789'; n = n || 6; let s = '';
+  const buf = new Uint32Array(n);
+  try { crypto.getRandomValues(buf); } catch (e) { for (let i = 0; i < n; i++) buf[i] = Math.floor(Math.random() * 1e9); }
+  for (let i = 0; i < n; i++) s += chars[buf[i] % chars.length];
+  return s;
+}
 const saveDB = () => store.set('lhs_db', DB);
 const saveQueue = () => store.set('lhs_queue', QUEUE);
 const ONLINE = () => !!CONFIG.API_URL;
@@ -524,8 +576,11 @@ async function send(type, data) {
   const rec = Object.assign({ Id: uid(), ThoiGian: new Date().toISOString() }, data);
   DB[type].push(rec); saveDB();
   if (ONLINE()) {
-    try { await apiPost({ type, data: rec }); }
-    catch (e) { QUEUE.push({ type, data: rec }); saveQueue(); toast('Đã lưu trên máy. Chưa gửi được lên hệ thống, sẽ tự gửi lại khi có mạng.', 4500); }
+    const body = { type, data: rec, ma: ME && ME.MaHV, token: ME && ME.token };
+    try { await apiPost(body); }
+    catch (e) {
+      if (/phiên đăng nhập/i.test(e.message)) { toast('Phiên đăng nhập không hợp lệ. Em hãy đăng nhập lại.', 5000); return rec; }
+      QUEUE.push(body); saveQueue(); toast('Đã lưu trên máy. Chưa gửi được lên hệ thống, sẽ tự gửi lại khi có mạng.', 4500); }
   }
   return rec;
 }
@@ -578,8 +633,8 @@ const app = document.getElementById('app');
 function setNav() {
   const nav = document.getElementById('nav');
   const h = location.hash;
-  if (h.startsWith('#gv')) { nav.innerHTML = `<a href="#">Trang học viên</a>${TEACHER.ok ? '<button onclick="teacherLogout()">Thoát</button>' : ''}`; return; }
-  if (!ME) { nav.innerHTML = ''; return; }
+  if (h.startsWith('#gv')) { nav.innerHTML = TEACHER.token ? `<span class="small muted" style="align-self:center;padding:0 6px">Quản trị: ${esc(TEACHER.ten || TEACHER.user)}</span><button onclick="teacherLogout()">Đăng xuất quản trị</button>` : `<a href="#" onclick="LOGIN_TAB='hv';go('#');return false">Học viên đăng nhập</a><a class="on" href="#gv">Giáo viên – Quản trị</a>`; return; }
+  if (!ME) { nav.innerHTML = `<a class="${LOGIN_TAB === 'hv' ? 'on' : ''}" href="#" onclick="LOGIN_TAB='hv';go('#');return false">Học viên đăng nhập</a><a href="#gv">Giáo viên – Quản trị</a>`; return; }
   const on = p => (h === p || (p === '#' && (h === '' || h === '#'))) ? 'on' : '';
   nav.innerHTML = `<a class="${on('#')}" href="#">Trang chính</a>` +
     (ME.Nhom === 'TN' ? `<a class="${on('#hoso')}" href="#hoso">Hồ sơ học tập</a><a class="${on('#hoidap')}" href="#hoidap">Hỏi đáp</a>` : '') +
@@ -587,7 +642,7 @@ function setNav() {
 }
 function footer() {
   return `<div class="footer">${esc(CONFIG.TEN_DON_VI)}${CONFIG.GIAO_VIEN ? ' · GV: ' + esc(CONFIG.GIAO_VIEN) : ''}<br>
-  ${ONLINE() ? '' : '<b>Chế độ thử</b>: dữ liệu chỉ lưu trên trình duyệt này. '}<a href="#gv">Dành cho giáo viên</a></div>`;
+  ${ONLINE() ? '' : '<b>Chế độ thử</b>: dữ liệu chỉ lưu trên trình duyệt này. '}<a href="#gv">Giáo viên – Quản trị</a></div>`;
 }
 function render(html) { app.innerHTML = html + footer(); setNav(); window.scrollTo(0, 0); }
 
@@ -609,37 +664,76 @@ function route() {
 window.addEventListener('hashchange', route);
 function go(h) { const cur = location.hash || '#'; if (cur === h || (h === '#' && cur === '#')) route(); else location.hash = h; }
 
+/* ---------- Ảnh trang chủ ---------- */
+function imgSlot(src, label, hint) {
+  const ph = `<div class="slot"><b>${esc(label)}</b><span>Tải ảnh lên: <code>${esc(src)}</code></span><span>${esc(hint)}</span></div>`;
+  return `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy" onerror="imgFail(this)" data-ph="${esc(ph)}">`;
+}
+function imgFail(img) {
+  const box = img.closest('[data-slot]');
+  if (!CONFIG.HIEN_O_ANH_TRONG) { if (box) box.style.display = 'none'; return; }
+  const d = document.createElement('div'); d.innerHTML = img.getAttribute('data-ph'); img.replaceWith(d.firstChild);
+}
+function gallerySection() {
+  const A = CONFIG.ANH_TRANG_CHU || {}; const list = A.THU_VIEN || [];
+  return `<section class="gallery" style="margin-top:28px"><h2>${esc(A.TIEU_DE || '')}</h2>
+    ${A.BANNER && A.BANNER.src ? `<div class="banner" data-slot>${imgSlot(A.BANNER.src, 'Ảnh banner', 'Gợi ý: ảnh ngang tỉ lệ 3:1, ví dụ 1500×500')}</div>` : ''}
+    <div class="grid g4">${list.map((a, i) => `<figure data-slot><div class="ph-img">${imgSlot(a.src, 'Vị trí ảnh ' + (i + 1), 'Gợi ý: tỉ lệ 4:3, ví dụ 1200×900')}</div>${a.chuthich ? `<figcaption>${esc(a.chuthich)}</figcaption>` : ''}</figure>`).join('')}</div>
+  </section>`;
+}
+
 /* ---------- Đăng nhập ---------- */
+let LOGIN_TAB = 'hv';
 function viewLogin() {
+  const tabs = `<div class="tabs" style="margin-top:0">
+    <button class="${LOGIN_TAB === 'hv' ? 'on' : ''}" onclick="LOGIN_TAB='hv';viewLogin()">Học viên</button>
+    <button class="${LOGIN_TAB === 'gv' ? 'on' : ''}" onclick="LOGIN_TAB='gv';viewLogin()">Giáo viên – Quản trị</button></div>`;
+  if (LOGIN_TAB === 'gv') return render(`
+  <div class="hero"><h1>Chào mừng đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản, sức khỏe vị thành niên</p></div>
+  <div class="card" style="max-width:480px;margin:0 auto">${tabs}${teacherLoginForm()}</div>
+  ${gallerySection()}`);
   render(`
-  <div class="hero"><h1>${esc(CONFIG.TEN_LOP_HOC)}</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe vị thành niên</p></div>
+  <div class="hero"><h1>Chào mừng em đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản, sức khỏe vị thành niên</p></div>
   <div class="card" style="max-width:480px;margin:0 auto">
-    <h2 style="margin-top:0">Vào lớp học</h2>
+    ${tabs}
     <form onsubmit="doLogin(event)">
       <label class="f" for="lgMa">Mã học viên</label>
-      <input type="text" id="lgMa" required autocomplete="off" placeholder="Ví dụ: HV001">
-      <label class="f" for="lgTen">Họ và tên</label>
-      <input type="text" id="lgTen" required autocomplete="name">
-      <label class="f" for="lgLop">Lớp</label>
-      <select id="lgLop" required>${CONFIG.LOP.map(l => `<option value="${esc(l.ma)}">${esc(l.ma)}</option>`).join('')}</select>
-      <p class="small muted">Dùng đúng mã học viên giáo viên đã cấp để tiếp tục học trên thiết bị khác.</p>
+      <input type="text" id="lgMa" required autocomplete="username" placeholder="Ví dụ: HV001">
+      <label class="f" for="lgPw">Mật khẩu</label>
+      <div class="pwwrap"><input type="password" id="lgPw" required autocomplete="current-password" style="padding-right:64px">
+        <button type="button" onclick="const i=document.getElementById('lgPw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
+      <p class="small muted">Mã học viên và mật khẩu do giáo viên cấp. Quên mật khẩu, em hãy báo giáo viên để được cấp lại.</p>
+      ${ONLINE() ? '' : '<div class="note small" style="margin-bottom:10px">Chế độ thử: dùng tài khoản <b>HV001</b> / <b>123456</b> hoặc tài khoản giáo viên tạo ở trang giáo viên.</div>'}
+      <div id="lgErr" class="small" style="color:var(--danger);margin-bottom:8px"></div>
       <button class="btn" type="submit" id="lgBtn">Vào lớp</button>
     </form>
-  </div>`);
+  </div>
+  ${gallerySection()}`);
 }
 async function doLogin(ev) {
   ev.preventDefault();
   const MaHV = document.getElementById('lgMa').value.trim().toUpperCase();
-  const HoTen = document.getElementById('lgTen').value.trim();
-  const Lop = document.getElementById('lgLop').value;
-  if (!MaHV || !HoTen) return;
-  document.getElementById('lgBtn').disabled = true;
-  ME = { MaHV, HoTen, Lop, Nhom: nhomOf(Lop) };
-  store.set('lhs_me', ME);
-  if (ONLINE()) {
-    try { const j = await apiGet({ action: 'student', ma: MaHV }); mergeRecords(j.data); }
-    catch (e) { toast('Không tải được dữ liệu cũ từ hệ thống. Em vẫn có thể học tiếp.'); }
+  const pw = document.getElementById('lgPw').value.trim();
+  const err = document.getElementById('lgErr'); err.textContent = '';
+  if (!MaHV || !pw) return;
+  const btn = document.getElementById('lgBtn'); btn.disabled = true; btn.textContent = 'Đang kiểm tra…';
+  let prof = null;
+  try {
+    if (ONLINE()) {
+      const j = await apiPost({ type: 'login', ma: MaHV, mk: pw });
+      prof = Object.assign({}, j.profile, { token: j.token });
+      mergeRecords(j.data);
+    } else {
+      const a = ACC.find(x => String(x.MaHV).toUpperCase() === MaHV && String(x.MatKhau) === pw);
+      if (!a) throw new Error('Sai mã học viên hoặc mật khẩu');
+      prof = { MaHV: a.MaHV, HoTen: a.HoTen, Lop: a.Lop, token: 'local' };
+    }
+  } catch (e) {
+    err.textContent = /Failed to fetch|NetworkError/i.test(e.message) ? 'Không kết nối được hệ thống. Em kiểm tra mạng rồi thử lại.' : e.message;
+    btn.disabled = false; btn.textContent = 'Vào lớp'; return;
   }
+  ME = { MaHV: String(prof.MaHV).toUpperCase(), HoTen: prof.HoTen, Lop: prof.Lop, Nhom: nhomOf(prof.Lop), token: prof.token };
+  store.set('lhs_me', ME);
   if (!mine('HocVien').length) await send('HocVien', base());
   flushQueue();
   go('#');
@@ -697,7 +791,7 @@ function viewHome() {
     }).join('')}
     </div>`;
   }
-  render(html);
+  render(html + gallerySection());
 }
 
 /* ---------- Câu hỏi trắc nghiệm ---------- */
@@ -782,7 +876,7 @@ function viewDiagnostic() {
   <h1>Kiểm tra và chẩn đoán đầu vào</h1>
   <p class="muted">Phần A gồm 15 câu, em làm bằng hiểu biết hiện có, không tra cứu. Phần B giúp giáo viên hiểu cách học của em.</p>
   <form onsubmit="submitDiagnostic(event)" class="stack">
-    <div class="card"><h2 style="margin-top:0">A. Kiến thức</h2>${renderQs(TEST, 'pt')}</div>
+    <div class="card"><h2 style="margin-top:0">A. Kiến thức</h2>${renderQs(TEST, 'pt', { shuffleOpts: true })}</div>
     <div class="card"><h2 style="margin-top:0">B. Cách học của em</h2>
       <div class="q"><div class="t">Em học hiệu quả nhất bằng cách nào? (chọn nhiều)</div>${ck('pc', ['Xem video, hình ảnh', 'Đọc tài liệu, ghi chép', 'Nghe giảng, thảo luận', 'Làm thực hành, sản phẩm'])}</div>
       <div class="q"><div class="t">Thiết bị em dùng để học (chọn nhiều)</div>${ck('tb', ['Điện thoại thông minh', 'Máy tính, laptop', 'Có mạng Internet ổn định ở nhà', 'Chỉ dùng được mạng ở trung tâm'])}</div>
@@ -1011,29 +1105,55 @@ const ST = {
 /* =====================================================================
    7. GIÁO VIÊN
    ===================================================================== */
-const TEACHER = { ok: false, key: '', data: null, tab: 'tongquan', filterLop: '' };
-try { TEACHER.key = sessionStorage.getItem('lhs_gvkey') || ''; } catch (e) { }
+const TEACHER = { ok: false, user: '', token: '', ten: '', data: null, tab: 'tongquan', filterLop: '' };
+try { const g = JSON.parse(sessionStorage.getItem('lhs_gv') || 'null'); if (g) Object.assign(TEACHER, { user: g.user, token: g.token, ten: g.ten }); } catch (e) { }
+function gvAuth() { return { user: TEACHER.user, token: TEACHER.token }; }
+// Tài khoản quản trị ở chế độ thử (khi dùng thật, tài khoản quản trị khai báo trong Code.gs)
+const DEMO_ADMIN = { user: 'admin', pass: 'admin123', ten: 'Giáo viên (chế độ thử)' };
 
 function dedupe(data) { const out = {}; TYPES.forEach(t => { const seen = new Set(); out[t] = (data[t] || []).filter(r => { if (!r.Id || seen.has(r.Id)) return !r.Id; seen.add(r.Id); return true; }); }); return out; }
 async function loadTeacherData() {
-  if (ONLINE()) { const j = await apiGet({ action: 'all', key: TEACHER.key }); TEACHER.data = dedupe(j.data || {}); }
+  if (ONLINE()) { const j = await apiGet({ action: 'all', ...gvAuth() }); TEACHER.data = dedupe(j.data || {}); }
   else TEACHER.data = dedupe(DB);
+  await loadAccounts();
   TEACHER.ok = true;
 }
 async function viewTeacher(tab) {
   if (tab) TEACHER.tab = tab;
+  if (!TEACHER.token) return render(`<div class="card" style="max-width:480px;margin:0 auto"><h2 style="margin-top:0">Đăng nhập quản trị</h2>${teacherLoginForm()}</div>`);
   if (ONLINE() && !TEACHER.ok) {
-    if (!TEACHER.key) return render(`<div class="card" style="max-width:440px;margin:0 auto"><h2 style="margin-top:0">Bảng điều khiển giáo viên</h2>
-      <form onsubmit="teacherLogin(event)"><label class="f" for="gvKey">Mã giáo viên (đặt trong Code.gs)</label><input type="password" id="gvKey" required autocomplete="current-password">
-      <div class="row" style="margin-top:12px"><button class="btn" type="submit">Xem dữ liệu</button></div></form></div>`);
     render('<p class="muted">Đang tải dữ liệu…</p>');
-    try { await loadTeacherData(); } catch (e) { TEACHER.key = ''; try { sessionStorage.removeItem('lhs_gvkey'); } catch (_) { } toast('Không tải được dữ liệu: ' + e.message, 5000); return viewTeacher(); }
+    try { await loadTeacherData(); } catch (e) { clearTeacher(); toast('Không tải được dữ liệu: ' + e.message, 5000); return viewTeacher(); }
   }
-  if (!ONLINE()) { TEACHER.data = dedupe(DB); TEACHER.ok = true; }
+  if (!ONLINE()) { TEACHER.data = dedupe(DB); TEACHER.accounts = ACC.slice(); TEACHER.ok = true; }
+  if (!TEACHER.data) return viewTeacher();
   renderTeacher();
 }
-function teacherLogin(ev) { ev.preventDefault(); TEACHER.key = document.getElementById('gvKey').value; try { sessionStorage.setItem('lhs_gvkey', TEACHER.key); } catch (e) { } viewTeacher(); }
-function teacherLogout() { TEACHER.ok = false; TEACHER.key = ''; TEACHER.data = null; try { sessionStorage.removeItem('lhs_gvkey'); } catch (e) { } go('#gv'); }
+function teacherLoginForm() {
+  return `<form onsubmit="teacherLogin(event)">
+    <label class="f" for="gvUser">Tên đăng nhập</label><input type="text" id="gvUser" required autocomplete="username" placeholder="Ví dụ: admin">
+    <label class="f" for="gvPw">Mật khẩu</label>
+    <div class="pwwrap"><input type="password" id="gvPw" required autocomplete="current-password" style="padding-right:64px">
+      <button type="button" onclick="const i=document.getElementById('gvPw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
+    <p class="small muted">Dành cho giáo viên, cán bộ quản lí: quản lí tài khoản học viên, theo dõi tiến độ, trả lời hỏi đáp, xem và xuất số liệu thực nghiệm.</p>
+    ${ONLINE() ? '' : `<div class="note small" style="margin-bottom:10px">Chế độ thử: dùng <b>${DEMO_ADMIN.user}</b> / <b>${DEMO_ADMIN.pass}</b>.</div>`}
+    <div id="gvErr" class="small" style="color:var(--danger);margin-bottom:8px"></div>
+    <button class="btn" type="submit" id="gvBtn">Vào trang quản trị</button></form>`;
+}
+async function teacherLogin(ev) {
+  ev.preventDefault();
+  const user = document.getElementById('gvUser').value.trim(), pass = document.getElementById('gvPw').value;
+  const err = document.getElementById('gvErr'), btn = document.getElementById('gvBtn'); err.textContent = ''; btn.disabled = true;
+  try {
+    if (ONLINE()) { const j = await apiPost({ type: 'adminLogin', user, pass }); Object.assign(TEACHER, { user: j.user, token: j.token, ten: j.ten }); }
+    else { if (user !== DEMO_ADMIN.user || pass !== DEMO_ADMIN.pass) throw new Error('Sai tên đăng nhập hoặc mật khẩu'); Object.assign(TEACHER, { user, token: 'local', ten: DEMO_ADMIN.ten }); }
+  } catch (e) { err.textContent = /Failed to fetch|NetworkError/i.test(e.message) ? 'Không kết nối được hệ thống.' : e.message; btn.disabled = false; return; }
+  try { sessionStorage.setItem('lhs_gv', JSON.stringify({ user: TEACHER.user, token: TEACHER.token, ten: TEACHER.ten })); } catch (e) { }
+  TEACHER.ok = false;
+  if (location.hash.startsWith('#gv')) viewTeacher(); else go('#gv');
+}
+function clearTeacher() { Object.assign(TEACHER, { ok: false, user: '', token: '', ten: '', data: null }); try { sessionStorage.removeItem('lhs_gv'); } catch (e) { } }
+function teacherLogout() { clearTeacher(); go('#'); }
 async function teacherRefresh() { try { await loadTeacherData(); renderTeacher(); toast('Đã cập nhật dữ liệu.'); } catch (e) { toast('Lỗi: ' + e.message); } }
 
 function studentsTable(D) {
@@ -1105,7 +1225,7 @@ function renderTeacher() {
   const lopF = TEACHER.filterLop;
   const D = {}; TYPES.forEach(t => D[t] = lopF ? all[t].filter(r => t === 'HoiDap' || r.Lop === lopF) : all[t]);
   const S = studentsTable(D);
-  const tabs = [['tongquan', 'Tổng quan'], ['hocvien', 'Học viên'], ['thucnghiem', 'Kết quả thực nghiệm'], ['sanpham', 'Sản phẩm'], ['nhatky', 'Nhật kí tự học'], ['hoidap', 'Hỏi đáp'], ['ykien', 'Ý kiến học viên'], ['xuat', 'Xuất dữ liệu']];
+  const tabs = [['tongquan', 'Tổng quan'], ['hocvien', 'Học viên'], ['thucnghiem', 'Kết quả thực nghiệm'], ['sanpham', 'Sản phẩm'], ['nhatky', 'Nhật kí tự học'], ['hoidap', 'Hỏi đáp'], ['ykien', 'Ý kiến học viên'], ['taikhoan', 'Tài khoản học viên'], ['xuat', 'Xuất dữ liệu']];
   const t = TEACHER.tab;
   let body = '';
   if (t === 'tongquan') {
@@ -1158,6 +1278,8 @@ function renderTeacher() {
   } else if (t === 'ykien') {
     const rows = D.KhaoSat.filter(r => r.Loai === 'SAU' && (r.YKienThich || r.GopY));
     body = `<div class="tablewrap"><table><tr><th>Học viên</th><th>Lớp</th><th>Điều thích nhất</th><th>Góp ý</th></tr>${rows.map(r => `<tr><td>${esc(r.HoTen)}</td><td>${esc(r.Lop)}</td><td>${esc(r.YKienThich)}</td><td>${esc(r.GopY)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Chưa có ý kiến (khảo sát cuối kì).</td></tr>'}</table></div>`;
+  } else if (t === 'taikhoan') {
+    body = accountsView();
   } else if (t === 'xuat') {
     body = `<p class="muted">Tải dữ liệu dạng CSV (mở bằng Excel hoặc Google Sheets) để xử lí tiếp và đưa vào phụ lục sáng kiến.</p>
     <div class="grid g3">
@@ -1180,10 +1302,90 @@ function itemTable(D) {
   return `<div class="tablewrap"><table><tr><th>Mã</th><th>Nội dung</th><th class="num">TN trước</th><th class="num">TN sau</th><th class="num">ĐC trước</th><th class="num">ĐC sau</th></tr>
   ${items.map(([k, q]) => `<tr><td>${k}</td><td>${esc(q)}</td><td class="num">${fx(m('TN', 'TRUOC', k))}</td><td class="num">${fx(m('TN', 'SAU', k))}</td><td class="num">${fx(m('DC', 'TRUOC', k))}</td><td class="num">${fx(m('DC', 'SAU', k))}</td></tr>`).join('')}</table></div>`;
 }
+/* ---------- Quản lý tài khoản học viên ---------- */
+function accountsView() {
+  const list = (TEACHER.accounts || []).slice().sort((a, b) => (String(a.Lop) + a.MaHV).localeCompare(String(b.Lop) + b.MaHV));
+  const lopF = TEACHER.filterLop; const rows = lopF ? list.filter(a => a.Lop === lopF) : list;
+  const show = TEACHER.showPw;
+  return `<p class="muted small">Học viên đăng nhập bằng <b>mã học viên</b> và <b>mật khẩu</b> trong danh sách này. ${ONLINE() ? 'Danh sách được lưu trong trang tính <b>TaiKhoan</b> của Google Sheets (chỉ giáo viên xem được).' : 'Chế độ thử: danh sách lưu trên trình duyệt này.'}</p>
+  <div class="grid g2">
+    <div class="card"><h3>Thêm một tài khoản</h3>
+      <form onsubmit="accAddOne(event)">
+        <label class="f" for="acMa">Mã học viên</label><input type="text" id="acMa" required placeholder="HV001">
+        <label class="f" for="acTen">Họ và tên</label><input type="text" id="acTen" required>
+        <label class="f" for="acLop">Lớp</label><select id="acLop">${CONFIG.LOP.map(l => `<option value="${esc(l.ma)}">${esc(l.ma)} (${l.nhom})</option>`).join('')}</select>
+        <label class="f" for="acPw">Mật khẩu (để trống để tạo ngẫu nhiên)</label><input type="text" id="acPw" autocomplete="off">
+        <div class="row" style="margin-top:10px"><button class="btn sm" type="submit">Thêm / cập nhật</button></div>
+      </form></div>
+    <div class="card"><h3>Nhập cả danh sách</h3>
+      <p class="small muted" style="margin-top:0">Mỗi dòng một học viên: <code>Mã học viên, Họ và tên, Lớp, Mật khẩu</code>. Có thể sao chép 4 cột từ Excel rồi dán vào. Bỏ trống cột mật khẩu để hệ thống tự tạo. Mã đã có sẽ được cập nhật.</p>
+      <form onsubmit="accImport(event)"><textarea id="acList" style="min-height:150px" placeholder="HV001, Nguyễn Văn An, 10A1, &#10;HV002, Trần Thị Bình, 10A1, abc123"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm" type="submit">Lưu danh sách</button></div></form></div>
+  </div>
+  <div class="row" style="margin:16px 0 8px"><h3 style="margin:0">Danh sách tài khoản (${rows.length})</h3>
+    <button class="btn sm ghost" onclick="TEACHER.showPw=!TEACHER.showPw;renderTeacher()">${show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}</button>
+    <button class="btn sm ghost" onclick="accExport()">Tải danh sách để in, phát cho học viên (CSV)</button></div>
+  <div class="tablewrap"><table><tr><th>Mã học viên</th><th>Họ và tên</th><th>Lớp</th><th>Nhóm</th><th>Mật khẩu</th><th></th></tr>
+  ${rows.map(a => `<tr><td>${esc(a.MaHV)}</td><td>${esc(a.HoTen)}</td><td>${esc(a.Lop)}</td><td>${esc(nhomOf(a.Lop))}</td><td><code>${show ? esc(a.MatKhau) : '••••••'}</code></td>
+    <td><div class="row"><button class="btn sm ghost" onclick="accReset('${esc(a.MaHV)}')">Cấp lại mật khẩu</button><button class="btn sm ghost" style="color:var(--danger);border-color:var(--danger)" onclick="accDelete('${esc(a.MaHV)}')">Xóa</button></div></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Chưa có tài khoản.</td></tr>'}
+  </table></div>`;
+}
+async function loadAccounts() {
+  if (ONLINE()) { const j = await apiPost({ type: 'accounts', ...gvAuth() }); TEACHER.accounts = j.data || []; }
+  else TEACHER.accounts = ACC.slice();
+}
+async function accSave(rows) {
+  rows = rows.map(r => ({ MaHV: String(r.MaHV).trim().toUpperCase(), HoTen: String(r.HoTen || '').trim(), Lop: String(r.Lop || '').trim(), MatKhau: String(r.MatKhau || '').trim() || genPassword(6) }));
+  if (ONLINE()) { const j = await apiPost({ type: 'saveAccounts', ...gvAuth(), rows }); TEACHER.accounts = j.data || []; }
+  else { rows.forEach(r => { const i = ACC.findIndex(a => String(a.MaHV).toUpperCase() === r.MaHV); if (i >= 0) ACC[i] = r; else ACC.push(r); }); saveAcc(); TEACHER.accounts = ACC.slice(); }
+  return rows;
+}
+async function accAddOne(ev) {
+  ev.preventDefault();
+  try { await accSave([{ MaHV: document.getElementById('acMa').value, HoTen: document.getElementById('acTen').value, Lop: document.getElementById('acLop').value, MatKhau: document.getElementById('acPw').value }]); toast('Đã lưu tài khoản.'); renderTeacher(); }
+  catch (e) { toast('Lỗi: ' + e.message); }
+}
+async function accImport(ev) {
+  ev.preventDefault();
+  const lines = document.getElementById('acList').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const map = {}; const bad = [];
+  lines.forEach((l, i) => {
+    const c = l.split(/\t|;|,/).map(x => x.trim());
+    if (i === 0 && /^(m[ãa]|mahv|stt)/i.test(c[0]) && !/\d/.test(c[0])) return; // dòng tiêu đề
+    if (!c[0] || !c[1]) { bad.push(i + 1); return; }
+    map[c[0].toUpperCase()] = { MaHV: c[0], HoTen: c[1], Lop: c[2] || '', MatKhau: c[3] || '' };
+  });
+  const rows = Object.values(map);
+  if (!rows.length) return toast('Không đọc được dòng nào. Kiểm tra lại định dạng.');
+  const unknown = [...new Set(rows.map(r => r.Lop).filter(l => !CONFIG.LOP.some(x => x.ma === l)))];
+  if (unknown.length && !confirm('Các lớp sau chưa khai báo trong CONFIG.LOP: ' + unknown.join(', ') + '. Học viên các lớp này sẽ được xếp vào nhóm thực nghiệm. Vẫn lưu?')) return;
+  try { await accSave(rows); toast(`Đã lưu ${rows.length} tài khoản.${bad.length ? ' Bỏ qua dòng: ' + bad.join(', ') : ''}`, 5000); TEACHER.showPw = true; renderTeacher(); }
+  catch (e) { toast('Lỗi: ' + e.message); }
+}
+async function accReset(ma) {
+  const a = (TEACHER.accounts || []).find(x => x.MaHV === ma); if (!a) return;
+  if (!confirm('Cấp mật khẩu mới cho ' + ma + '? Mật khẩu cũ sẽ không dùng được nữa.')) return;
+  try { const r = await accSave([Object.assign({}, a, { MatKhau: genPassword(6) })]); TEACHER.showPw = true; renderTeacher(); toast('Mật khẩu mới của ' + ma + ': ' + r[0].MatKhau, 8000); }
+  catch (e) { toast('Lỗi: ' + e.message); }
+}
+async function accDelete(ma) {
+  if (!confirm('Xóa tài khoản ' + ma + '? Học viên sẽ không đăng nhập được nữa (dữ liệu học tập đã có vẫn được giữ).')) return;
+  try {
+    if (ONLINE()) { const j = await apiPost({ type: 'deleteAccount', ...gvAuth(), ma }); TEACHER.accounts = j.data || []; }
+    else { ACC = ACC.filter(a => a.MaHV !== ma); saveAcc(); TEACHER.accounts = ACC.slice(); }
+    toast('Đã xóa tài khoản ' + ma); renderTeacher();
+  } catch (e) { toast('Lỗi: ' + e.message); }
+}
+function accExport() {
+  const lopF = TEACHER.filterLop; const rows = (TEACHER.accounts || []).filter(a => !lopF || a.Lop === lopF)
+    .map(a => ({ 'Mã học viên': a.MaHV, 'Họ và tên': a.HoTen, 'Lớp': a.Lop, 'Mật khẩu': a.MatKhau, 'Địa chỉ lớp học': location.href.split('#')[0] }));
+  download('TaiKhoanHocVien' + (lopF ? '_' + lopF : '') + '.csv', csv(rows));
+}
+
 async function answerQA(id) {
   const el = document.getElementById('ans_' + id); const text = el.value.trim(); if (!text) return toast('Hãy nhập câu trả lời.');
   const now = new Date().toISOString();
-  if (ONLINE()) { try { await apiPost({ type: 'TraLoi', key: TEACHER.key, id, text }); } catch (e) { return toast('Lỗi: ' + e.message); } }
+  if (ONLINE()) { try { await apiPost({ type: 'TraLoi', ...gvAuth(), id, text }); } catch (e) { return toast('Lỗi: ' + e.message); } }
   [DB.HoiDap, TEACHER.data.HoiDap].forEach(arr => { const r = arr.find(x => x.Id === id); if (r) { r.TraLoi = text; r.ThoiGianTraLoi = now; } });
   saveDB(); toast('Đã lưu câu trả lời.'); renderTeacher();
 }
@@ -1250,6 +1452,22 @@ function makeDemo() {
 /* ---------- Khởi động ---------- */
 document.getElementById('brandTitle').textContent = CONFIG.TEN_LOP_HOC;
 document.getElementById('brandSub').textContent = CONFIG.TEN_DON_VI;
+document.title = CONFIG.TEN_LOP_HOC;
+// Tự thu nhỏ cỡ chữ tiêu đề để luôn nằm trên 1 dòng (điện thoại)
+function fitTitle() {
+  ['brandTitle', 'brandSub'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const box = el.parentElement;
+    while (el.scrollWidth > box.clientWidth && size > 9) { size -= 0.5; el.style.fontSize = size + 'px'; }
+  });
+}
+window.addEventListener('resize', fitTitle);
+fitTitle();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+if (CONFIG.LOGO) { const lg = new Image(); lg.alt = 'Logo'; lg.onload = () => { const b = document.getElementById('logoBox'); b.innerHTML = ''; b.appendChild(lg); }; lg.src = CONFIG.LOGO; }
+if (ME && !ME.token) { ME = null; store.del('lhs_me'); } // phiên cũ không có mã đăng nhập
 if (ME) ME.Nhom = nhomOf(ME.Lop);
 flushQueue();
 route();
