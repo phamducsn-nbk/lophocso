@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp học số – Sinh học tế bào &amp; Sức khỏe vị thành niên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f7f6; --card:#ffffff; --ink:#1b2a27; --muted:#5b6b67; --line:#dfe6e4;
+  --primary:#0f766e; --primary-ink:#0b5a54; --primary-soft:#e3f3f1;
+  --accent:#b45309; --accent-soft:#fdf1e3;
+  --danger:#b91c1c; --ok:#15803d; --warn:#a16207;
+  --lv-nen:#1d6fd1; --lv-nen-soft:#e5f0fc;
+  --lv-vd:#15803d; --lv-vd-soft:#e5f5ea;
+  --lv-mr:#7c3aed; --lv-mr-soft:#f0e9fe;
+  --series-1:#257de0; --series-2:#f47230;
+  --radius:14px; --shadow:0 1px 2px rgba(16,40,36,.06),0 4px 14px rgba(16,40,36,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+a{color:var(--primary-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+.topbar{background:var(--primary);color:#fff;position:sticky;top:0;z-index:20}
+.topbar .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;color:#fff}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a,.nav button{color:#fff;text-decoration:none;background:transparent;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.nav a:hover,.nav button:hover,.nav a.on{background:rgba(255,255,255,.16)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px;line-height:1.3}
+h2{font-size:19px;margin:24px 0 10px}
+h3{font-size:16px;margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.stack>*+*{margin-top:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--primary-ink)}
+.btn.ghost{background:#fff;color:var(--primary-ink)}
+.btn.ghost:hover{background:var(--primary-soft)}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=password],input[type=url],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+.lv-nen{background:var(--lv-nen-soft);color:var(--lv-nen);border-color:#c5dcf7}
+.lv-vandung{background:var(--lv-vd-soft);color:var(--lv-vd);border-color:#bfe5cb}
+.lv-morong{background:var(--lv-mr-soft);color:var(--lv-mr);border-color:#d9c8fb}
+.b-ok{background:#e7f6ec;color:var(--ok)}
+.b-wait{background:#f1f3f2;color:var(--muted)}
+.b-lock{background:#f6f0e6;color:var(--warn)}
+.b-tn{background:var(--primary-soft);color:var(--primary-ink)}
+.b-dc{background:var(--accent-soft);color:var(--accent)}
+.hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.hero p{margin:4px 0 0;opacity:.92}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.step.done .n{background:var(--ok);color:#fff}
+.lesson{display:flex;flex-direction:column;gap:8px}
+.lesson .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;align-self:flex-start}
+.prog{height:8px;background:#e8eeec;border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:14px 0 16px}
+.tabs a,.tabs button{padding:8px 12px;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+.tabs .on{color:var(--primary-ink);border-color:var(--primary)}
+.hook{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px}
+.content ul{padding-left:20px;margin:6px 0}
+.content li{margin:6px 0}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q .t{font-weight:600;margin-bottom:8px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--primary)}
+.opt input{margin-top:5px}
+.opt.right{border-color:var(--ok);background:#ecf8f0}
+.opt.wrong{border-color:var(--danger);background:#fdeeee}
+.exp{font-size:14px;color:var(--muted);margin-top:6px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.likert label{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:6px 2px;cursor:pointer;font-size:12px;text-align:center;background:#fff}
+.likert input{margin:0}
+.likert label:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
+.choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.choice:hover{border-color:var(--primary)}
+.choice.sel{border:2px solid var(--primary);background:var(--primary-soft)}
+.choice.rec{position:relative}
+.note{background:#f1f6f5;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.warnbox{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f6f5;font-weight:600;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.kpi{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:14px}
+.bar .track{height:18px;background:#eef2f1;border-radius:4px;position:relative}
+.bar .fill{height:100%;border-radius:0 4px 4px 0;background:var(--primary)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cmp{display:flex;flex-direction:column;gap:3px}
+.cmp .track{height:14px}
+[data-tip]{cursor:default}
+#tip{position:fixed;pointer-events:none;background:#1b2a27;color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;z-index:60;display:none;max-width:260px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b2a27;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:50;max-width:90vw}
+.footer{text-align:center;font-size:13px;color:var(--muted);margin-top:36px}
+.qa{border-left:3px solid var(--primary);padding:8px 12px;background:#fff;border-radius:6px}
+.qa .a{margin-top:6px;color:var(--ink)}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.placeholder{border:1px dashed #b9c7c3;border-radius:10px;padding:12px;color:var(--muted);font-size:14px;background:#fafcfb}
+@media (max-width:600px){h1{font-size:21px}.bar{grid-template-columns:96px 1fr 48px}.likert label{font-size:11px}}
+@media print{.topbar,.nav,.btn{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="#"><span id="brandTitle">Lớp học số Sinh học tế bào</span><small id="brandSub"></small></a>
+  <nav class="nav" id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip"></div>
+
+<script>
+/* =====================================================================
+   1. CẤU HÌNH – GIÁO VIÊN CHỈ CẦN SỬA PHẦN NÀY
+   ===================================================================== */
+const CONFIG = {
+  // Dán URL Web App của Google Apps Script vào đây (xem README).
+  // Để trống = CHẾ ĐỘ THỬ: dữ liệu chỉ lưu trên trình duyệt của máy đang dùng.
+  API_URL: '',
+
+  TEN_DON_VI: 'Trung tâm GDNN–GDTX KV3 – Phân hiệu 5',
+  TEN_LOP_HOC: 'Lớp học số Sinh học tế bào',
+  GIAO_VIEN: '',            // tên giáo viên phụ trách (tùy chọn)
+
+  // Danh sách lớp. nhom: 'TN' = thực nghiệm (học trên lớp học số), 'DC' = đối chứng (chỉ làm khảo sát và kiểm tra)
+  LOP: [
+    { ma: '10A1', nhom: 'TN' },
+    { ma: '10A2', nhom: 'DC' }
+  ],
+
+  // Mở giai đoạn cuối (kiểm tra cuối chủ đề + khảo sát cuối kì). Đổi thành true khi kết thúc thực nghiệm.
+  MO_GIAI_DOAN_CUOI: false,
+
+  // Ngưỡng xếp mức từ bài kiểm tra đầu vào (% số câu đúng)
+  NGUONG_DAU_VAO: { VAN_DUNG: 50, MO_RONG: 75 },
+  // Điều chỉnh mức sau mỗi bài kiểm tra nhanh (% số câu đúng)
+  NGUONG_QUIZ: { LEN_MUC: 80, XUONG_MUC: 40 },
+
+  // Link video cho từng bài và từng mức (YouTube hoặc Google Drive). Để trống nếu chưa có.
+  VIDEO: {
+    1: { nen: '', vandung: '', morong: '' },
+    2: { nen: '', vandung: '', morong: '' },
+    3: { nen: '', vandung: '', morong: '' },
+    4: { nen: '', vandung: '', morong: '' },
+    5: { nen: '', vandung: '', morong: '' },
+    6: { nen: '', vandung: '', morong: '' }
+  },
+  // Tài liệu bổ sung cho từng bài: [{ ten: 'Tên tài liệu', link: 'https://...' }]
+  TAI_LIEU_THEM: { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
+};
+
+/* =====================================================================
+   2. NỘI DUNG HỌC TẬP
+   ===================================================================== */
+const LEVELS = {
+  nen:     { ten: 'Nền tảng', mota: 'Nắm chắc kiến thức cốt lõi' },
+  vandung: { ten: 'Vận dụng', mota: 'Giải thích hiện tượng sức khỏe bằng kiến thức tế bào' },
+  morong:  { ten: 'Mở rộng',  mota: 'Tìm tòi, sáng tạo, tuyên truyền' }
+};
+const LV = ['nen', 'vandung', 'morong'];
+
+// Bài kiểm tra đầu vào = cuối chủ đề (dùng chung để so sánh trước/sau)
+const TEST = [
+  { q: 'Đơn vị cấu trúc và chức năng cơ bản của mọi cơ thể sống là', a: ['Tế bào', 'Mô', 'Cơ quan', 'Phân tử ADN'], c: 0 },
+  { q: 'Chất chiếm tỉ lệ khối lượng lớn nhất trong tế bào là', a: ['Nước', 'Protein', 'Lipid', 'Carbohydrate'], c: 0 },
+  { q: 'Đơn phân cấu tạo nên protein là', a: ['Amino acid', 'Glucose', 'Nucleotide', 'Acid béo'], c: 0 },
+  { q: 'Thành phần chính cấu tạo nên màng sinh chất là', a: ['Phospholipid và protein', 'Cellulose và tinh bột', 'ADN và protein', 'Glycogen và nước'], c: 0 },
+  { q: 'Tế bào nhân sơ khác tế bào nhân thực chủ yếu ở điểm', a: ['Chưa có màng nhân', 'Không có màng sinh chất', 'Không có ribosome', 'Không có vật chất di truyền'], c: 0 },
+  { q: 'Bào quan thực hiện hô hấp tế bào, tạo ra nhiều ATP nhất là', a: ['Ti thể', 'Lục lạp', 'Bộ máy Golgi', 'Lysosome'], c: 0 },
+  { q: 'Bào quan chứa enzyme phân giải, được ví như "hệ tiêu hóa" của tế bào là', a: ['Lysosome', 'Ribosome', 'Trung thể', 'Không bào'], c: 0 },
+  { q: 'Ở tế bào gan, bào quan tham gia khử độc rượu, thuốc là', a: ['Lưới nội chất trơn', 'Lưới nội chất hạt', 'Ribosome', 'Lục lạp'], c: 0 },
+  { q: 'Sự di chuyển của chất từ nơi có nồng độ cao đến nơi có nồng độ thấp, không tiêu tốn năng lượng, gọi là', a: ['Vận chuyển thụ động', 'Vận chuyển chủ động', 'Nhập bào', 'Xuất bào'], c: 0 },
+  { q: 'Nicotine trong khói thuốc đi vào máu rất nhanh qua phổi vì', a: ['Phân tử nhỏ, tan trong lipid nên khuếch tán nhanh qua màng', 'Được tế bào phổi bơm chủ động bằng ATP', 'Được tế bào phổi nhập bào', 'Cần kháng thể vận chuyển'], c: 0 },
+  { q: 'Sự kiện quan trọng nhất ở pha S của kì trung gian là', a: ['ADN và nhiễm sắc thể nhân đôi', 'Nhiễm sắc thể co xoắn cực đại', 'Tế bào chất phân chia', 'Màng nhân xuất hiện trở lại'], c: 0 },
+  { q: 'Từ 1 tế bào 2n, qua một lần nguyên phân tạo ra', a: ['2 tế bào con 2n', '4 tế bào con n', '2 tế bào con n', '4 tế bào con 2n'], c: 0 },
+  { q: 'Ung thư là hậu quả của hiện tượng', a: ['Tế bào phân chia mất kiểm soát', 'Tế bào ngừng phân chia', 'Tế bào bị mất nước', 'Tế bào không hô hấp'], c: 0 },
+  { q: 'Giảm phân xảy ra ở loại tế bào nào?', a: ['Tế bào sinh dục chín (tạo giao tử)', 'Tế bào da', 'Tế bào gan', 'Tế bào hồng cầu'], c: 0 },
+  { q: 'Sự thụ tinh giữa tinh trùng (n) và trứng (n) tạo ra', a: ['Hợp tử 2n', 'Hợp tử n', 'Hợp tử 4n', 'Giao tử 2n'], c: 0 }
+];
+
+const LESSONS = [
+{
+  id: 1, ten: 'Thành phần hóa học của tế bào', skvtn: 'Dinh dưỡng tuổi dậy thì',
+  hook: 'Vì sao tuổi dậy thì cần đủ protein, sắt và canxi? Cốc trà sữa mỗi ngày "đi" vào tế bào của em như thế nào?',
+  muctieu: ['Nêu được các nguyên tố và hợp chất chính cấu tạo nên tế bào', 'Trình bày được vai trò của nước, carbohydrate, lipid, protein, nucleic acid', 'Vận dụng giải thích nhu cầu dinh dưỡng ở tuổi vị thành niên'],
+  noidung: {
+    nen: [
+      'Tế bào được cấu tạo từ các nguyên tố hóa học. Các nguyên tố <b>C, H, O, N</b> chiếm phần lớn khối lượng cơ thể. <b>Carbon</b> là "bộ khung" của các phân tử hữu cơ.',
+      '<b>Nước</b> chiếm tỉ lệ lớn nhất trong tế bào: là dung môi, là môi trường của các phản ứng và giúp điều hòa nhiệt độ.',
+      '<b>Carbohydrate</b> (glucose, tinh bột, glycogen): nguồn năng lượng chính.',
+      '<b>Lipid</b>: dự trữ năng lượng, phospholipid cấu tạo màng tế bào, một số hormone có bản chất lipid (steroid).',
+      '<b>Protein</b> (cấu tạo từ amino acid): làm enzyme, kháng thể, hormone, cấu tạo cơ, da, tóc.',
+      '<b>Nucleic acid</b> (ADN, ARN): mang và truyền đạt thông tin di truyền.',
+      '<b>Liên hệ:</b> Tuổi dậy thì, tế bào phân chia và lớn lên rất nhanh nên cần đủ protein (thịt, cá, trứng, sữa, đậu), sắt, canxi và nước.'
+    ],
+    vandung: [
+      '<b>Đọc nhãn dinh dưỡng:</b> đồ uống có đường chứa nhiều carbohydrate. Đường dư thừa lâu ngày được chuyển thành mỡ dự trữ (lipid), làm tăng nguy cơ béo phì và sâu răng.',
+      '<b>Thiếu protein:</b> cơ thể chậm lớn, sức đề kháng giảm vì kháng thể có bản chất là protein.',
+      '<b>Thiếu sắt:</b> hemoglobin (protein chứa sắt) vận chuyển oxygen kém, gây thiếu máu, mệt mỏi, kém tập trung. Bạn nữ có kinh nguyệt hằng tháng dễ thiếu sắt hơn.',
+      '<b>Vì sao không nên bỏ hẳn chất béo?</b> Lipid cần để tạo màng tế bào và giúp hấp thu các vitamin A, D, E, K.',
+      '<b>Nước:</b> uống không đủ nước làm các phản ứng trong tế bào kém hiệu quả, dễ mệt và đau đầu.'
+    ],
+    morong: [
+      '<b>Nguyên tố vi lượng</b> (Fe, I, Zn…) chỉ cần lượng rất nhỏ nhưng thiếu sẽ gây bệnh. Ví dụ: thiếu iodine gây bướu cổ, ảnh hưởng phát triển trí tuệ.',
+      '<b>Cấu trúc quyết định chức năng:</b> protein có các bậc cấu trúc không gian. Nhiệt độ cao làm protein biến tính (lòng trắng trứng đông lại khi luộc).',
+      '<b>Dự án nhỏ:</b> phân tích thực đơn một ngày của bản thân theo 4 nhóm chất, đề xuất điều chỉnh hợp lí, cân đối. Không ăn kiêng cực đoan ở tuổi đang lớn.',
+      '<b>Kiểm chứng thông tin:</b> tìm 1 quảng cáo thực phẩm chức năng trên mạng, đánh giá xem thông tin có cơ sở khoa học không.'
+    ]
+  },
+  quiz: [
+    { q: 'Nguyên tố nào là "bộ khung" của các phân tử hữu cơ?', a: ['Carbon', 'Oxygen', 'Sắt', 'Iodine'], c: 0, e: 'Carbon có thể liên kết với nhiều nguyên tử khác tạo mạch dài, là khung của mọi phân tử hữu cơ.' },
+    { q: 'Chức năng chính của carbohydrate là', a: ['Cung cấp năng lượng', 'Mang thông tin di truyền', 'Làm kháng thể', 'Vận chuyển oxygen'], c: 0, e: 'Glucose, tinh bột, glycogen là nguồn năng lượng chính của tế bào.' },
+    { q: 'Kháng thể giúp cơ thể chống bệnh có bản chất là', a: ['Protein', 'Lipid', 'Carbohydrate', 'Nucleic acid'], c: 0, e: 'Kháng thể là protein, vì vậy thiếu protein làm giảm sức đề kháng.' },
+    { q: 'Bạn nữ tuổi dậy thì dễ thiếu chất nào do mất máu kinh nguyệt hằng tháng?', a: ['Sắt', 'Iodine', 'Chất xơ', 'Vitamin K'], c: 0, e: 'Sắt là thành phần của hemoglobin trong hồng cầu; mất máu làm mất sắt.' },
+    { q: 'Uống nhiều đồ uống có đường trong thời gian dài, lượng đường dư thừa sẽ', a: ['Chuyển thành mỡ dự trữ', 'Được đào thải hết qua mồ hôi', 'Chuyển hết thành protein xây cơ', 'Biến thành nước'], c: 0, e: 'Đường dư thừa được chuyển hóa thành lipid dự trữ, tăng nguy cơ béo phì.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'Infographic "4 nhóm chất trong tế bào"', d: 'Dùng Canva làm 1 trang infographic: tên chất, đơn phân, vai trò, thực phẩm chứa nhiều.' },
+    { m: 'nen', t: 'Bữa ăn của em', d: 'Chụp ảnh các bữa ăn trong 1 ngày, ghi chú mỗi món cung cấp chủ yếu nhóm chất nào.' },
+    { m: 'vandung', t: 'Thám tử nhãn dinh dưỡng', d: 'Chụp nhãn 2 loại đồ uống em hay dùng, so sánh lượng đường và nhận xét ảnh hưởng đến cơ thể.' },
+    { m: 'vandung', t: 'Vì sao tuổi dậy thì cần protein và sắt?', d: 'Viết đoạn văn khoảng 150 chữ giải thích bằng kiến thức tế bào.' },
+    { m: 'morong', t: 'Thực đơn cho học viên học nghề', d: 'Thiết kế thực đơn 1 ngày cân đối, phù hợp túi tiền, giải thích theo vai trò các nhóm chất.' },
+    { m: 'morong', t: 'Video 1 phút "Ăn gì để tế bào khỏe?"', d: 'Quay và dựng video ngắn (CapCut) tuyên truyền cho bạn bè trong trung tâm.' }
+  ]
+},
+{
+  id: 2, ten: 'Cấu trúc tế bào', skvtn: 'Rượu bia và tế bào gan',
+  hook: 'Vì sao người uống rượu bia thường xuyên dễ bị gan nhiễm mỡ, xơ gan? Tế bào gan đã phải "gánh" những gì?',
+  muctieu: ['Phân biệt tế bào nhân sơ và tế bào nhân thực', 'Nêu được cấu trúc và chức năng các bào quan chính', 'Giải thích tác hại của rượu bia đối với tế bào gan'],
+  noidung: {
+    nen: [
+      'Tế bào gồm 3 thành phần chính: <b>màng sinh chất</b>, <b>tế bào chất</b> và <b>nhân</b> (hoặc vùng nhân).',
+      '<b>Tế bào nhân sơ</b> (vi khuẩn): chưa có màng nhân, không có bào quan có màng bao bọc, kích thước nhỏ.',
+      '<b>Tế bào nhân thực</b> (người, động vật, thực vật, nấm): có màng nhân và nhiều bào quan có màng.',
+      '<b>Nhân:</b> chứa ADN, điều khiển hoạt động của tế bào. <b>Ribosome:</b> tổng hợp protein.',
+      '<b>Lưới nội chất hạt:</b> tổng hợp protein. <b>Lưới nội chất trơn:</b> tổng hợp lipid, khử độc.',
+      '<b>Bộ máy Golgi:</b> chế biến, đóng gói, vận chuyển sản phẩm. <b>Lysosome:</b> phân giải chất, bào quan già.',
+      '<b>Ti thể:</b> tạo năng lượng ATP. <b>Lục lạp:</b> quang hợp (chỉ có ở tế bào thực vật).'
+    ],
+    vandung: [
+      'Rượu (ethanol) được gan xử lí nhờ các enzyme, trong đó có hệ enzyme ở <b>lưới nội chất trơn</b>. Quá trình này tạo ra <b>acetaldehyde</b> – một chất độc gây tổn thương tế bào.',
+      'Uống nhiều và thường xuyên: tế bào gan tích mỡ (gan nhiễm mỡ) → viêm gan → xơ gan (tế bào gan chết, bị thay bằng mô xơ, gan mất chức năng).',
+      'Ở tuổi vị thành niên, não và gan đang phát triển nên nhạy cảm hơn với rượu bia; uống sớm làm tăng nguy cơ phụ thuộc. Pháp luật Việt Nam cấm bán rượu bia cho người chưa đủ 18 tuổi.',
+      '<b>Cấu trúc phù hợp chức năng:</b> bạch cầu có nhiều lysosome (tiêu diệt vi khuẩn), tế bào cơ tim có nhiều ti thể (cần nhiều năng lượng), tế bào tuyến có nhiều lưới nội chất hạt và Golgi (tiết enzyme, hormone).'
+    ],
+    morong: [
+      '<b>Hành trình của một protein tiết</b> (ví dụ insulin): ribosome trên lưới nội chất hạt → túi vận chuyển → bộ máy Golgi → túi tiết → màng sinh chất → ra ngoài tế bào.',
+      '<b>Kháng sinh và vi khuẩn:</b> nhiều kháng sinh tác động vào thành tế bào hoặc ribosome của vi khuẩn. Kháng sinh không diệt được virus; dùng sai cách làm vi khuẩn kháng thuốc.',
+      '<b>Sáng tạo:</b> làm mô hình tế bào nhân thực bằng vật liệu tái chế, thuyết minh chức năng từng bào quan.'
+    ]
+  },
+  quiz: [
+    { q: 'Đặc điểm của tế bào nhân sơ là', a: ['Chưa có màng nhân', 'Có nhiều ti thể', 'Có lục lạp', 'Có bộ máy Golgi'], c: 0, e: 'Tế bào nhân sơ chỉ có vùng nhân, chưa có màng nhân và không có bào quan có màng.' },
+    { q: 'Bào quan tổng hợp protein là', a: ['Ribosome', 'Lysosome', 'Không bào', 'Trung thể'], c: 0, e: 'Ribosome là nơi lắp ráp amino acid thành chuỗi protein.' },
+    { q: 'Ở người uống rượu nhiều, bào quan nào trong tế bào gan phát triển mạnh để khử độc?', a: ['Lưới nội chất trơn', 'Lục lạp', 'Lưới nội chất hạt', 'Không bào trung tâm'], c: 0, e: 'Lưới nội chất trơn chứa enzyme khử độc; uống rượu nhiều làm bào quan này tăng sinh.' },
+    { q: 'Bào quan được ví như "nhà máy năng lượng" của tế bào là', a: ['Ti thể', 'Nhân', 'Golgi', 'Ribosome'], c: 0, e: 'Ti thể thực hiện hô hấp tế bào, tạo ra phần lớn ATP.' },
+    { q: 'Vì sao người dưới 18 tuổi cần tránh rượu bia?', a: ['Não và gan đang phát triển, dễ bị tổn thương và dễ phụ thuộc', 'Người dưới 18 tuổi không có enzyme tiêu hóa', 'Rượu không thể đi vào tế bào người trẻ', 'Rượu chỉ gây hại cho người trên 18 tuổi'], c: 0, e: 'Cơ quan đang phát triển nhạy cảm hơn với chất độc và nguy cơ nghiện cao hơn.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'Sơ đồ tế bào nhân thực', d: 'Vẽ hoặc ghép sơ đồ tế bào, ghi chức năng của 6 bào quan chính, chụp ảnh nộp.' },
+    { m: 'nen', t: 'Bộ thẻ ghi nhớ bào quan', d: 'Tạo bộ thẻ trên Quizlet hoặc Wordwall: mặt trước tên bào quan, mặt sau chức năng.' },
+    { m: 'vandung', t: 'Tế bào gan "tâm sự"', d: 'Viết bài đăng mạng xã hội dưới dạng lời kể của tế bào gan khi chủ nhân uống rượu bia.' },
+    { m: 'vandung', t: 'So sánh nhân sơ – nhân thực', d: 'Lập bảng so sánh ít nhất 5 tiêu chí, kèm ví dụ sinh vật.' },
+    { m: 'morong', t: 'Mô hình tế bào tái chế', d: 'Làm mô hình tế bào bằng vật liệu tái chế, quay video thuyết minh 1–2 phút.' },
+    { m: 'morong', t: 'Phỏng vấn về rượu bia', d: 'Phỏng vấn nhân viên y tế hoặc người thân về tác hại rượu bia, tóm tắt 5 ý chính kèm giải thích bằng kiến thức tế bào.' }
+  ]
+},
+{
+  id: 3, ten: 'Màng tế bào và trao đổi chất qua màng', skvtn: 'Thuốc lá, thuốc lá điện tử',
+  hook: 'Chỉ vài giây sau khi hít, nicotine đã lên đến não. Vì sao nó vượt qua các lớp màng tế bào nhanh như vậy, và vì sao lại gây nghiện?',
+  muctieu: ['Mô tả cấu trúc màng sinh chất theo mô hình khảm động', 'Phân biệt vận chuyển thụ động, chủ động, nhập bào, xuất bào', 'Giải thích cơ chế gây nghiện của nicotine ở mức tế bào'],
+  noidung: {
+    nen: [
+      'Màng sinh chất có cấu trúc <b>khảm động</b>: lớp kép phospholipid làm nền, xen kẽ các phân tử protein; tế bào động vật có thêm cholesterol; glycoprotein làm "dấu chuẩn" nhận biết tế bào.',
+      '<b>Chức năng:</b> bao bọc tế bào, trao đổi chất có chọn lọc (bán thấm), tiếp nhận thông tin nhờ thụ thể, nhận biết tế bào.',
+      '<b>Vận chuyển thụ động:</b> chất đi từ nơi nồng độ cao đến nơi nồng độ thấp, không tốn năng lượng (khuếch tán qua lớp phospholipid hoặc qua kênh protein). <b>Thẩm thấu</b> là sự khuếch tán của nước qua màng.',
+      '<b>Vận chuyển chủ động:</b> chất đi ngược chiều nồng độ, tốn ATP, cần protein "bơm".',
+      '<b>Nhập bào, xuất bào:</b> màng biến dạng để đưa chất có kích thước lớn vào hoặc ra khỏi tế bào.'
+    ],
+    vandung: [
+      '<b>Nicotine</b> là phân tử nhỏ, dễ tan trong lipid nên khuếch tán nhanh qua màng tế bào phế nang vào máu rồi lên não.',
+      'Ở não, nicotine gắn vào <b>thụ thể trên màng tế bào thần kinh</b>, kích thích giải phóng dopamine tạo cảm giác dễ chịu tạm thời → não "đòi" lặp lại → nghiện.',
+      '<b>Thuốc lá điện tử</b> vẫn chứa nicotine (nhiều loại có hàm lượng cao) cùng nhiều hóa chất tạo hương; hơi của nó có thể gây tổn thương tế bào đường hô hấp. Não tuổi vị thành niên đang phát triển nên càng dễ nghiện.',
+      '<b>Hiện tượng đời sống:</b> rau sống ngâm nước muối quá mặn bị héo vì nước trong tế bào đi ra ngoài do thẩm thấu.'
+    ],
+    morong: [
+      '<b>"Ổ khóa và chìa khóa":</b> thụ thể trên màng là ổ khóa, chất truyền tin thần kinh là chìa khóa thật, nicotine là "chìa giả". Dùng lâu, tế bào thay đổi số lượng và độ nhạy của thụ thể → cần nhiều nicotine hơn mới có cùng cảm giác (dung nạp).',
+      '<b>Thí nghiệm tại nhà:</b> ngâm lát khoai tây trong nước muối đậm và nước lọc, quan sát sau 30 phút, giải thích bằng thẩm thấu.',
+      '<b>Kĩ năng sống:</b> xây dựng 3 cách từ chối khi được mời hút thử, vừa giữ được quan hệ bạn bè vừa bảo vệ bản thân.'
+    ]
+  },
+  quiz: [
+    { q: 'Lớp nền của màng sinh chất được cấu tạo từ', a: ['Lớp kép phospholipid', 'Cellulose', 'Tinh bột', 'ADN'], c: 0, e: 'Mô hình khảm động: lớp kép phospholipid làm nền, protein xen kẽ.' },
+    { q: 'Vận chuyển chủ động khác vận chuyển thụ động ở chỗ', a: ['Cần tiêu tốn năng lượng ATP', 'Chất đi từ nơi nồng độ cao đến thấp', 'Không cần protein màng', 'Chỉ vận chuyển nước'], c: 0, e: 'Vận chuyển chủ động đi ngược gradient nồng độ nên cần ATP.' },
+    { q: 'Nicotine vào máu nhanh qua phổi chủ yếu vì', a: ['Phân tử nhỏ, tan trong lipid, khuếch tán nhanh qua màng', 'Được tế bào phổi nhập bào', 'Được bơm chủ động', 'Phải có kháng thể vận chuyển'], c: 0, e: 'Chất nhỏ, tan trong lipid đi trực tiếp qua lớp phospholipid.' },
+    { q: 'Rau ngâm trong nước muối đậm đặc bị héo vì', a: ['Nước đi ra khỏi tế bào do thẩm thấu', 'Muối phá hủy nhân tế bào', 'Tế bào hút thêm nước', 'Màng tế bào bị tan'], c: 0, e: 'Môi trường ưu trương làm nước khuếch tán ra ngoài tế bào.' },
+    { q: 'Nhận định nào đúng về thuốc lá điện tử?', a: ['Vẫn chứa nicotine gây nghiện và hóa chất có hại', 'Chỉ là hơi nước vô hại', 'Không gây nghiện vì không có khói', 'Giúp tế bào phổi khỏe hơn'], c: 0, e: 'Thuốc lá điện tử chứa nicotine và nhiều chất có hại cho tế bào hô hấp.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'Sơ đồ màng sinh chất', d: 'Vẽ sơ đồ màng theo mô hình khảm động, chú thích các thành phần.' },
+    { m: 'nen', t: 'Thí nghiệm khoai tây', d: 'Làm thí nghiệm ngâm khoai tây trong nước muối và nước lọc, chụp ảnh trước – sau.' },
+    { m: 'vandung', t: 'Hành trình của nicotine', d: 'Làm infographic mô tả đường đi của nicotine từ phổi đến não và cơ chế gây nghiện.' },
+    { m: 'vandung', t: 'Em sẽ từ chối thế nào?', d: 'Viết một tình huống bị rủ hút thuốc lá điện tử và cách em từ chối, có giải thích bằng kiến thức tế bào.' },
+    { m: 'morong', t: 'Video "Nói không với thuốc lá điện tử"', d: 'Quay video 1 phút tuyên truyền cho học viên trong trung tâm.' },
+    { m: 'morong', t: 'Khảo sát nhanh', d: 'Tạo Google Forms khảo sát 10 bạn về hiểu biết thuốc lá điện tử, trình bày kết quả bằng biểu đồ.' }
+  ]
+},
+{
+  id: 4, ten: 'Chuyển hóa năng lượng trong tế bào', skvtn: 'Bữa sáng, giấc ngủ và vận động',
+  hook: 'Vì sao bỏ bữa sáng thì đến tiết 3 thường mệt, khó tập trung? Chạy bộ đều đặn làm thay đổi gì trong tế bào cơ?',
+  muctieu: ['Nêu được vai trò của ATP và enzyme', 'Trình bày khái quát các giai đoạn hô hấp tế bào', 'Vận dụng xây dựng thói quen ăn, ngủ, vận động hợp lí'],
+  noidung: {
+    nen: [
+      'Năng lượng trong tế bào được sử dụng chủ yếu dưới dạng <b>ATP</b> – "đồng tiền năng lượng" của tế bào.',
+      '<b>Enzyme</b> là chất xúc tác sinh học (bản chất protein), làm tăng tốc độ phản ứng; hoạt động tốt nhất ở nhiệt độ và pH thích hợp.',
+      '<b>Hô hấp tế bào</b>: phân giải glucose thành CO₂, H₂O và giải phóng năng lượng (tích lũy trong ATP).',
+      'Ba giai đoạn: <b>đường phân</b> (tế bào chất) → <b>chu trình Krebs</b> và <b>chuỗi truyền electron</b> (ti thể). Hô hấp hiếu khí cần oxygen.',
+      '<b>Liên hệ:</b> tế bào não sử dụng glucose làm nguồn năng lượng chủ yếu.'
+    ],
+    vandung: [
+      'Sau một đêm, lượng đường dự trữ giảm. <b>Bỏ bữa sáng</b> → não thiếu nguyên liệu tạo ATP → mệt, khó tập trung, dễ cáu gắt.',
+      'Khi vận động quá sức, cơ thiếu oxygen → một phần tế bào cơ chuyển sang <b>lên men</b> tạo lactic acid, tạo rất ít ATP → mỏi cơ.',
+      '<b>Tập luyện đều đặn</b> → tế bào cơ tăng số lượng ti thể, tim phổi khỏe hơn → bền sức hơn. Tổ chức Y tế Thế giới khuyến nghị vị thành niên vận động trung bình khoảng 60 phút mỗi ngày.',
+      '<b>Giấc ngủ:</b> khi ngủ sâu, cơ thể tiết hormone tăng trưởng và phục hồi tế bào; thức khuya kéo dài ảnh hưởng đến sự phát triển và khả năng học.',
+      '<b>Sốt rất cao</b> nguy hiểm vì enzyme có thể bị biến tính, các phản ứng trong tế bào bị rối loạn.'
+    ],
+    morong: [
+      '<b>So sánh:</b> hô hấp hiếu khí tạo ra nhiều ATP hơn lên men rất nhiều lần từ cùng một phân tử glucose. Hãy giải thích vì sao vận động nhẹ nhàng, đều đặn hiệu quả hơn gắng sức đột ngột.',
+      '<b>Ứng dụng lên men:</b> làm sữa chua, muối dưa nhờ vi khuẩn lactic.',
+      '<b>Thử thách 1 tuần:</b> lập và thực hiện kế hoạch ăn sáng – ngủ đủ giấc – vận động, ghi lại mức độ tập trung mỗi ngày.'
+    ]
+  },
+  quiz: [
+    { q: '"Đồng tiền năng lượng" của tế bào là', a: ['ATP', 'Glucose', 'ADN', 'CO₂'], c: 0, e: 'ATP cung cấp năng lượng trực tiếp cho hầu hết hoạt động của tế bào.' },
+    { q: 'Chu trình Krebs và chuỗi truyền electron diễn ra ở', a: ['Ti thể', 'Lục lạp', 'Ribosome', 'Nhân'], c: 0, e: 'Hai giai đoạn này diễn ra trong ti thể; đường phân diễn ra ở tế bào chất.' },
+    { q: 'Enzyme mất hoạt tính khi sốt rất cao vì', a: ['Protein enzyme bị biến tính', 'Enzyme bị biến thành ATP', 'Enzyme bị đào thải qua mồ hôi', 'Enzyme nhân đôi quá nhanh'], c: 0, e: 'Nhiệt độ cao làm thay đổi cấu trúc không gian của protein enzyme.' },
+    { q: 'Bỏ bữa sáng dễ làm khó tập trung vì', a: ['Não thiếu glucose để tạo năng lượng', 'Não có quá nhiều ATP', 'Tế bào não ngừng phân chia', 'Ti thể bị phá hủy'], c: 0, e: 'Glucose là nguyên liệu chính để tế bào não tạo ATP.' },
+    { q: 'Tập thể dục đều đặn giúp tế bào cơ', a: ['Tăng số lượng ti thể, tạo nhiều năng lượng hơn', 'Mất bớt ti thể', 'Chỉ còn lên men', 'Không cần oxygen nữa'], c: 0, e: 'Tế bào cơ thích nghi với luyện tập bằng cách tăng số ti thể.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'Sơ đồ hô hấp tế bào', d: 'Vẽ sơ đồ 3 giai đoạn hô hấp tế bào: nơi diễn ra, nguyên liệu, sản phẩm.' },
+    { m: 'nen', t: 'Nhật kí 3 ngày', d: 'Ghi lại 3 ngày: giờ ăn sáng, giờ ngủ, mức độ tập trung trên lớp (thang 1–5).' },
+    { m: 'vandung', t: 'Phân tích nhật kí của em', d: 'Từ nhật kí 3 ngày, giải thích mối liên hệ giữa ăn uống, giấc ngủ và sự tập trung bằng kiến thức hô hấp tế bào.' },
+    { m: 'vandung', t: 'Infographic "Đừng bỏ bữa sáng"', d: 'Làm infographic giải thích vì sao không nên bỏ bữa sáng.' },
+    { m: 'morong', t: 'Thử thách 1 tuần', d: 'Lập kế hoạch ăn – ngủ – vận động 1 tuần, thực hiện và báo cáo kết quả.' },
+    { m: 'morong', t: 'Làm sữa chua', d: 'Làm sữa chua tại nhà, quay video giải thích quá trình lên men lactic.' }
+  ]
+},
+{
+  id: 5, ten: 'Chu kì tế bào và nguyên phân', skvtn: 'Ung thư và phòng ngừa',
+  hook: 'Mỗi ngày cơ thể tạo ra hàng tỉ tế bào mới để thay thế tế bào già. Điều gì xảy ra khi tế bào "mất phanh"?',
+  muctieu: ['Trình bày các giai đoạn của chu kì tế bào và các kì nguyên phân', 'Nêu ý nghĩa của nguyên phân', 'Giải thích cơ sở tế bào của ung thư và biện pháp phòng ngừa'],
+  noidung: {
+    nen: [
+      '<b>Chu kì tế bào</b> gồm kì trung gian và quá trình nguyên phân (pha M).',
+      '<b>Kì trung gian:</b> pha G1 (tế bào lớn lên), pha S (ADN và nhiễm sắc thể nhân đôi), pha G2 (chuẩn bị phân chia).',
+      '<b>Nguyên phân:</b> kì đầu (NST co xoắn, màng nhân biến mất) → kì giữa (NST xếp thành 1 hàng ở mặt phẳng xích đạo) → kì sau (NST tách về 2 cực) → kì cuối (hình thành 2 nhân mới) → phân chia tế bào chất.',
+      '<b>Kết quả:</b> 1 tế bào mẹ 2n → 2 tế bào con 2n giống hệt nhau.',
+      '<b>Ý nghĩa:</b> giúp cơ thể lớn lên, thay thế tế bào già, tái tạo vết thương.'
+    ],
+    vandung: [
+      'Chu kì tế bào được kiểm soát chặt chẽ tại các <b>điểm kiểm soát</b>. Khi gen điều hòa chu kì bị sai hỏng → tế bào phân chia liên tục, không kiểm soát → hình thành <b>khối u</b>.',
+      '<b>U lành</b> không lan sang mô khác; <b>u ác (ung thư)</b> xâm lấn và có thể di căn theo máu, bạch huyết.',
+      '<b>Yếu tố nguy cơ:</b> khói thuốc lá, rượu bia, tia UV, một số virus (HPV liên quan ung thư cổ tử cung, virus viêm gan B liên quan ung thư gan), thực phẩm mốc, cháy khét.',
+      '<b>Phòng ngừa:</b> không hút thuốc, hạn chế rượu bia, che chắn nắng, ăn nhiều rau quả, tiêm vắc-xin (HPV, viêm gan B) theo tư vấn của cơ sở y tế, khám sức khỏe định kì.'
+    ],
+    morong: [
+      '<b>Vì sao hóa trị có thể gây rụng tóc?</b> Thuốc tác động mạnh lên tế bào phân chia nhanh; tế bào nang tóc cũng phân chia nhanh nên bị ảnh hưởng.',
+      '<b>Kiểm chứng thông tin:</b> tìm thông tin về vắc-xin HPV từ nguồn chính thống (Bộ Y tế, WHO), so sánh với một bài viết trên mạng xã hội.',
+      '<b>Sáng tạo:</b> làm mô hình động các kì nguyên phân bằng đất nặn, quay video tua nhanh.'
+    ]
+  },
+  quiz: [
+    { q: 'Trong kì trung gian, ADN nhân đôi ở pha', a: ['S', 'G1', 'G2', 'M'], c: 0, e: 'Pha S (synthesis) là pha tổng hợp – ADN nhân đôi.' },
+    { q: 'Ở kì giữa của nguyên phân, nhiễm sắc thể', a: ['Xếp thành một hàng ở mặt phẳng xích đạo', 'Tách về hai cực tế bào', 'Dãn xoắn hoàn toàn', 'Bắt đầu nhân đôi'], c: 0, e: 'Kì giữa NST co xoắn cực đại và xếp thành 1 hàng.' },
+    { q: 'Từ 1 tế bào 2n qua nguyên phân tạo ra', a: ['2 tế bào 2n', '4 tế bào n', '2 tế bào n', '1 tế bào 4n'], c: 0, e: 'Nguyên phân giữ nguyên bộ NST 2n ở tế bào con.' },
+    { q: 'Ung thư hình thành khi', a: ['Tế bào phân chia không kiểm soát do sai hỏng gen điều hòa chu kì', 'Tế bào ngừng phân chia hoàn toàn', 'Tế bào thiếu nước', 'Tế bào có quá nhiều ti thể'], c: 0, e: 'Mất kiểm soát chu kì tế bào là cơ sở hình thành khối u.' },
+    { q: 'Biện pháp giúp phòng ung thư cổ tử cung hiệu quả là', a: ['Tiêm vắc-xin HPV theo tư vấn y tế', 'Uống nhiều nước ngọt', 'Dùng kháng sinh thường xuyên', 'Phơi nắng nhiều'], c: 0, e: 'Phần lớn ung thư cổ tử cung liên quan đến nhiễm HPV; vắc-xin giúp phòng ngừa.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'Sơ đồ các kì nguyên phân', d: 'Vẽ sơ đồ các kì nguyên phân (tế bào 2n = 4), chụp ảnh nộp.' },
+    { m: 'nen', t: 'Trò chơi sắp xếp', d: 'Tạo trò chơi Wordwall sắp xếp đúng thứ tự các kì nguyên phân, gửi link.' },
+    { m: 'vandung', t: '6 thói quen giảm nguy cơ ung thư', d: 'Làm infographic, mỗi thói quen kèm 1 câu giải thích ở mức tế bào.' },
+    { m: 'vandung', t: 'Khói thuốc và ung thư phổi', d: 'Viết đoạn văn giải thích vì sao khói thuốc lá có thể gây ung thư phổi.' },
+    { m: 'morong', t: 'Tờ rơi vắc-xin', d: 'Thiết kế tờ rơi về vắc-xin HPV hoặc viêm gan B dựa trên nguồn chính thống (ghi rõ nguồn).' },
+    { m: 'morong', t: 'Mô hình động nguyên phân', d: 'Làm mô hình bằng đất nặn và quay video tua nhanh có thuyết minh.' }
+  ]
+},
+{
+  id: 6, ten: 'Giảm phân', skvtn: 'Sức khỏe sinh sản vị thành niên',
+  hook: 'Vì sao từ tuổi dậy thì cơ thể đã có thể sinh con dù chưa trưởng thành? Những thay đổi ấy bắt đầu từ loại tế bào nào?',
+  muctieu: ['Trình bày diễn biến và kết quả của giảm phân', 'So sánh nguyên phân và giảm phân', 'Vận dụng hiểu biết để chăm sóc sức khỏe sinh sản, phòng tránh mang thai sớm'],
+  noidung: {
+    nen: [
+      '<b>Giảm phân</b> xảy ra ở tế bào sinh dục chín (trong tinh hoàn, buồng trứng) để tạo giao tử.',
+      'Gồm <b>2 lần phân bào liên tiếp</b> nhưng NST chỉ nhân đôi 1 lần → từ 1 tế bào 2n tạo ra 4 tế bào n.',
+      'Ở người: tế bào cơ thể có 2n = 46 NST, giao tử có n = 23 NST. Thụ tinh (tinh trùng n + trứng n) → hợp tử 2n = 46.',
+      '<b>Trao đổi chéo</b> và <b>phân li độc lập</b> của NST tạo ra giao tử đa dạng → con cái khác bố mẹ, anh chị em ruột cũng khác nhau.'
+    ],
+    vandung: [
+      '<b>Dậy thì:</b> ở nam bắt đầu sản sinh tinh trùng; ở nữ bắt đầu rụng trứng (khoảng mỗi tháng một lần) và có kinh nguyệt → từ đây có khả năng mang thai nếu quan hệ tình dục không an toàn.',
+      '<b>Mang thai ở tuổi vị thành niên:</b> cơ thể chưa phát triển hoàn thiện nên nguy cơ cao cho cả mẹ và con; ảnh hưởng đến học tập và tương lai.',
+      '<b>Bảo vệ bản thân:</b> hiểu cơ thể mình, trì hoãn quan hệ tình dục; nếu có quan hệ thì sử dụng bao cao su (vừa tránh thai vừa giảm nguy cơ lây bệnh qua đường tình dục); tìm tư vấn ở cơ sở y tế thân thiện với vị thành niên.',
+      '<b>Vệ sinh tuổi dậy thì:</b> vệ sinh cơ quan sinh dục hằng ngày, thay băng vệ sinh đúng giờ trong kì kinh.'
+    ],
+    morong: [
+      '<b>Rối loạn giảm phân:</b> NST phân li không bình thường → giao tử thừa hoặc thiếu NST → có thể gây hội chứng Down (3 NST số 21). Nguy cơ tăng khi mẹ sinh con ở tuổi cao.',
+      '<b>Bảng so sánh</b> nguyên phân và giảm phân: loại tế bào, số lần phân bào, số tế bào con, bộ NST, ý nghĩa.',
+      '<b>Kết nối cộng đồng:</b> tìm hiểu và giới thiệu các kênh tư vấn sức khỏe sinh sản tin cậy cho vị thành niên ở địa phương.'
+    ]
+  },
+  quiz: [
+    { q: 'Giảm phân xảy ra ở', a: ['Tế bào sinh dục chín', 'Tế bào da', 'Tế bào cơ', 'Tế bào thần kinh'], c: 0, e: 'Giảm phân tạo giao tử, chỉ xảy ra ở tế bào sinh dục chín.' },
+    { q: 'Từ 1 tế bào 2n qua giảm phân tạo ra', a: ['4 tế bào n', '2 tế bào 2n', '2 tế bào n', '4 tế bào 2n'], c: 0, e: '2 lần phân bào, NST nhân đôi 1 lần → 4 tế bào n.' },
+    { q: 'Ở người, số NST trong một tinh trùng hoặc một trứng bình thường là', a: ['23', '46', '92', '22'], c: 0, e: 'Giao tử mang bộ đơn bội n = 23.' },
+    { q: 'Vì sao từ tuổi dậy thì đã có khả năng mang thai?', a: ['Cơ thể bắt đầu tạo giao tử có khả năng thụ tinh', 'Cơ thể đã phát triển hoàn thiện', 'Tế bào bắt đầu nguyên phân', 'Cơ thể ngừng lớn'], c: 0, e: 'Dậy thì là lúc giảm phân tạo trứng, tinh trùng bắt đầu diễn ra, dù cơ thể chưa trưởng thành.' },
+    { q: 'Biện pháp vừa giúp tránh thai vừa giảm nguy cơ lây bệnh qua đường tình dục là', a: ['Bao cao su', 'Thuốc tránh thai hằng ngày', 'Tính vòng kinh', 'Xuất tinh ngoài'], c: 0, e: 'Chỉ bao cao su tạo rào cản ngăn cả tinh trùng và mầm bệnh.' }
+  ],
+  nhiemvu: [
+    { m: 'nen', t: 'So sánh nguyên phân – giảm phân', d: 'Lập bảng so sánh theo ít nhất 5 tiêu chí.' },
+    { m: 'nen', t: 'Sơ đồ giảm phân', d: 'Vẽ sơ đồ giảm phân từ tế bào 2n = 4, chụp ảnh nộp.' },
+    { m: 'vandung', t: 'Điều tuổi dậy thì cần biết', d: 'Viết bài ngắn "Những điều tuổi dậy thì cần biết về cơ thể mình" (có thể không ghi tên).' },
+    { m: 'vandung', t: 'Infographic vệ sinh tuổi dậy thì', d: 'Thiết kế infographic hướng dẫn vệ sinh cá nhân tuổi dậy thì.' },
+    { m: 'morong', t: 'Poster phòng tránh mang thai sớm', d: 'Thiết kế poster "Yêu thương bản thân – Phòng tránh mang thai sớm".' },
+    { m: 'morong', t: 'Kênh tư vấn tin cậy', d: 'Tìm hiểu và giới thiệu các kênh tư vấn sức khỏe sinh sản tin cậy cho vị thành niên.' }
+  ]
+}
+];
+
+const SURVEY = {
+  HT: [
+    'Tôi thấy các bài học Sinh học tế bào có ích cho cuộc sống của tôi.',
+    'Tôi mong đến giờ học Sinh học.',
+    'Tôi chủ động tìm hiểu thêm kiến thức Sinh học ngoài giờ học.',
+    'Tôi thích thực hiện các nhiệm vụ học tập môn Sinh học.',
+    'Tôi tập trung trong suốt giờ học Sinh học.',
+    'Tôi muốn chia sẻ kiến thức Sinh học đã học với bạn bè, người thân.',
+    'Hiểu biết về tế bào giúp tôi chăm sóc sức khỏe bản thân tốt hơn.',
+    'Tôi cảm thấy tự tin khi học môn Sinh học.'
+  ],
+  TH: [
+    'Tôi tự đặt mục tiêu học tập cho mình.',
+    'Tôi lập kế hoạch và sắp xếp thời gian tự học.',
+    'Tôi tự tìm kiếm tài liệu, video để học.',
+    'Tôi biết chọn lọc thông tin đáng tin cậy trên Internet.',
+    'Tôi tự hoàn thành nhiệm vụ học tập mà không cần nhắc nhở.',
+    'Tôi ghi chép, tóm tắt bài học theo cách của mình.',
+    'Tôi tự kiểm tra lại mức độ hiểu bài của mình.',
+    'Khi gặp khó khăn, tôi chủ động hỏi thầy cô, bạn bè hoặc tự tìm cách giải quyết.',
+    'Tôi tự rút kinh nghiệm và điều chỉnh cách học.',
+    'Tôi sử dụng điện thoại, máy tính hiệu quả cho việc học.'
+  ],
+  SCALE: ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Phân vân', 'Đồng ý', 'Hoàn toàn đồng ý']
+};
+
+const QA_TOPICS = ['Dinh dưỡng, ăn uống', 'Rượu bia, thuốc lá, chất gây nghiện', 'Dậy thì, kinh nguyệt, cơ thể', 'Sức khỏe sinh sản, tình dục an toàn', 'Bệnh tật, ung thư, vắc-xin', 'Giấc ngủ, vận động, tâm lí', 'Kiến thức Sinh học khác'];
+
+/* =====================================================================
+   3. LƯU TRỮ & KẾT NỐI
+   ===================================================================== */
+const TYPES = ['HocVien', 'ChanDoan', 'KiemTra', 'KhaoSat', 'Quiz', 'NhiemVu', 'NhatKy', 'HoiDap', 'HoatDong'];
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return k in mem ? mem[k] : d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+};
+let DB = store.get('lhs_db', {});
+TYPES.forEach(t => { if (!Array.isArray(DB[t])) DB[t] = []; });
+let QUEUE = store.get('lhs_queue', []);
+const saveDB = () => store.set('lhs_db', DB);
+const saveQueue = () => store.set('lhs_queue', QUEUE);
+const ONLINE = () => !!CONFIG.API_URL;
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function toast(msg, ms) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', ms || 3000); }
+function fmtTime(iso) { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return esc(iso); return d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function num(v) { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+function round(v, d) { if (v == null || isNaN(v)) return null; const p = Math.pow(10, d == null ? 2 : d); return Math.round(v * p) / p; }
+function fx(v, d) { return v == null || isNaN(v) ? '–' : round(v, d == null ? 2 : d).toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: d == null ? 2 : d }); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+async function apiPost(body) {
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Lỗi máy chủ');
+  return j;
+}
+async function apiGet(params) {
+  const u = CONFIG.API_URL + (CONFIG.API_URL.includes('?') ? '&' : '?') + new URLSearchParams(params).toString();
+  const r = await fetch(u);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Lỗi máy chủ');
+  return j;
+}
+async function send(type, data) {
+  const rec = Object.assign({ Id: uid(), ThoiGian: new Date().toISOString() }, data);
+  DB[type].push(rec); saveDB();
+  if (ONLINE()) {
+    try { await apiPost({ type, data: rec }); }
+    catch (e) { QUEUE.push({ type, data: rec }); saveQueue(); toast('Đã lưu trên máy. Chưa gửi được lên hệ thống, sẽ tự gửi lại khi có mạng.', 4500); }
+  }
+  return rec;
+}
+async function flushQueue() {
+  if (!ONLINE() || !QUEUE.length) return;
+  const rest = [];
+  for (const item of QUEUE) { try { await apiPost(item); } catch (e) { rest.push(item); } }
+  QUEUE = rest; saveQueue();
+  if (!rest.length) toast('Đã gửi xong dữ liệu còn lưu trên máy.');
+}
+function mergeRecords(data) {
+  TYPES.forEach(t => {
+    const rows = (data && data[t]) || [];
+    const ids = new Set(DB[t].map(r => r.Id));
+    rows.forEach(r => { if (r.Id && !ids.has(r.Id)) { DB[t].push(r); ids.add(r.Id); } });
+  });
+  saveDB();
+}
+window.addEventListener('online', flushQueue);
+
+/* =====================================================================
+   4. HỌC VIÊN – TRẠNG THÁI
+   ===================================================================== */
+let ME = store.get('lhs_me', null);
+function nhomOf(lop) { const l = CONFIG.LOP.find(x => x.ma === lop); return l ? l.nhom : 'TN'; }
+function base() { return { MaHV: ME.MaHV, HoTen: ME.HoTen, Lop: ME.Lop, Nhom: ME.Nhom }; }
+function mine(type) { return DB[type].filter(r => String(r.MaHV) === String(ME.MaHV)); }
+function hasDone(type, loai) { return mine(type).some(r => r.Loai === loai); }
+function currentLevel() {
+  const ev = mine('ChanDoan').map(r => ({ t: r.ThoiGian, m: r.Muc })).concat(mine('Quiz').map(r => ({ t: r.ThoiGian, m: r.MucSau })));
+  ev.sort((a, b) => String(a.t).localeCompare(String(b.t)));
+  const last = ev.filter(e => LV.includes(e.m)).pop();
+  return last ? last.m : null;
+}
+function lessonStatus(id) {
+  const quiz = mine('Quiz').filter(r => +r.Bai === id);
+  const best = quiz.length ? Math.max(...quiz.map(r => num(r.Diem) || 0)) : null;
+  const tasks = mine('NhiemVu').filter(r => +r.Bai === id).length;
+  const journal = mine('NhatKy').filter(r => +r.Bai === id).length;
+  const parts = (quiz.length ? 1 : 0) + (tasks ? 1 : 0) + (journal ? 1 : 0);
+  return { quiz: quiz.length, best, tasks, journal, parts, done: parts === 3 };
+}
+function lvBadge(m) { return m ? `<span class="badge lv-${m}">${LEVELS[m].ten}</span>` : '<span class="badge b-wait">Chưa xếp mức</span>'; }
+function nhomBadge(n) { return n === 'DC' ? '<span class="badge b-dc">Lớp đối chứng</span>' : '<span class="badge b-tn">Lớp thực nghiệm</span>'; }
+
+/* =====================================================================
+   5. GIAO DIỆN CHUNG & ĐIỀU HƯỚNG
+   ===================================================================== */
+const app = document.getElementById('app');
+function setNav() {
+  const nav = document.getElementById('nav');
+  const h = location.hash;
+  if (h.startsWith('#gv')) { nav.innerHTML = `<a href="#">Trang học viên</a>${TEACHER.ok ? '<button onclick="teacherLogout()">Thoát</button>' : ''}`; return; }
+  if (!ME) { nav.innerHTML = ''; return; }
+  const on = p => (h === p || (p === '#' && (h === '' || h === '#'))) ? 'on' : '';
+  nav.innerHTML = `<a class="${on('#')}" href="#">Trang chính</a>` +
+    (ME.Nhom === 'TN' ? `<a class="${on('#hoso')}" href="#hoso">Hồ sơ học tập</a><a class="${on('#hoidap')}" href="#hoidap">Hỏi đáp</a>` : '') +
+    `<button onclick="logout()">Đăng xuất</button>`;
+}
+function footer() {
+  return `<div class="footer">${esc(CONFIG.TEN_DON_VI)}${CONFIG.GIAO_VIEN ? ' · GV: ' + esc(CONFIG.GIAO_VIEN) : ''}<br>
+  ${ONLINE() ? '' : '<b>Chế độ thử</b>: dữ liệu chỉ lưu trên trình duyệt này. '}<a href="#gv">Dành cho giáo viên</a></div>`;
+}
+function render(html) { app.innerHTML = html + footer(); setNav(); window.scrollTo(0, 0); }
+
+function route() {
+  const parts = location.hash.replace(/^#/, '').split('/');
+  const p = parts[0];
+  if (p === 'gv') return viewTeacher(parts[1]);
+  if (!ME) return viewLogin();
+  if (p === 'khaosat') return viewSurvey(parts[1] === 'sau' ? 'SAU' : 'TRUOC');
+  if (p === 'chandoan') return viewDiagnostic();
+  if (p === 'kiemtra') return viewPostTest();
+  if (ME.Nhom === 'TN') {
+    if (p === 'bai') return viewLesson(+parts[1], parts[2] || 'khoidong');
+    if (p === 'hoso') return viewProfile();
+    if (p === 'hoidap') return viewQA();
+  }
+  return viewHome();
+}
+window.addEventListener('hashchange', route);
+function go(h) { const cur = location.hash || '#'; if (cur === h || (h === '#' && cur === '#')) route(); else location.hash = h; }
+
+/* ---------- Đăng nhập ---------- */
+function viewLogin() {
+  render(`
+  <div class="hero"><h1>${esc(CONFIG.TEN_LOP_HOC)}</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe vị thành niên</p></div>
+  <div class="card" style="max-width:480px;margin:0 auto">
+    <h2 style="margin-top:0">Vào lớp học</h2>
+    <form onsubmit="doLogin(event)">
+      <label class="f" for="lgMa">Mã học viên</label>
+      <input type="text" id="lgMa" required autocomplete="off" placeholder="Ví dụ: HV001">
+      <label class="f" for="lgTen">Họ và tên</label>
+      <input type="text" id="lgTen" required autocomplete="name">
+      <label class="f" for="lgLop">Lớp</label>
+      <select id="lgLop" required>${CONFIG.LOP.map(l => `<option value="${esc(l.ma)}">${esc(l.ma)}</option>`).join('')}</select>
+      <p class="small muted">Dùng đúng mã học viên giáo viên đã cấp để tiếp tục học trên thiết bị khác.</p>
+      <button class="btn" type="submit" id="lgBtn">Vào lớp</button>
+    </form>
+  </div>`);
+}
+async function doLogin(ev) {
+  ev.preventDefault();
+  const MaHV = document.getElementById('lgMa').value.trim().toUpperCase();
+  const HoTen = document.getElementById('lgTen').value.trim();
+  const Lop = document.getElementById('lgLop').value;
+  if (!MaHV || !HoTen) return;
+  document.getElementById('lgBtn').disabled = true;
+  ME = { MaHV, HoTen, Lop, Nhom: nhomOf(Lop) };
+  store.set('lhs_me', ME);
+  if (ONLINE()) {
+    try { const j = await apiGet({ action: 'student', ma: MaHV }); mergeRecords(j.data); }
+    catch (e) { toast('Không tải được dữ liệu cũ từ hệ thống. Em vẫn có thể học tiếp.'); }
+  }
+  if (!mine('HocVien').length) await send('HocVien', base());
+  flushQueue();
+  go('#');
+}
+function logout() { ME = null; store.del('lhs_me'); go('#'); }
+
+/* ---------- Trang chính ---------- */
+function viewHome() {
+  const tn = ME.Nhom === 'TN';
+  const s1 = hasDone('KhaoSat', 'TRUOC');
+  const s2 = hasDone('KiemTra', 'TRUOC');
+  const s4a = hasDone('KiemTra', 'SAU');
+  const s4b = hasDone('KhaoSat', 'SAU');
+  const lv = currentLevel();
+  const doneLessons = LESSONS.filter(l => lessonStatus(l.id).done).length;
+  const stepCard = (n, done, title, desc, href, locked, lockMsg) => `
+    <div class="card step ${done ? 'done' : ''}">
+      <div class="n">${done ? '✓' : n}</div>
+      <div style="flex:1">
+        <h3>${title}</h3><div class="muted small">${desc}</div>
+        <div style="margin-top:8px">${done ? '<span class="badge b-ok">Đã hoàn thành</span>' :
+          locked ? `<span class="badge b-lock">${lockMsg}</span>` : `<a class="btn sm" href="${href}">Bắt đầu</a>`}</div>
+      </div>
+    </div>`;
+  let html = `
+  <div class="hero">
+    <h1>Xin chào, ${esc(ME.HoTen)}</h1>
+    <p>Mã ${esc(ME.MaHV)} · Lớp ${esc(ME.Lop)} · ${tn ? 'Mức hiện tại: ' + (lv ? LEVELS[lv].ten : 'chưa xếp') : 'Lớp đối chứng'}</p>
+  </div>
+  <h2>Các bước của em</h2>
+  <div class="grid g2">
+    ${stepCard(1, s1, 'Khảo sát đầu kì', 'Cho biết hứng thú và cách tự học hiện tại của em (khoảng 5 phút).', '#khaosat/truoc')}
+    ${stepCard(2, s2, 'Kiểm tra và chẩn đoán đầu vào', '15 câu trắc nghiệm và vài câu hỏi về cách học. Kết quả giúp xếp lộ trình phù hợp với em.', '#chandoan', !s1, 'Làm bước 1 trước')}
+    ${tn ? `<div class="card step ${doneLessons === LESSONS.length ? 'done' : ''}"><div class="n">${doneLessons === LESSONS.length ? '✓' : 3}</div><div style="flex:1">
+      <h3>Lộ trình học 6 bài</h3><div class="muted small">Mỗi bài gồm: học liệu theo mức, kiểm tra nhanh, chọn nhiệm vụ, nhật kí tự học.</div>
+      <div class="prog" style="margin-top:10px"><i style="width:${doneLessons / LESSONS.length * 100}%"></i></div>
+      <div class="small muted" style="margin-top:4px">Đã hoàn thành ${doneLessons}/${LESSONS.length} bài</div></div></div>` : ''}
+    ${stepCard(tn ? 4 : 3, s4a && s4b, 'Kiểm tra cuối chủ đề và khảo sát cuối kì', 'Làm khi giáo viên mở giai đoạn cuối.',
+      !s4a ? '#kiemtra' : '#khaosat/sau', !CONFIG.MO_GIAI_DOAN_CUOI || !s2, !CONFIG.MO_GIAI_DOAN_CUOI ? 'Chưa mở' : 'Làm bước 2 trước')}
+  </div>`;
+  if (tn) {
+    html += `<h2>Lộ trình học ${lv ? lvBadge(lv) : ''}</h2>
+    ${!s2 ? '<div class="warnbox">Em hãy hoàn thành bước 1 và 2 để mở các bài học.</div>' : ''}
+    <div class="grid g3" style="margin-top:10px">
+    ${LESSONS.map(l => {
+      const st = lessonStatus(l.id);
+      return `<div class="card lesson">
+        <div class="small muted">Bài ${l.id}</div>
+        <h3>${esc(l.ten)}</h3>
+        <span class="tag">Sức khỏe: ${esc(l.skvtn)}</span>
+        <div class="prog"><i style="width:${st.parts / 3 * 100}%"></i></div>
+        <div class="small muted">${st.done ? 'Đã hoàn thành' : st.parts + '/3 phần (kiểm tra, nhiệm vụ, nhật kí)'}${st.best != null ? ' · Điểm cao nhất: ' + fx(st.best) : ''}</div>
+        ${s2 ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : '<span class="badge b-lock">Chưa mở</span>'}
+      </div>`;
+    }).join('')}
+    </div>`;
+  }
+  render(html);
+}
+
+/* ---------- Câu hỏi trắc nghiệm ---------- */
+function renderQs(list, name, opts) {
+  opts = opts || {};
+  return list.map((q, i) => {
+    const order = opts.shuffleOpts ? shuffle(q.a.map((_, k) => k)) : q.a.map((_, k) => k);
+    return `<div class="q" data-i="${i}">
+      <div class="t">Câu ${i + 1}. ${esc(q.q)}</div>
+      ${order.map(k => `<label class="opt"><input type="radio" name="${name}${i}" value="${k}"> <span>${esc(q.a[k])}</span></label>`).join('')}
+      <div class="exp" id="${name}exp${i}"></div>
+    </div>`;
+  }).join('');
+}
+function gradeQs(list, name, showFeedback) {
+  let correct = 0, missing = 0; const detail = [];
+  list.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="${name}${i}"]:checked`);
+    if (!sel) { missing++; detail.push(''); return; }
+    const v = +sel.value; const ok = v === q.c; if (ok) correct++;
+    detail.push(ok ? 1 : 0);
+    if (showFeedback) {
+      document.querySelectorAll(`input[name="${name}${i}"]`).forEach(inp => {
+        const lab = inp.closest('.opt'); inp.disabled = true;
+        if (+inp.value === q.c) lab.classList.add('right'); else if (inp === sel) lab.classList.add('wrong');
+      });
+      const ex = document.getElementById(`${name}exp${i}`);
+      if (ex) ex.innerHTML = (ok ? '<b style="color:var(--ok)">Đúng.</b> ' : '<b style="color:var(--danger)">Chưa đúng.</b> ') + esc(q.e || '');
+    }
+  });
+  return { correct, total: list.length, missing, detail };
+}
+
+/* ---------- Khảo sát Likert ---------- */
+function likertItems(prefix, items) {
+  return items.map((t, i) => `<div class="q"><div class="t">${prefix}${i + 1}. ${esc(t)}</div>
+    <div class="likert">${SURVEY.SCALE.map((s, k) => `<label><input type="radio" name="${prefix}${i + 1}" value="${k + 1}"><b>${k + 1}</b><span>${s}</span></label>`).join('')}</div></div>`).join('');
+}
+function viewSurvey(loai) {
+  if (loai === 'SAU' && !CONFIG.MO_GIAI_DOAN_CUOI) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
+  if (hasDone('KhaoSat', loai)) return render(`<div class="card"><h2 style="margin-top:0">Em đã hoàn thành khảo sát này.</h2><a class="btn" href="#">Về trang chính</a></div>`);
+  render(`
+  <h1>Khảo sát ${loai === 'TRUOC' ? 'đầu kì' : 'cuối kì'}</h1>
+  <p class="muted">Không có câu trả lời đúng hay sai. Em hãy chọn mức độ phù hợp nhất với bản thân: 1 = Hoàn toàn không đồng ý … 5 = Hoàn toàn đồng ý.</p>
+  <form onsubmit="submitSurvey(event,'${loai}')" class="stack">
+    <div class="card"><h2 style="margin-top:0">A. Hứng thú học tập</h2>${likertItems('HT', SURVEY.HT)}</div>
+    <div class="card"><h2 style="margin-top:0">B. Năng lực tự học</h2>${likertItems('TH', SURVEY.TH)}</div>
+    ${loai === 'SAU' ? `<div class="card"><h2 style="margin-top:0">C. Ý kiến của em</h2>
+      <label class="f" for="svThich">Điều em thích nhất khi học trên lớp học số</label><textarea id="svThich"></textarea>
+      <label class="f" for="svGopY">Góp ý để lớp học tốt hơn</label><textarea id="svGopY"></textarea></div>` : ''}
+    <button class="btn" type="submit">Gửi khảo sát</button>
+  </form>`);
+}
+async function submitSurvey(ev, loai) {
+  ev.preventDefault();
+  const rec = Object.assign(base(), { Loai: loai });
+  let miss = 0, sHT = 0, sTH = 0;
+  SURVEY.HT.forEach((_, i) => { const s = document.querySelector(`input[name="HT${i + 1}"]:checked`); if (!s) miss++; else { rec['HT' + (i + 1)] = +s.value; sHT += +s.value; } });
+  SURVEY.TH.forEach((_, i) => { const s = document.querySelector(`input[name="TH${i + 1}"]:checked`); if (!s) miss++; else { rec['TH' + (i + 1)] = +s.value; sTH += +s.value; } });
+  if (miss) return toast(`Em còn ${miss} câu chưa chọn.`);
+  rec.HT = round(sHT / SURVEY.HT.length); rec.TH = round(sTH / SURVEY.TH.length);
+  if (loai === 'SAU') { rec.YKienThich = document.getElementById('svThich').value.trim(); rec.GopY = document.getElementById('svGopY').value.trim(); }
+  await send('KhaoSat', rec);
+  toast('Cảm ơn em đã hoàn thành khảo sát!');
+  go('#');
+}
+
+/* ---------- Chẩn đoán đầu vào ---------- */
+function viewDiagnostic() {
+  if (!hasDone('KhaoSat', 'TRUOC')) return go('#khaosat/truoc');
+  if (hasDone('KiemTra', 'TRUOC')) {
+    const r = mine('KiemTra').find(x => x.Loai === 'TRUOC');
+    const lv = mine('ChanDoan').slice(-1)[0];
+    return render(`<div class="card"><h2 style="margin-top:0">Kết quả đầu vào của em</h2>
+      <p>Điểm: <b>${fx(num(r.Diem))}/10</b> (${r.SoCauDung}/${r.TongCau} câu đúng)</p>
+      ${ME.Nhom === 'TN' && lv ? `<p>Lộ trình gợi ý: ${lvBadge(lv.Muc)} – ${LEVELS[lv.Muc].mota}. Em vẫn có thể xem học liệu ở các mức khác.</p>` : ''}
+      <a class="btn" href="#">Về trang chính</a></div>`);
+  }
+  const ck = (name, arr) => arr.map(v => `<label class="opt"><input type="checkbox" name="${name}" value="${esc(v)}"> <span>${esc(v)}</span></label>`).join('');
+  const rd = (name, arr) => arr.map(v => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"> <span>${esc(v)}</span></label>`).join('');
+  render(`
+  <h1>Kiểm tra và chẩn đoán đầu vào</h1>
+  <p class="muted">Phần A gồm 15 câu, em làm bằng hiểu biết hiện có, không tra cứu. Phần B giúp giáo viên hiểu cách học của em.</p>
+  <form onsubmit="submitDiagnostic(event)" class="stack">
+    <div class="card"><h2 style="margin-top:0">A. Kiến thức</h2>${renderQs(TEST, 'pt')}</div>
+    <div class="card"><h2 style="margin-top:0">B. Cách học của em</h2>
+      <div class="q"><div class="t">Em học hiệu quả nhất bằng cách nào? (chọn nhiều)</div>${ck('pc', ['Xem video, hình ảnh', 'Đọc tài liệu, ghi chép', 'Nghe giảng, thảo luận', 'Làm thực hành, sản phẩm'])}</div>
+      <div class="q"><div class="t">Thiết bị em dùng để học (chọn nhiều)</div>${ck('tb', ['Điện thoại thông minh', 'Máy tính, laptop', 'Có mạng Internet ổn định ở nhà', 'Chỉ dùng được mạng ở trung tâm'])}</div>
+      <div class="q"><div class="t">Thời gian em có thể tự học môn Sinh mỗi tuần</div>${rd('tg', ['Dưới 30 phút', '30–60 phút', '1–2 giờ', 'Trên 2 giờ'])}</div>
+      <div class="q"><div class="t">Chủ đề sức khỏe em quan tâm (chọn nhiều)</div>${ck('qt', QA_TOPICS.slice(0, 6))}</div>
+    </div>
+    <button class="btn" type="submit">Nộp bài</button>
+  </form>`);
+}
+async function submitDiagnostic(ev) {
+  ev.preventDefault();
+  const g = gradeQs(TEST, 'pt', false);
+  if (g.missing) return toast(`Em còn ${g.missing} câu ở phần A chưa chọn.`);
+  const vals = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+  const tg = vals('tg')[0];
+  if (!tg) return toast('Em hãy chọn thời gian tự học mỗi tuần.');
+  const pct = g.correct / g.total * 100;
+  const muc = pct >= CONFIG.NGUONG_DAU_VAO.MO_RONG ? 'morong' : pct >= CONFIG.NGUONG_DAU_VAO.VAN_DUNG ? 'vandung' : 'nen';
+  await send('KiemTra', Object.assign(base(), { Loai: 'TRUOC', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: g.detail.join('') }));
+  await send('ChanDoan', Object.assign(base(), { PhongCach: vals('pc').join('; '), ThietBi: vals('tb').join('; '), ThoiGianTuHoc: tg, QuanTam: vals('qt').join('; '), DiemDauVao: round(g.correct / g.total * 10), Muc: muc }));
+  toast('Đã nộp bài!');
+  viewDiagnostic();
+}
+
+/* ---------- Kiểm tra cuối chủ đề ---------- */
+let POST_ORDER = null;
+function viewPostTest() {
+  if (!CONFIG.MO_GIAI_DOAN_CUOI) return render('<div class="card">Giai đoạn cuối chưa mở.</div>');
+  if (hasDone('KiemTra', 'SAU')) {
+    const r = mine('KiemTra').find(x => x.Loai === 'SAU');
+    return render(`<div class="card"><h2 style="margin-top:0">Em đã hoàn thành kiểm tra cuối chủ đề</h2><p>Điểm: <b>${fx(num(r.Diem))}/10</b></p>
+      ${hasDone('KhaoSat', 'SAU') ? '<a class="btn" href="#">Về trang chính</a>' : '<a class="btn" href="#khaosat/sau">Làm khảo sát cuối kì</a>'}</div>`);
+  }
+  POST_ORDER = shuffle(TEST.map((_, i) => i));
+  const list = POST_ORDER.map(i => TEST[i]);
+  render(`<h1>Kiểm tra cuối chủ đề</h1><p class="muted">15 câu, làm độc lập, không tra cứu.</p>
+  <form onsubmit="submitPostTest(event)" class="stack"><div class="card">${renderQs(list, 'st', { shuffleOpts: true })}</div>
+  <button class="btn" type="submit">Nộp bài</button></form>`);
+}
+async function submitPostTest(ev) {
+  ev.preventDefault();
+  const list = POST_ORDER.map(i => TEST[i]);
+  const g = gradeQs(list, 'st', false);
+  if (g.missing) return toast(`Em còn ${g.missing} câu chưa chọn.`);
+  const detail = TEST.map((_, i) => g.detail[POST_ORDER.indexOf(i)]).join('');
+  await send('KiemTra', Object.assign(base(), { Loai: 'SAU', Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, ChiTiet: detail }));
+  toast('Đã nộp bài!');
+  viewPostTest();
+}
+
+/* ---------- Bài học ---------- */
+const viewed = new Set();
+function videoEmbed(url) {
+  if (!url) return '<div class="placeholder">Giáo viên sẽ bổ sung video cho mức này.</div>';
+  let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+  if (m) return `<div class="video"><iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy" title="Video bài học"></iframe></div>`;
+  m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return `<div class="video"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" allowfullscreen loading="lazy" title="Video bài học"></iframe></div>`;
+  return `<p><a href="${esc(url)}" target="_blank" rel="noopener">Mở video bài học</a></p>`;
+}
+let LESSON_LV = {};
+let TASK_SEL = null;
+function viewLesson(id, tab) {
+  const L = LESSONS.find(l => l.id === id);
+  if (!L || !hasDone('KiemTra', 'TRUOC')) return go('#');
+  const lv = currentLevel() || 'nen';
+  const st = lessonStatus(id);
+  const tabs = [['khoidong', 'Khởi động'], ['hoclieu', 'Học liệu'], ['kiemtra', 'Kiểm tra nhanh' + (st.quiz ? ' ✓' : '')], ['nhiemvu', 'Nhiệm vụ' + (st.tasks ? ' ✓' : '')], ['nhatky', 'Nhật kí tự học' + (st.journal ? ' ✓' : '')]];
+  let body = '';
+  if (tab === 'khoidong') {
+    body = `<div class="hook"><b>Câu hỏi khởi động:</b> ${esc(L.hook)}</div>
+    <div class="card" style="margin-top:14px"><h3>Mục tiêu bài học</h3><ul>${L.muctieu.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+    <p class="small muted">Lộ trình gợi ý cho em: ${lvBadge(lv)}. Hãy suy nghĩ về câu hỏi khởi động, sau đó vào phần Học liệu.</p>
+    <a class="btn" href="#bai/${id}/hoclieu">Vào học liệu</a></div>`;
+  } else if (tab === 'hoclieu') {
+    const show = LESSON_LV[id] || lv;
+    const key = id + '-' + show;
+    if (!viewed.has(key)) { viewed.add(key); send('HoatDong', Object.assign(base(), { Bai: id, Muc: show, HanhDong: 'XemHocLieu' })); }
+    const extra = (CONFIG.TAI_LIEU_THEM[id] || []);
+    body = `<div class="row" style="margin-bottom:12px">${LV.map(m => `<button class="btn sm ${m === show ? '' : 'ghost'}" onclick="LESSON_LV[${id}]='${m}';viewLesson(${id},'hoclieu')">${LEVELS[m].ten}${m === lv ? ' (gợi ý)' : ''}</button>`).join('')}</div>
+    <div class="card content"><h3>${lvBadge(show)} ${esc(LEVELS[show].mota)}</h3>
+      ${videoEmbed(CONFIG.VIDEO[id] && CONFIG.VIDEO[id][show])}
+      <ul>${L.noidung[show].map(x => `<li>${x}</li>`).join('')}</ul>
+      ${extra.length ? `<h3>Tài liệu thêm</h3><ul>${extra.map(t => `<li><a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.ten)}</a></li>`).join('')}</ul>` : ''}
+    </div>
+    <div class="row" style="margin-top:14px"><a class="btn" href="#bai/${id}/kiemtra">Làm kiểm tra nhanh</a></div>`;
+  } else if (tab === 'kiemtra') {
+    body = `<div class="card"><p class="muted small" style="margin-top:0">5 câu. Đạt từ ${CONFIG.NGUONG_QUIZ.LEN_MUC}% em sẽ được gợi ý lên mức cao hơn; dưới ${CONFIG.NGUONG_QUIZ.XUONG_MUC}% hệ thống gợi ý củng cố ở mức thấp hơn. Em có thể làm lại nhiều lần.</p>
+      ${st.best != null ? `<p class="small">Điểm cao nhất: <b>${fx(st.best)}/10</b> · Đã làm ${st.quiz} lần</p>` : ''}
+      <form id="qzForm" onsubmit="submitQuiz(event,${id})">${renderQs(L.quiz, 'qz', { shuffleOpts: true })}
+      <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="qzBtn">Nộp bài</button></div></form><div id="qzRes"></div></div>`;
+  } else if (tab === 'nhiemvu') {
+    const done = mine('NhiemVu').filter(r => +r.Bai === id);
+    body = `<p class="muted">Chọn <b>ít nhất 1 nhiệm vụ</b>. Nhiệm vụ có nhãn "Gợi ý" phù hợp với mức hiện tại của em, nhưng em được tự do chọn.</p>
+    <div class="grid g3">${L.nhiemvu.map((t, k) => `<div class="choice ${TASK_SEL === k ? 'sel' : ''}" onclick="TASK_SEL=${k};viewLesson(${id},'nhiemvu')">
+      <div class="row">${lvBadge(t.m)}${t.m === lv ? '<span class="badge b-ok">Gợi ý</span>' : ''}${done.some(r => r.NhiemVu === t.t) ? '<span class="badge b-ok">Đã nộp</span>' : ''}</div>
+      <b>${esc(t.t)}</b><span class="small muted">${esc(t.d)}</span></div>`).join('')}</div>
+    ${TASK_SEL != null && L.nhiemvu[TASK_SEL] ? `<div class="card" style="margin-top:14px"><h3>Nộp sản phẩm: ${esc(L.nhiemvu[TASK_SEL].t)}</h3>
+      <form onsubmit="submitTask(event,${id})">
+      <label class="f" for="tkLink">Link sản phẩm (Canva, Google Drive, YouTube, Padlet…)</label>
+      <input type="url" id="tkLink" placeholder="https://...">
+      <label class="f" for="tkText">Hoặc viết trực tiếp / mô tả sản phẩm</label>
+      <textarea id="tkText"></textarea>
+      <p class="small muted">Với ảnh chụp: tải lên Google Drive, chọn "Bất kỳ ai có đường liên kết đều xem được" rồi dán link.</p>
+      <button class="btn" type="submit">Nộp sản phẩm</button></form></div>` : ''}
+    ${done.length ? `<h3 style="margin-top:18px">Sản phẩm đã nộp</h3><ul>${done.map(r => `<li>${esc(r.NhiemVu)} – ${fmtTime(r.ThoiGian)}${r.SanPham ? ` · <a href="${esc(r.SanPham)}" target="_blank" rel="noopener">xem</a>` : ''}</li>`).join('')}</ul>` : ''}`;
+  } else if (tab === 'nhatky') {
+    const js = mine('NhatKy').filter(r => +r.Bai === id);
+    body = `<div class="card"><form onsubmit="submitJournal(event,${id})">
+      <label class="f" for="nkMT">Mục tiêu em đặt ra cho bài này</label><textarea id="nkMT" required></textarea>
+      <label class="f" for="nkDH">Em đã học được gì? (viết theo cách hiểu của em)</label><textarea id="nkDH" required></textarea>
+      <label class="f" for="nkKK">Điều em còn băn khoăn, khó khăn</label><textarea id="nkKK"></textarea>
+      <label class="f">Em tự đánh giá mức độ hiểu bài</label>
+      <div class="likert">${['Chưa hiểu', 'Hiểu một ít', 'Hiểu cơ bản', 'Hiểu khá', 'Hiểu rõ, giải thích được'].map((s, k) => `<label><input type="radio" name="nkMH" value="${k + 1}"><b>${k + 1}</b><span>${s}</span></label>`).join('')}</div>
+      <label class="f" for="nkKH">Kế hoạch học tiếp của em</label><textarea id="nkKH"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" type="submit">Lưu nhật kí</button></div></form></div>
+      ${js.length ? `<h3 style="margin-top:18px">Nhật kí đã viết</h3>${js.map(r => `<div class="card" style="margin-top:8px"><div class="small muted">${fmtTime(r.ThoiGian)} · Tự đánh giá: ${esc(r.MucHieu)}/5</div><div>${esc(r.DaHoc)}</div></div>`).join('')}` : ''}`;
+  }
+  render(`<div class="small muted"><a href="#">Trang chính</a> › Bài ${id}</div>
+    <h1>Bài ${id}. ${esc(L.ten)}</h1>
+    <div class="row"><span class="lesson"><span class="tag">Sức khỏe vị thành niên: ${esc(L.skvtn)}</span></span> ${lvBadge(lv)}</div>
+    <div class="tabs">${tabs.map(([k, t]) => `<a class="${k === tab ? 'on' : ''}" href="#bai/${id}/${k}">${t}</a>`).join('')}</div>
+    ${body}
+    ${st.done ? `<div class="note" style="margin-top:16px">Em đã hoàn thành bài này. ${id < LESSONS.length ? `<a href="#bai/${id + 1}">Sang bài ${id + 1}</a>` : '<a href="#hoso">Xem hồ sơ học tập</a>'}</div>` : ''}`);
+}
+async function submitQuiz(ev, id) {
+  ev.preventDefault();
+  const L = LESSONS.find(l => l.id === id);
+  const g = gradeQs(L.quiz, 'qz', false);
+  if (g.missing) return toast(`Em còn ${g.missing} câu chưa chọn.`);
+  gradeQs(L.quiz, 'qz', true);
+  document.getElementById('qzBtn').disabled = true;
+  const pct = g.correct / g.total * 100;
+  const before = currentLevel() || 'nen';
+  let idx = LV.indexOf(before);
+  if (pct >= CONFIG.NGUONG_QUIZ.LEN_MUC && idx < 2) idx++;
+  else if (pct < CONFIG.NGUONG_QUIZ.XUONG_MUC && idx > 0) idx--;
+  const after = LV[idx];
+  await send('Quiz', Object.assign(base(), { Bai: id, Muc: before, Diem: round(g.correct / g.total * 10), SoCauDung: g.correct, TongCau: g.total, MucSau: after }));
+  const msg = after !== before ? (LV.indexOf(after) > LV.indexOf(before) ? `Tuyệt vời! Em được gợi ý lên mức ${lvBadge(after)}.` : `Em nên củng cố thêm ở mức ${lvBadge(after)}. Hãy xem lại học liệu nhé.`) : `Em tiếp tục ở mức ${lvBadge(after)}.`;
+  document.getElementById('qzRes').innerHTML = `<div class="note" style="margin-top:14px"><b>Kết quả: ${g.correct}/${g.total} câu đúng (${fx(g.correct / g.total * 10)}/10).</b> ${msg}
+    <div class="row" style="margin-top:8px"><button class="btn sm ghost" onclick="viewLesson(${id},'kiemtra')">Làm lại</button><a class="btn sm" href="#bai/${id}/nhiemvu">Sang phần Nhiệm vụ</a></div></div>`;
+}
+async function submitTask(ev, id) {
+  ev.preventDefault();
+  const L = LESSONS.find(l => l.id === id); const t = L.nhiemvu[TASK_SEL];
+  const link = document.getElementById('tkLink').value.trim(); const text = document.getElementById('tkText').value.trim();
+  if (!link && !text) return toast('Em hãy dán link hoặc viết nội dung sản phẩm.');
+  await send('NhiemVu', Object.assign(base(), { Bai: id, Muc: t.m, MucHienTai: currentLevel() || '', NhiemVu: t.t, SanPham: link, MoTa: text }));
+  TASK_SEL = null; toast('Đã nộp sản phẩm!');
+  viewLesson(id, 'nhiemvu');
+}
+async function submitJournal(ev, id) {
+  ev.preventDefault();
+  const mh = document.querySelector('input[name="nkMH"]:checked');
+  if (!mh) return toast('Em hãy tự đánh giá mức độ hiểu bài.');
+  await send('NhatKy', Object.assign(base(), { Bai: id, MucTieu: document.getElementById('nkMT').value.trim(), DaHoc: document.getElementById('nkDH').value.trim(), KhoKhan: document.getElementById('nkKK').value.trim(), MucHieu: +mh.value, KeHoach: document.getElementById('nkKH').value.trim() }));
+  toast('Đã lưu nhật kí!');
+  viewLesson(id, 'nhatky');
+}
+
+/* ---------- Hồ sơ học tập ---------- */
+function viewProfile() {
+  const lv = currentLevel();
+  const hist = mine('ChanDoan').map(r => ({ t: r.ThoiGian, m: r.Muc, s: 'Đầu vào' })).concat(mine('Quiz').map(r => ({ t: r.ThoiGian, m: r.MucSau, s: 'Sau kiểm tra nhanh bài ' + r.Bai })))
+    .sort((a, b) => String(a.t).localeCompare(String(b.t)));
+  const pre = mine('KiemTra').find(r => r.Loai === 'TRUOC'), post = mine('KiemTra').find(r => r.Loai === 'SAU');
+  render(`<h1>Hồ sơ học tập</h1>
+  <div class="grid g4">
+    <div class="card"><div class="muted small">Mức hiện tại</div><div style="margin-top:6px">${lvBadge(lv)}</div></div>
+    <div class="card"><div class="muted small">Bài hoàn thành</div><div class="kpi">${LESSONS.filter(l => lessonStatus(l.id).done).length}/${LESSONS.length}</div></div>
+    <div class="card"><div class="muted small">Sản phẩm đã nộp</div><div class="kpi">${mine('NhiemVu').length}</div></div>
+    <div class="card"><div class="muted small">Nhật kí tự học</div><div class="kpi">${mine('NhatKy').length}</div></div>
+  </div>
+  <h2>Điểm kiểm tra nhanh cao nhất theo bài (thang 10)</h2>
+  <div class="card"><div class="bars">${LESSONS.map(l => { const b = lessonStatus(l.id).best; return `<div class="bar"><span>Bài ${l.id}</span><div class="track"><div class="fill" style="width:${(b || 0) * 10}%"></div></div><span class="v">${b == null ? '–' : fx(b)}</span></div>`; }).join('')}</div>
+  <p class="small muted">Đầu vào: ${pre ? fx(num(pre.Diem)) : '–'} · Cuối chủ đề: ${post ? fx(num(post.Diem)) : '–'}</p></div>
+  <h2>Hành trình mức học</h2>
+  <div class="card">${hist.length ? `<table><tr><th>Thời gian</th><th>Sự kiện</th><th>Mức</th></tr>${hist.map(h => `<tr><td>${fmtTime(h.t)}</td><td>${esc(h.s)}</td><td>${lvBadge(h.m)}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
+  <h2>Sản phẩm</h2>
+  <div class="card">${mine('NhiemVu').length ? `<table><tr><th>Bài</th><th>Nhiệm vụ</th><th>Sản phẩm</th></tr>${mine('NhiemVu').map(r => `<tr><td>${esc(r.Bai)}</td><td>${esc(r.NhiemVu)}</td><td>${r.SanPham ? `<a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở</a>` : esc((r.MoTa || '').slice(0, 80))}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có sản phẩm.</p>'}</div>`);
+}
+
+/* ---------- Hỏi đáp ẩn danh ---------- */
+async function viewQA() {
+  render(`<h1>Hỏi đáp sức khỏe vị thành niên</h1>
+  <div class="note">Câu hỏi được gửi <b>ẩn danh</b>: hệ thống không lưu tên hay mã học viên của em. Giáo viên (và nhân viên y tế nếu cần) sẽ trả lời công khai bên dưới.</div>
+  <div class="card" style="margin-top:14px"><form onsubmit="submitQA(event)">
+    <label class="f" for="qaTopic">Chủ đề</label><select id="qaTopic">${QA_TOPICS.map(t => `<option>${esc(t)}</option>`).join('')}</select>
+    <label class="f" for="qaText">Câu hỏi của em</label><textarea id="qaText" required></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" type="submit">Gửi câu hỏi</button></div></form></div>
+  <h2>Câu hỏi đã được trả lời</h2><div id="qaList" class="stack"><p class="muted">Đang tải…</p></div>`);
+  let rows = DB.HoiDap.filter(r => r.TraLoi);
+  if (ONLINE()) { try { const j = await apiGet({ action: 'qa' }); rows = j.data || []; } catch (e) { } }
+  rows.sort((a, b) => String(b.ThoiGianTraLoi || '').localeCompare(String(a.ThoiGianTraLoi || '')));
+  const el = document.getElementById('qaList'); if (!el) return;
+  el.innerHTML = rows.length ? rows.map(r => `<div class="qa"><div class="small muted">${esc(r.ChuDe)}</div><b>Hỏi:</b> ${esc(r.CauHoi)}<div class="a"><b>Đáp:</b> ${esc(r.TraLoi)}</div></div>`).join('') : '<p class="muted">Chưa có câu trả lời nào.</p>';
+}
+async function submitQA(ev) {
+  ev.preventDefault();
+  const q = document.getElementById('qaText').value.trim(); if (!q) return;
+  await send('HoiDap', { ChuDe: document.getElementById('qaTopic').value, CauHoi: q, TraLoi: '', ThoiGianTraLoi: '' });
+  toast('Đã gửi câu hỏi ẩn danh. Hãy quay lại sau để xem câu trả lời.');
+  document.getElementById('qaText').value = '';
+}
+
+/* =====================================================================
+   6. THỐNG KÊ
+   ===================================================================== */
+const ST = {
+  mean: a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null,
+  sd: a => { if (a.length < 2) return null; const m = ST.mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1)); },
+  gammaln(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y; return -tmp + Math.log(2.5066282746310005 * ser / x); },
+  betacf(a, b, x) { const MAXIT = 300, EPS = 3e-14, FPMIN = 1e-300; const qab = a + b, qap = a + 1, qam = a - 1; let c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < FPMIN) d = FPMIN; d = 1 / d; let h = d;
+    for (let m = 1; m <= MAXIT; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break; }
+    return h; },
+  ibeta(x, a, b) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(ST.gammaln(a + b) - ST.gammaln(a) - ST.gammaln(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * ST.betacf(a, b, x) / a : 1 - bt * ST.betacf(b, a, 1 - x) / b; },
+  pTwo(t, df) { if (!isFinite(t)) return 0; return ST.ibeta(df / (df + t * t), df / 2, 0.5); },
+  welch(a, b) { if (a.length < 2 || b.length < 2) return null; const va = ST.sd(a) ** 2, vb = ST.sd(b) ** 2, na = a.length, nb = b.length; const se = Math.sqrt(va / na + vb / nb); if (!se) return null;
+    const t = (ST.mean(a) - ST.mean(b)) / se; const df = (va / na + vb / nb) ** 2 / ((va / na) ** 2 / (na - 1) + (vb / nb) ** 2 / (nb - 1)); return { t, df, p: ST.pTwo(t, df) }; },
+  paired(x, y) { const d = x.map((v, i) => y[i] - v); if (d.length < 2) return null; const sd = ST.sd(d); if (!sd) return null; const t = ST.mean(d) / (sd / Math.sqrt(d.length)); const df = d.length - 1; return { t, df, p: ST.pTwo(t, df), md: ST.mean(d) }; },
+  smdLabel(s) { if (s == null) return ''; const a = Math.abs(s); return a < 0.2 ? 'rất nhỏ' : a < 0.5 ? 'nhỏ' : a < 0.8 ? 'trung bình' : a <= 1 ? 'lớn' : 'rất lớn'; }
+};
+
+/* =====================================================================
+   7. GIÁO VIÊN
+   ===================================================================== */
+const TEACHER = { ok: false, key: '', data: null, tab: 'tongquan', filterLop: '' };
+try { TEACHER.key = sessionStorage.getItem('lhs_gvkey') || ''; } catch (e) { }
+
+function dedupe(data) { const out = {}; TYPES.forEach(t => { const seen = new Set(); out[t] = (data[t] || []).filter(r => { if (!r.Id || seen.has(r.Id)) return !r.Id; seen.add(r.Id); return true; }); }); return out; }
+async function loadTeacherData() {
+  if (ONLINE()) { const j = await apiGet({ action: 'all', key: TEACHER.key }); TEACHER.data = dedupe(j.data || {}); }
+  else TEACHER.data = dedupe(DB);
+  TEACHER.ok = true;
+}
+async function viewTeacher(tab) {
+  if (tab) TEACHER.tab = tab;
+  if (ONLINE() && !TEACHER.ok) {
+    if (!TEACHER.key) return render(`<div class="card" style="max-width:440px;margin:0 auto"><h2 style="margin-top:0">Bảng điều khiển giáo viên</h2>
+      <form onsubmit="teacherLogin(event)"><label class="f" for="gvKey">Mã giáo viên (đặt trong Code.gs)</label><input type="password" id="gvKey" required autocomplete="current-password">
+      <div class="row" style="margin-top:12px"><button class="btn" type="submit">Xem dữ liệu</button></div></form></div>`);
+    render('<p class="muted">Đang tải dữ liệu…</p>');
+    try { await loadTeacherData(); } catch (e) { TEACHER.key = ''; try { sessionStorage.removeItem('lhs_gvkey'); } catch (_) { } toast('Không tải được dữ liệu: ' + e.message, 5000); return viewTeacher(); }
+  }
+  if (!ONLINE()) { TEACHER.data = dedupe(DB); TEACHER.ok = true; }
+  renderTeacher();
+}
+function teacherLogin(ev) { ev.preventDefault(); TEACHER.key = document.getElementById('gvKey').value; try { sessionStorage.setItem('lhs_gvkey', TEACHER.key); } catch (e) { } viewTeacher(); }
+function teacherLogout() { TEACHER.ok = false; TEACHER.key = ''; TEACHER.data = null; try { sessionStorage.removeItem('lhs_gvkey'); } catch (e) { } go('#gv'); }
+async function teacherRefresh() { try { await loadTeacherData(); renderTeacher(); toast('Đã cập nhật dữ liệu.'); } catch (e) { toast('Lỗi: ' + e.message); } }
+
+function studentsTable(D) {
+  const map = {};
+  D.HocVien.forEach(r => { const k = String(r.MaHV); if (!map[k]) map[k] = { MaHV: k, HoTen: r.HoTen, Lop: r.Lop, Nhom: r.Nhom }; });
+  ['ChanDoan', 'KiemTra', 'KhaoSat', 'Quiz', 'NhiemVu', 'NhatKy', 'HoatDong'].forEach(t => D[t].forEach(r => { const k = String(r.MaHV || ''); if (k && !map[k]) map[k] = { MaHV: k, HoTen: r.HoTen, Lop: r.Lop, Nhom: r.Nhom }; }));
+  return Object.values(map).map(s => {
+    const by = t => D[t].filter(r => String(r.MaHV) === s.MaHV).sort((a, b) => String(a.ThoiGian).localeCompare(String(b.ThoiGian)));
+    const kt = by('KiemTra'), ks = by('KhaoSat'), qz = by('Quiz'), nv = by('NhiemVu'), nk = by('NhatKy'), hd = by('HoatDong'), cd = by('ChanDoan');
+    const pre = kt.find(r => r.Loai === 'TRUOC'), post = kt.filter(r => r.Loai === 'SAU').pop();
+    const ksT = ks.find(r => r.Loai === 'TRUOC'), ksS = ks.filter(r => r.Loai === 'SAU').pop();
+    const ev = cd.map(r => ({ t: r.ThoiGian, m: r.Muc })).concat(qz.map(r => ({ t: r.ThoiGian, m: r.MucSau }))).sort((a, b) => String(a.t).localeCompare(String(b.t))).filter(e => LV.includes(e.m));
+    const bestBy = {}; qz.forEach(r => { const b = +r.Bai; bestBy[b] = Math.max(bestBy[b] || 0, num(r.Diem) || 0); });
+    const bestVals = Object.values(bestBy);
+    let done = 0; LESSONS.forEach(l => { if (bestBy[l.id] != null && nv.some(r => +r.Bai === l.id) && nk.some(r => +r.Bai === l.id)) done++; });
+    return Object.assign(s, {
+      MucDau: ev.length ? ev[0].m : '', MucHienTai: ev.length ? ev[ev.length - 1].m : '',
+      KTTruoc: pre ? num(pre.Diem) : null, KTSau: post ? num(post.Diem) : null,
+      HTTruoc: ksT ? num(ksT.HT) : null, HTSau: ksS ? num(ksS.HT) : null, THTruoc: ksT ? num(ksT.TH) : null, THSau: ksS ? num(ksS.TH) : null,
+      QuizTB: bestVals.length ? ST.mean(bestVals) : null, SoLanQuiz: qz.length, BaiHoanThanh: done, SanPham: nv.length, NhatKy: nk.length, LuotXem: hd.length,
+      TuDanhGiaTB: nk.length ? ST.mean(nk.map(r => num(r.MucHieu)).filter(v => v != null)) : null
+    });
+  }).sort((a, b) => (a.Lop + a.MaHV).localeCompare(b.Lop + b.MaHV));
+}
+
+function barsHTML(items, max, color) {
+  return `<div class="bars">${items.map(it => `<div class="bar" data-tip="${esc(it.tip || it.label + ': ' + fx(it.v))}"><span>${esc(it.label)}</span><div class="track"><div class="fill" style="width:${max ? Math.max(0, (it.v || 0) / max * 100) : 0}%;background:${it.color || color || 'var(--primary)'}"></div></div><span class="v">${fx(it.v)}</span></div>`).join('')}</div>`;
+}
+function cmpBlock(title, rows, max, unit) {
+  // rows: [{label, pre:{m,sd,n}, post:{m,sd,n}}]
+  return `<div class="card"><h3>Điểm trung bình trước và sau tác động</h3>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>Trước tác động</span><span><i style="background:var(--series-2)"></i>Sau tác động</span></div>
+  <div class="bars">${rows.map(r => `<div class="cmp"><b class="small">${esc(r.label)}</b>
+    ${[['pre', 'Trước', 'var(--series-1)'], ['post', 'Sau', 'var(--series-2)']].map(([k, lb, c]) => { const s = r[k]; return `<div class="bar" data-tip="${esc(r.label)} – ${lb}: TB ${fx(s.m)} · ĐLC ${fx(s.sd)} · n = ${s.n}"><span class="small">${lb}</span><div class="track"><div class="fill" style="width:${s.m ? s.m / max * 100 : 0}%;background:${c}"></div></div><span class="v">${fx(s.m)}</span></div>`; }).join('')}
+  </div>`).join('')}</div><p class="small muted">Thang ${unit}. Rê chuột (hoặc chạm) vào thanh để xem độ lệch chuẩn và số học viên.</p></div>`;
+}
+function desc(a) { return { m: ST.mean(a), sd: ST.sd(a), n: a.length }; }
+function pText(p) { return p == null ? '–' : p < 0.001 ? '< 0,001' : fx(p, 3); }
+function statsSection(S, keyPre, keyPost, title, max, unit) {
+  const g = n => S.filter(s => s.Nhom === n);
+  const vals = (arr, k) => arr.map(s => s[k]).filter(v => v != null);
+  const TN = g('TN'), DC = g('DC');
+  const rows = [{ label: 'Lớp thực nghiệm (TN)', pre: desc(vals(TN, keyPre)), post: desc(vals(TN, keyPost)) }];
+  if (DC.length) rows.push({ label: 'Lớp đối chứng (ĐC)', pre: desc(vals(DC, keyPre)), post: desc(vals(DC, keyPost)) });
+  const eqPre = ST.welch(vals(TN, keyPre), vals(DC, keyPre));
+  const postT = ST.welch(vals(TN, keyPost), vals(DC, keyPost));
+  const sdDC = ST.sd(vals(DC, keyPost));
+  const smd = sdDC ? (ST.mean(vals(TN, keyPost)) - ST.mean(vals(DC, keyPost))) / sdDC : null;
+  const pairTN = TN.filter(s => s[keyPre] != null && s[keyPost] != null);
+  const pt = ST.paired(pairTN.map(s => s[keyPre]), pairTN.map(s => s[keyPost]));
+  const sdPreTN = ST.sd(pairTN.map(s => s[keyPre]));
+  const smdIn = pt && sdPreTN ? pt.md / sdPreTN : null;
+  const tbl = `<div class="tablewrap" style="margin-top:10px"><table>
+    <tr><th>Nhóm</th><th>Thời điểm</th><th class="num">n</th><th class="num">Trung bình</th><th class="num">Độ lệch chuẩn</th></tr>
+    ${rows.map(r => `<tr><td>${r.label}</td><td>Trước</td><td class="num">${r.pre.n}</td><td class="num">${fx(r.pre.m)}</td><td class="num">${fx(r.pre.sd)}</td></tr>
+    <tr><td>${r.label}</td><td>Sau</td><td class="num">${r.post.n}</td><td class="num">${fx(r.post.m)}</td><td class="num">${fx(r.post.sd)}</td></tr>`).join('')}
+  </table></div>`;
+  const tests = `<div class="tablewrap" style="margin-top:10px"><table>
+    <tr><th>Phép kiểm chứng</th><th class="num">t</th><th class="num">p</th><th>Nhận xét</th></tr>
+    ${DC.length ? `<tr><td>Tương đương trước tác động (TN – ĐC, t-test độc lập)</td><td class="num">${eqPre ? fx(eqPre.t, 3) : '–'}</td><td class="num">${eqPre ? pText(eqPre.p) : '–'}</td><td>${eqPre ? (eqPre.p > 0.05 ? 'p > 0,05: hai nhóm tương đương trước tác động' : 'p ≤ 0,05: hai nhóm chưa tương đương, cần lưu ý khi kết luận') : 'Chưa đủ dữ liệu'}</td></tr>
+    <tr><td>Sau tác động (TN – ĐC, t-test độc lập)</td><td class="num">${postT ? fx(postT.t, 3) : '–'}</td><td class="num">${postT ? pText(postT.p) : '–'}</td><td>${postT ? (postT.p <= 0.05 ? 'Chênh lệch có ý nghĩa thống kê' : 'Chênh lệch chưa có ý nghĩa thống kê') : 'Chưa đủ dữ liệu'}${smd != null ? ` · SMD = ${fx(smd)} (mức ảnh hưởng ${ST.smdLabel(smd)})` : ''}</td></tr>` : ''}
+    <tr><td>Trước – sau của lớp TN (t-test phụ thuộc, n = ${pairTN.length})</td><td class="num">${pt ? fx(pt.t, 3) : '–'}</td><td class="num">${pt ? pText(pt.p) : '–'}</td><td>${pt ? `Chênh lệch TB ${fx(pt.md)}; ${pt.p <= 0.05 ? 'có ý nghĩa thống kê' : 'chưa có ý nghĩa thống kê'}${smdIn != null ? ` · SMD = ${fx(smdIn)} (${ST.smdLabel(smdIn)})` : ''}` : 'Chưa đủ dữ liệu'}</td></tr>
+  </table></div>`;
+  return `<h2>${title}</h2>${cmpBlock(title, rows, max, unit)}${tbl}${tests}`;
+}
+
+function renderTeacher() {
+  const all = TEACHER.data;
+  const lopF = TEACHER.filterLop;
+  const D = {}; TYPES.forEach(t => D[t] = lopF ? all[t].filter(r => t === 'HoiDap' || r.Lop === lopF) : all[t]);
+  const S = studentsTable(D);
+  const tabs = [['tongquan', 'Tổng quan'], ['hocvien', 'Học viên'], ['thucnghiem', 'Kết quả thực nghiệm'], ['sanpham', 'Sản phẩm'], ['nhatky', 'Nhật kí tự học'], ['hoidap', 'Hỏi đáp'], ['ykien', 'Ý kiến học viên'], ['xuat', 'Xuất dữ liệu']];
+  const t = TEACHER.tab;
+  let body = '';
+  if (t === 'tongquan') {
+    const TN = S.filter(s => s.Nhom === 'TN'), DC = S.filter(s => s.Nhom === 'DC');
+    const cnt = (arr, k) => arr.filter(s => s[k] != null).length;
+    const lvCount = m => TN.filter(s => s.MucHienTai === m).length;
+    const lvStart = m => TN.filter(s => s.MucDau === m).length;
+    const lessonDone = LESSONS.map(l => ({ label: 'Bài ' + l.id, v: TN.filter(s => { const q = D.Quiz.some(r => String(r.MaHV) === s.MaHV && +r.Bai === l.id), n = D.NhiemVu.some(r => String(r.MaHV) === s.MaHV && +r.Bai === l.id), j = D.NhatKy.some(r => String(r.MaHV) === s.MaHV && +r.Bai === l.id); return q && n && j; }).length, tip: `Bài ${l.id} – ${l.ten}` }));
+    const lvColors = { nen: 'var(--lv-nen)', vandung: 'var(--lv-vd)', morong: 'var(--lv-mr)' };
+    body = `<div class="grid g4">
+      <div class="card"><div class="muted small">Học viên TN / ĐC</div><div class="kpi">${TN.length} / ${DC.length}</div></div>
+      <div class="card"><div class="muted small">Đã làm KT đầu vào / cuối</div><div class="kpi">${cnt(S, 'KTTruoc')} / ${cnt(S, 'KTSau')}</div></div>
+      <div class="card"><div class="muted small">Sản phẩm đã nộp</div><div class="kpi">${D.NhiemVu.length}</div></div>
+      <div class="card"><div class="muted small">Nhật kí tự học</div><div class="kpi">${D.NhatKy.length}</div></div>
+      <div class="card"><div class="muted small">Lượt kiểm tra nhanh</div><div class="kpi">${D.Quiz.length}</div></div>
+      <div class="card"><div class="muted small">Lượt xem học liệu</div><div class="kpi">${D.HoatDong.length}</div></div>
+      <div class="card"><div class="muted small">Câu hỏi chờ trả lời</div><div class="kpi">${all.HoiDap.filter(r => !r.TraLoi).length}</div></div>
+      <div class="card"><div class="muted small">Dữ liệu chưa gửi trên máy này</div><div class="kpi">${QUEUE.length}</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>Phân bố mức học – lớp TN</h3><p class="small muted" style="margin-top:0">Số học viên ở mỗi mức lúc đầu vào và hiện tại.</p>
+        ${LV.map(m => `<div style="margin-bottom:8px"><b class="small">${LEVELS[m].ten}</b>${barsHTML([{ label: 'Đầu vào', v: lvStart(m), color: lvColors[m] }, { label: 'Hiện tại', v: lvCount(m), color: lvColors[m] }], Math.max(1, TN.length))}</div>`).join('')}</div>
+      <div class="card"><h3>Số học viên hoàn thành từng bài – lớp TN</h3><p class="small muted" style="margin-top:0">Hoàn thành = đã làm kiểm tra nhanh, nộp sản phẩm và viết nhật kí.</p>${barsHTML(lessonDone, Math.max(1, TN.length))}</div>
+    </div>`;
+  } else if (t === 'hocvien') {
+    body = `<p class="muted small">Ô màu cam: học viên cần chú ý (điểm kiểm tra nhanh TB dưới 5 hoặc chưa hoàn thành bài nào sau khi đã làm đầu vào).</p>
+    <div class="tablewrap"><table><tr><th>Mã</th><th>Họ tên</th><th>Lớp</th><th>Nhóm</th><th>Mức đầu</th><th>Mức hiện tại</th><th class="num">KT đầu</th><th class="num">KT cuối</th><th class="num">Quiz TB</th><th class="num">Bài xong</th><th class="num">Sản phẩm</th><th class="num">Nhật kí</th><th class="num">Lượt xem HL</th><th class="num">HT trước/sau</th><th class="num">TH trước/sau</th></tr>
+    ${S.map(s => { const warn = s.Nhom === 'TN' && s.KTTruoc != null && ((s.QuizTB != null && s.QuizTB < 5) || s.BaiHoanThanh === 0); return `<tr style="${warn ? 'background:#fff4e5' : ''}"><td>${esc(s.MaHV)}</td><td>${esc(s.HoTen)}</td><td>${esc(s.Lop)}</td><td>${esc(s.Nhom)}</td><td>${s.MucDau ? lvBadge(s.MucDau) : '–'}</td><td>${s.MucHienTai ? lvBadge(s.MucHienTai) : '–'}</td><td class="num">${fx(s.KTTruoc)}</td><td class="num">${fx(s.KTSau)}</td><td class="num">${fx(s.QuizTB)}</td><td class="num">${s.BaiHoanThanh}/6</td><td class="num">${s.SanPham}</td><td class="num">${s.NhatKy}</td><td class="num">${s.LuotXem}</td><td class="num">${fx(s.HTTruoc)} / ${fx(s.HTSau)}</td><td class="num">${fx(s.THTruoc)} / ${fx(s.THSau)}</td></tr>`; }).join('') || '<tr><td colspan="15" class="muted">Chưa có học viên.</td></tr>'}
+    </table></div>`;
+  } else if (t === 'thucnghiem') {
+    body = `<div class="note">Số liệu tính tự động từ dữ liệu hiện có. Học viên được ghép cặp trước – sau theo mã học viên. Mức ảnh hưởng SMD giữa hai nhóm = (TB nhóm TN − TB nhóm ĐC) / độ lệch chuẩn nhóm ĐC; thang đánh giá: &lt; 0,2 rất nhỏ; 0,2–0,49 nhỏ; 0,5–0,79 trung bình; 0,8–1,0 lớn; &gt; 1,0 rất lớn.</div>
+    ${statsSection(S, 'KTTruoc', 'KTSau', 'Kết quả kiểm tra kiến thức', 10, '0–10 điểm')}
+    ${statsSection(S, 'HTTruoc', 'HTSau', 'Hứng thú học tập (khảo sát)', 5, 'Likert 1–5')}
+    ${statsSection(S, 'THTruoc', 'THSau', 'Năng lực tự học (khảo sát)', 5, 'Likert 1–5')}
+    <h2>Mức trung bình từng câu khảo sát</h2>${itemTable(D)}`;
+  } else if (t === 'sanpham') {
+    const rows = D.NhiemVu.slice().sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
+    body = `<div class="tablewrap"><table><tr><th>Thời gian</th><th>Học viên</th><th>Lớp</th><th>Bài</th><th>Nhiệm vụ</th><th>Mức nhiệm vụ</th><th>Sản phẩm</th></tr>
+    ${rows.map(r => `<tr><td>${fmtTime(r.ThoiGian)}</td><td>${esc(r.HoTen)} (${esc(r.MaHV)})</td><td>${esc(r.Lop)}</td><td>${esc(r.Bai)}</td><td>${esc(r.NhiemVu)}</td><td>${LV.includes(r.Muc) ? lvBadge(r.Muc) : ''}</td><td>${r.SanPham ? `<a href="${esc(r.SanPham)}" target="_blank" rel="noopener">Mở link</a><br>` : ''}<span class="small">${esc(r.MoTa || '')}</span></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Chưa có sản phẩm.</td></tr>'}</table></div>`;
+  } else if (t === 'nhatky') {
+    const rows = D.NhatKy.slice().sort((a, b) => String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
+    body = `<div class="tablewrap"><table><tr><th>Thời gian</th><th>Học viên</th><th>Bài</th><th>Mục tiêu</th><th>Đã học được</th><th>Khó khăn</th><th class="num">Tự đánh giá</th><th>Kế hoạch</th></tr>
+    ${rows.map(r => `<tr><td>${fmtTime(r.ThoiGian)}</td><td>${esc(r.HoTen)} (${esc(r.MaHV)})</td><td>${esc(r.Bai)}</td><td>${esc(r.MucTieu)}</td><td>${esc(r.DaHoc)}</td><td>${esc(r.KhoKhan)}</td><td class="num">${esc(r.MucHieu)}/5</td><td>${esc(r.KeHoach)}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">Chưa có nhật kí.</td></tr>'}</table></div>`;
+  } else if (t === 'hoidap') {
+    const rows = all.HoiDap.slice().sort((a, b) => (a.TraLoi ? 1 : 0) - (b.TraLoi ? 1 : 0) || String(b.ThoiGian).localeCompare(String(a.ThoiGian)));
+    body = `<p class="muted small">Câu hỏi ẩn danh, không gắn với học viên. Câu trả lời sẽ hiển thị công khai cho học viên.</p><div class="stack">
+    ${rows.map(r => `<div class="card"><div class="small muted">${fmtTime(r.ThoiGian)} · ${esc(r.ChuDe)}</div><b>${esc(r.CauHoi)}</b>
+      <textarea id="ans_${esc(r.Id)}" style="margin-top:8px" placeholder="Nhập câu trả lời…">${esc(r.TraLoi || '')}</textarea>
+      <div class="row" style="margin-top:6px"><button class="btn sm" onclick="answerQA('${esc(r.Id)}')">${r.TraLoi ? 'Cập nhật trả lời' : 'Trả lời'}</button>${r.TraLoi ? '<span class="badge b-ok">Đã trả lời</span>' : '<span class="badge b-lock">Chờ trả lời</span>'}</div></div>`).join('') || '<p class="muted">Chưa có câu hỏi.</p>'}</div>`;
+  } else if (t === 'ykien') {
+    const rows = D.KhaoSat.filter(r => r.Loai === 'SAU' && (r.YKienThich || r.GopY));
+    body = `<div class="tablewrap"><table><tr><th>Học viên</th><th>Lớp</th><th>Điều thích nhất</th><th>Góp ý</th></tr>${rows.map(r => `<tr><td>${esc(r.HoTen)}</td><td>${esc(r.Lop)}</td><td>${esc(r.YKienThich)}</td><td>${esc(r.GopY)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Chưa có ý kiến (khảo sát cuối kì).</td></tr>'}</table></div>`;
+  } else if (t === 'xuat') {
+    body = `<p class="muted">Tải dữ liệu dạng CSV (mở bằng Excel hoặc Google Sheets) để xử lí tiếp và đưa vào phụ lục sáng kiến.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Bảng tổng hợp học viên</h3><p class="small muted">Mỗi học viên 1 dòng: điểm trước/sau, hứng thú, tự học, tiến độ.</p><button class="btn sm" onclick="exportSummary()">Tải CSV</button></div>
+      ${TYPES.map(tp => `<div class="card"><h3>${tp}</h3><p class="small muted">${D[tp].length} dòng</p><button class="btn sm ghost" onclick="exportType('${tp}')">Tải CSV</button></div>`).join('')}
+    </div>
+    ${!ONLINE() ? `<h2>Chế độ thử</h2><div class="card"><p>Trang đang chạy ở chế độ thử (chưa có API_URL). Dữ liệu chỉ nằm trên trình duyệt này.</p>
+      <div class="row"><button class="btn sm ghost" onclick="makeDemo()">Tạo dữ liệu mẫu để xem thử bảng điều khiển</button><button class="btn sm ghost" onclick="clearLocal()">Xóa toàn bộ dữ liệu trên máy này</button></div></div>` : ''}`;
+  }
+  render(`<h1>Bảng điều khiển giáo viên</h1>
+  <div class="row"><span class="muted small">${ONLINE() ? 'Dữ liệu từ Google Sheets' : 'Chế độ thử – dữ liệu trên trình duyệt này'}</span>
+    <select style="width:auto" onchange="TEACHER.filterLop=this.value;renderTeacher()"><option value="">Tất cả lớp</option>${CONFIG.LOP.map(l => `<option ${lopF === l.ma ? 'selected' : ''} value="${esc(l.ma)}">${esc(l.ma)} (${l.nhom})</option>`).join('')}</select>
+    ${ONLINE() ? '<button class="btn sm ghost" onclick="teacherRefresh()">Tải lại dữ liệu</button>' : ''}</div>
+  <div class="tabs">${tabs.map(([k, n]) => `<a class="${k === t ? 'on' : ''}" href="#gv/${k}">${n}</a>`).join('')}</div>
+  ${body}`);
+}
+function itemTable(D) {
+  const items = SURVEY.HT.map((q, i) => ['HT' + (i + 1), q]).concat(SURVEY.TH.map((q, i) => ['TH' + (i + 1), q]));
+  const m = (n, loai, k) => { const v = D.KhaoSat.filter(r => r.Nhom === n && r.Loai === loai).map(r => num(r[k])).filter(x => x != null); return ST.mean(v); };
+  return `<div class="tablewrap"><table><tr><th>Mã</th><th>Nội dung</th><th class="num">TN trước</th><th class="num">TN sau</th><th class="num">ĐC trước</th><th class="num">ĐC sau</th></tr>
+  ${items.map(([k, q]) => `<tr><td>${k}</td><td>${esc(q)}</td><td class="num">${fx(m('TN', 'TRUOC', k))}</td><td class="num">${fx(m('TN', 'SAU', k))}</td><td class="num">${fx(m('DC', 'TRUOC', k))}</td><td class="num">${fx(m('DC', 'SAU', k))}</td></tr>`).join('')}</table></div>`;
+}
+async function answerQA(id) {
+  const el = document.getElementById('ans_' + id); const text = el.value.trim(); if (!text) return toast('Hãy nhập câu trả lời.');
+  const now = new Date().toISOString();
+  if (ONLINE()) { try { await apiPost({ type: 'TraLoi', key: TEACHER.key, id, text }); } catch (e) { return toast('Lỗi: ' + e.message); } }
+  [DB.HoiDap, TEACHER.data.HoiDap].forEach(arr => { const r = arr.find(x => x.Id === id); if (r) { r.TraLoi = text; r.ThoiGianTraLoi = now; } });
+  saveDB(); toast('Đã lưu câu trả lời.'); renderTeacher();
+}
+function csv(rows, headers) {
+  headers = headers || [...new Set(rows.flatMap(r => Object.keys(r)))];
+  const cell = v => { v = v == null ? '' : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return '\ufeff' + [headers.join(',')].concat(rows.map(r => headers.map(h => cell(r[h])).join(','))).join('\n');
+}
+function download(name, text) { const b = new Blob([text], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function exportType(tp) { const lopF = TEACHER.filterLop; const rows = lopF && tp !== 'HoiDap' ? TEACHER.data[tp].filter(r => r.Lop === lopF) : TEACHER.data[tp]; download(tp + '.csv', csv(rows)); }
+function exportSummary() {
+  const lopF = TEACHER.filterLop; const D = {}; TYPES.forEach(t => D[t] = lopF ? TEACHER.data[t].filter(r => t === 'HoiDap' || r.Lop === lopF) : TEACHER.data[t]);
+  const S = studentsTable(D).map(s => Object.assign({}, s, { MucDau: s.MucDau ? LEVELS[s.MucDau].ten : '', MucHienTai: s.MucHienTai ? LEVELS[s.MucHienTai].ten : '', QuizTB: round(s.QuizTB), TuDanhGiaTB: round(s.TuDanhGiaTB) }));
+  download('TongHopHocVien.csv', csv(S));
+}
+function clearLocal() { if (!confirm('Xóa toàn bộ dữ liệu lưu trên trình duyệt này? Không thể hoàn tác.')) return; TYPES.forEach(t => DB[t] = []); saveDB(); QUEUE = []; saveQueue(); TEACHER.data = dedupe(DB); toast('Đã xóa.'); renderTeacher(); }
+function makeDemo() {
+  if (ONLINE()) return;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const day = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  const tnLop = (CONFIG.LOP.find(l => l.nhom === 'TN') || { ma: 'TN' }).ma, dcLop = (CONFIG.LOP.find(l => l.nhom === 'DC') || { ma: 'DC' }).ma;
+  const add = (t, r) => DB[t].push(Object.assign({ Id: uid() }, r));
+  [['TN', tnLop], ['DC', dcLop]].forEach(([nhom, lop]) => {
+    for (let i = 1; i <= 25; i++) {
+      const b = { MaHV: 'MAU-' + nhom + String(i).padStart(2, '0'), HoTen: 'Học viên mẫu ' + nhom + ' ' + i, Lop: lop, Nhom: nhom };
+      const pre = clamp(Math.round(rnd(3, 11)), 2, 15), gain = nhom === 'TN' ? rnd(2, 5) : rnd(0, 2.5), post = clamp(Math.round(pre + gain), 0, 15);
+      const ht = rnd(2.2, 3.4), th = rnd(2.1, 3.3), dh = nhom === 'TN' ? rnd(0.5, 1.2) : rnd(-0.1, 0.4);
+      add('HocVien', Object.assign({ ThoiGian: day(40) }, b));
+      const ks = (loai, h, t, d) => { const r = Object.assign({ ThoiGian: day(d), Loai: loai }, b); let sh = 0, st = 0; SURVEY.HT.forEach((_, k) => { const v = clamp(Math.round(h + rnd(-0.8, 0.8)), 1, 5); r['HT' + (k + 1)] = v; sh += v; }); SURVEY.TH.forEach((_, k) => { const v = clamp(Math.round(t + rnd(-0.8, 0.8)), 1, 5); r['TH' + (k + 1)] = v; st += v; }); r.HT = round(sh / 8); r.TH = round(st / 10); add('KhaoSat', r); };
+      ks('TRUOC', ht, th, 39); ks('SAU', ht + dh, th + dh, 1);
+      add('KiemTra', Object.assign({ ThoiGian: day(39), Loai: 'TRUOC', Diem: round(pre / 15 * 10), SoCauDung: pre, TongCau: 15 }, b));
+      add('KiemTra', Object.assign({ ThoiGian: day(1), Loai: 'SAU', Diem: round(post / 15 * 10), SoCauDung: post, TongCau: 15 }, b));
+      const pct = pre / 15 * 100; let m = pct >= CONFIG.NGUONG_DAU_VAO.MO_RONG ? 'morong' : pct >= CONFIG.NGUONG_DAU_VAO.VAN_DUNG ? 'vandung' : 'nen';
+      add('ChanDoan', Object.assign({ ThoiGian: day(39), Muc: m, DiemDauVao: round(pre / 15 * 10) }, b));
+      if (nhom === 'TN') {
+        const nDone = Math.floor(rnd(2, 7));
+        for (let L = 1; L <= nDone; L++) {
+          const sc = clamp(Math.round(rnd(1, 5.4)), 0, 5); let idx = LV.indexOf(m);
+          if (sc * 20 >= CONFIG.NGUONG_QUIZ.LEN_MUC && idx < 2) idx++; else if (sc * 20 < CONFIG.NGUONG_QUIZ.XUONG_MUC && idx > 0) idx--;
+          add('HoatDong', Object.assign({ ThoiGian: day(38 - L * 6), Bai: L, Muc: m, HanhDong: 'XemHocLieu' }, b));
+          add('Quiz', Object.assign({ ThoiGian: day(37 - L * 6), Bai: L, Muc: m, Diem: sc * 2, SoCauDung: sc, TongCau: 5, MucSau: LV[idx] }, b));
+          m = LV[idx];
+          const tk = LESSONS[L - 1].nhiemvu[Math.floor(rnd(0, 6))];
+          add('NhiemVu', Object.assign({ ThoiGian: day(36 - L * 6), Bai: L, Muc: tk.m, NhiemVu: tk.t, SanPham: '', MoTa: '(Dữ liệu mẫu)' }, b));
+          add('NhatKy', Object.assign({ ThoiGian: day(36 - L * 6), Bai: L, MucTieu: '(mẫu)', DaHoc: '(Dữ liệu mẫu)', KhoKhan: '', MucHieu: clamp(Math.round(rnd(2, 5.4)), 1, 5), KeHoach: '' }, b));
+        }
+      }
+    }
+  });
+  add('HoiDap', { ThoiGian: day(10), ChuDe: QA_TOPICS[1], CauHoi: '(Mẫu) Thuốc lá điện tử có hại hơn thuốc lá thường không?', TraLoi: '', ThoiGianTraLoi: '' });
+  saveDB(); TEACHER.data = dedupe(DB); toast('Đã tạo dữ liệu mẫu (mã bắt đầu bằng MAU-).'); TEACHER.tab = 'tongquan'; renderTeacher();
+}
+
+/* ---------- Chú thích khi rê chuột ---------- */
+(function () {
+  const tip = document.getElementById('tip');
+  const show = (e) => { const el = e.target.closest && e.target.closest('[data-tip]'); if (!el) { tip.style.display = 'none'; return; } tip.textContent = el.getAttribute('data-tip'); tip.style.display = 'block'; const x = (e.touches ? e.touches[0].clientX : e.clientX), y = (e.touches ? e.touches[0].clientY : e.clientY); tip.style.left = Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (y + 14) + 'px'; };
+  document.addEventListener('mousemove', show);
+  document.addEventListener('touchstart', show, { passive: true });
+  document.addEventListener('scroll', () => tip.style.display = 'none', { passive: true });
+})();
+
+/* ---------- Khởi động ---------- */
+document.getElementById('brandTitle').textContent = CONFIG.TEN_LOP_HOC;
+document.getElementById('brandSub').textContent = CONFIG.TEN_DON_VI;
+if (ME) ME.Nhom = nhomOf(ME.Lop);
+flushQueue();
+route();
+</script>
+</body>
+</html>
