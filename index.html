@@ -22,29 +22,29 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6}
 a{color:var(--primary-ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 .topbar{background:linear-gradient(135deg,#0f766e 0%,#0b5a54 100%);color:#fff;border-bottom:4px solid #f2a600;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.topbar .in{max-width:1080px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:12px}
-.logo{width:64px;height:64px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);text-decoration:none}
+.topbar .in{max-width:1200px;margin:0 auto;padding:16px 20px;display:grid;grid-template-columns:84px 1fr 84px;align-items:center;gap:12px}
+.logo{width:78px;height:78px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);text-decoration:none}
 .logo img{width:100%;height:100%;object-fit:contain}
-.logo .ph{font-size:11px;font-weight:700;color:var(--primary-ink);letter-spacing:.05em;text-align:center;line-height:1.2}
+.logo .ph{font-size:13px;font-weight:700;color:var(--primary-ink);letter-spacing:.05em;text-align:center;line-height:1.2}
 .brand{text-align:center;color:#fff;text-decoration:none;display:block;min-width:0}
 .brand .t1,.brand .t2{white-space:nowrap}
-.brand .t1{display:block;font-size:24px;font-weight:800;letter-spacing:.03em;line-height:1.5;padding-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.brand .t2{display:block;font-size:16px;font-weight:500;margin-top:4px;color:#fdf3d6}
+.brand .t1{display:block;font-size:30px;font-weight:800;letter-spacing:.03em;line-height:1.5;padding-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.brand .t2{display:block;font-size:19px;font-weight:500;margin-top:4px;color:#fdf3d6}
 .navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .navbar:empty{display:none}
-.nav{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .nav:empty{display:none}
-.nav a,.nav button{color:var(--primary-ink);text-decoration:none;background:transparent;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+.nav a,.nav button{color:var(--primary-ink);text-decoration:none;background:transparent;border:0;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:16.5px;font-weight:600}
 .nav a:hover,.nav button:hover{background:var(--primary-soft)}
 .nav a.on{background:var(--primary);color:#fff}
 .gvtabs{display:flex;flex-direction:column;gap:6px;margin:14px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
 .gvtabs .tg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.gvtabs .tgl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:96px}
-.gvtabs a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--primary-ink);font-weight:600;font-size:14px}
+.gvtabs .tgl{font-size:13.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:110px}
+.gvtabs a{padding:7px 13px;border-radius:9px;text-decoration:none;color:var(--primary-ink);font-weight:600;font-size:16px}
 .gvtabs a:hover{background:var(--primary-soft)}
 .gvtabs a.on{background:var(--primary);color:#fff}
 @media print{.gvtabs,.navbar,.topbar,select{display:none}}
@@ -55,35 +55,50 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gallery .ph-img{aspect-ratio:4/3}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery .ph-img img,.gallery .banner img{height:100%}
-.gallery figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
-.slot{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #b9c7c3;color:var(--muted);font-size:13px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,#f7faf9,#f7faf9 10px,#eff4f3 10px,#eff4f3 20px)}
+.gallery figcaption{padding:10px 14px;font-size:16px;color:var(--muted)}
+.slot{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #b9c7c3;color:var(--muted);font-size:15px;text-align:center;padding:12px;background:repeating-linear-gradient(45deg,#f7faf9,#f7faf9 10px,#eff4f3 10px,#eff4f3 20px)}
 .banner .slot{border-radius:var(--radius)}
 .pwwrap{position:relative}
-.pwwrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--primary-ink);font-size:13px;font-weight:600;cursor:pointer;padding:6px}
-main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:24px;margin:0 0 6px;line-height:1.3}
-h2{font-size:19px;margin:24px 0 10px}
-h3{font-size:16px;margin:0 0 6px}
+.login-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch}
+.login-intro{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:var(--radius);padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+.login-intro h1{font-size:32px;margin-bottom:10px}
+.login-intro p{font-size:18px;opacity:.95;margin:0 0 18px}
+.login-intro ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.login-intro li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5}
+.login-intro li b{color:#fdf3d6}
+.login-intro .ic{flex:0 0 32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:700}
+.login-card{padding:28px 30px}
+.login-card .tabs{margin-top:0}
+.steps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.lessons-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.lessons-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.lessons-grid{grid-template-columns:1fr}.logo .ph{font-size:9.5px;letter-spacing:0}}
+@media (max-width:860px){.login-wrap{grid-template-columns:1fr}.login-card{order:-1}.login-intro{padding:24px 22px}.login-intro h1{font-size:25px}.login-intro p{font-size:16.5px}.login-card{padding:22px}}
+.pwwrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--primary-ink);font-size:15px;font-weight:600;cursor:pointer;padding:6px 8px}
+main{max-width:1200px;margin:0 auto;padding:26px 20px 64px}
+h1{font-size:29px;margin:0 0 8px;line-height:1.3}
+h2{font-size:23px;margin:28px 0 12px}
+h3{font-size:19px;margin:0 0 8px}
 .muted{color:var(--muted)}
-.small{font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.small{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .g4{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .stack>*+*{margin-top:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;font-size:17px}
 .btn:hover{background:var(--primary-ink)}
 .btn.ghost{background:#fff;color:var(--primary-ink)}
 .btn.ghost:hover{background:var(--primary-soft)}
-.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.sm{padding:7px 13px;font-size:15px;border-radius:9px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=password],input[type=url],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label.f{display:block;font-weight:600;font-size:16px;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=url],input[type=date],select,textarea{width:100%;padding:12px 14px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fff}
 textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid transparent}
 .lv-nen{background:var(--lv-nen-soft);color:var(--lv-nen);border-color:#c5dcf7}
 .lv-vandung{background:var(--lv-vd-soft);color:var(--lv-vd);border-color:#bfe5cb}
 .lv-morong{background:var(--lv-mr-soft);color:var(--lv-mr);border-color:#d9c8fb}
@@ -98,11 +113,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline
 .step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
 .step.done .n{background:var(--ok);color:#fff}
 .lesson{display:flex;flex-direction:column;gap:8px}
-.lesson .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;align-self:flex-start}
+.lesson .tag{font-size:14.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;align-self:flex-start}
 .prog{height:8px;background:#e8eeec;border-radius:99px;overflow:hidden}
 .prog>i{display:block;height:100%;background:var(--primary);border-radius:99px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:14px 0 16px}
-.tabs a,.tabs button{padding:8px 12px;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+.tabs a,.tabs button{padding:8px 12px;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:17px}
 .tabs .on{color:var(--primary-ink);border-color:var(--primary)}
 .hook{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px}
 .content ul{padding-left:20px;margin:6px 0}
@@ -115,42 +130,42 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline
 .opt input{margin-top:5px}
 .opt.right{border-color:var(--ok);background:#ecf8f0}
 .opt.wrong{border-color:var(--danger);background:#fdeeee}
-.exp{font-size:14px;color:var(--muted);margin-top:6px}
+.exp{font-size:15.5px;color:var(--muted);margin-top:6px}
 .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
-.likert label{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:6px 2px;cursor:pointer;font-size:12px;text-align:center;background:#fff}
+.likert label{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:6px 2px;cursor:pointer;font-size:14px;text-align:center;background:#fff}
 .likert input{margin:0}
 .likert label:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
 .choice{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .choice:hover{border-color:var(--primary)}
 .choice.sel{border:2px solid var(--primary);background:var(--primary-soft)}
 .choice.rec{position:relative}
-.note{background:#f1f6f5;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
-.warnbox{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:14px}
+.note{background:#f1f6f5;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px}
+.warnbox{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:12px 14px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:#f1f6f5;font-weight:600;position:sticky;top:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.kpi{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi{font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .bars{display:flex;flex-direction:column;gap:8px}
-.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:170px 1fr 64px;gap:10px;align-items:center;font-size:15.5px}
 .bar .track{height:18px;background:#eef2f1;border-radius:4px;position:relative}
 .bar .fill{height:100%;border-radius:0 4px 4px 0;background:var(--primary)}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend{display:flex;gap:16px;font-size:15px;color:var(--muted);margin-bottom:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .cmp{display:flex;flex-direction:column;gap:3px}
 .cmp .track{height:14px}
 [data-tip]{cursor:default}
-#tip{position:fixed;pointer-events:none;background:#1b2a27;color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;z-index:60;display:none;max-width:260px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b2a27;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:50;max-width:90vw}
-.footer{text-align:center;font-size:13px;color:var(--muted);margin-top:36px}
+#tip{position:fixed;pointer-events:none;background:#1b2a27;color:#fff;font-size:15px;padding:8px 11px;border-radius:7px;z-index:60;display:none;max-width:260px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b2a27;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;display:none;z-index:50;max-width:90vw}
+.footer{text-align:center;font-size:15px;color:var(--muted);margin-top:36px}
 .qa{border-left:3px solid var(--primary);padding:8px 12px;background:#fff;border-radius:6px}
 .qa .a{margin-top:6px;color:var(--ink)}
 .video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:10px 0}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.placeholder{border:1px dashed #b9c7c3;border-radius:10px;padding:12px;color:var(--muted);font-size:14px;background:#fafcfb}
-@media (max-width:600px){.topbar .in{grid-template-columns:40px 1fr 40px;gap:6px;padding:10px 8px}.logo{width:40px;height:40px;border-radius:9px}.brand .t1{font-size:17px;letter-spacing:0}.brand .t2{font-size:12px;margin-top:2px}h1{font-size:21px}.bar{grid-template-columns:96px 1fr 48px}.likert label{font-size:11px}}
+.placeholder{border:1px dashed #b9c7c3;border-radius:10px;padding:12px;color:var(--muted);font-size:16px;background:#fafcfb}
+@media (max-width:600px){body{font-size:16.5px}.topbar .in{grid-template-columns:42px 1fr 42px;gap:6px;padding:10px 8px}.logo{width:42px;height:42px;border-radius:9px}.brand .t1{font-size:18px;letter-spacing:0}.brand .t2{font-size:13px;margin-top:2px}h1{font-size:23px}h2{font-size:20px}h3{font-size:18px}.nav a,.nav button{font-size:15px;padding:8px 12px}.bar{grid-template-columns:100px 1fr 52px}.likert label{font-size:12.5px}.gvtabs .tgl{min-width:100%}main{padding:18px 14px 56px}}
 @media print{.topbar,.nav,.btn{display:none}}
 </style>
 </head>
@@ -557,7 +572,8 @@ function genPassword(n) {
   for (let i = 0; i < n; i++) s += chars[buf[i] % chars.length];
   return s;
 }
-const saveDB = () => store.set('lhs_db', DB);
+let PREVIEW = false, DB_REAL = null; // chế độ giáo viên xem như học viên: không lưu, không gửi dữ liệu
+const saveDB = () => { if (!PREVIEW) store.set('lhs_db', DB); };
 const saveQueue = () => store.set('lhs_queue', QUEUE);
 const ONLINE = () => !!CONFIG.API_URL;
 
@@ -586,7 +602,7 @@ async function apiGet(params) {
 async function send(type, data) {
   const rec = Object.assign({ Id: uid(), ThoiGian: new Date().toISOString() }, data);
   DB[type].push(rec); saveDB();
-  if (ONLINE()) {
+  if (ONLINE() && !PREVIEW) {
     const body = { type, data: rec, ma: ME && ME.MaHV, token: ME && ME.token };
     try { await apiPost(body); }
     catch (e) {
@@ -645,23 +661,23 @@ function setNav() {
   const nav = document.getElementById('nav');
   const h = location.hash;
   if (h.startsWith('#gv')) { nav.innerHTML = TEACHER.token ? `<span class="small muted" style="align-self:center;padding:0 6px">Quản trị: ${esc(TEACHER.ten || TEACHER.user)}</span><button onclick="teacherLogout()">Đăng xuất quản trị</button>` : `<a href="#" onclick="LOGIN_TAB='hv';go('#');return false">Học viên đăng nhập</a><a class="on" href="#gv">Giáo viên – Quản trị</a>`; return; }
-  if (!ME) { nav.innerHTML = `<a class="${LOGIN_TAB === 'hv' ? 'on' : ''}" href="#" onclick="LOGIN_TAB='hv';go('#');return false">Học viên đăng nhập</a><a href="#gv">Giáo viên – Quản trị</a>`; return; }
+  if (!ME) { nav.innerHTML = ''; return; } // trang đăng nhập đã có thẻ Học viên / Giáo viên – Quản trị
   const on = p => (h === p || (p === '#' && (h === '' || h === '#'))) ? 'on' : '';
   nav.innerHTML = `<a class="${on('#')}" href="#">Trang chính</a>` +
     (ME.Nhom === 'TN' ? `<a class="${on('#hoso')}" href="#hoso">Hồ sơ học tập</a><a class="${on('#hoidap')}" href="#hoidap">Hỏi đáp</a>` : '') +
-    `<button onclick="logout()">Đăng xuất</button>`;
+    (PREVIEW ? `<button onclick="exitPreview()">Thoát xem trước</button>` : `<button onclick="logout()">Đăng xuất</button>`);
 }
 function footer() {
   return `<div class="footer">${esc(CONFIG.TEN_DON_VI)}${CONFIG.GIAO_VIEN ? ' · GV: ' + esc(CONFIG.GIAO_VIEN) : ''}<br>
   ${ONLINE() ? '' : '<b>Chế độ thử</b>: dữ liệu chỉ lưu trên trình duyệt này. '}<a href="#gv">Giáo viên – Quản trị</a></div>`;
 }
 let KEEP_SCROLL = false;
-function render(html) { const y = window.scrollY; app.innerHTML = html + footer(); setNav(); window.scrollTo(0, KEEP_SCROLL ? y : 0); KEEP_SCROLL = false; }
+function render(html) { const y = window.scrollY; app.innerHTML = (PREVIEW ? `<div class="warnbox" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Chế độ xem như học viên</b><span>Mọi bài đều mở; bài làm thử không được lưu và không tính vào số liệu.</span><button class="btn sm" style="margin-left:auto" onclick="exitPreview()">Thoát, về trang quản trị</button></div>` : '') + html + footer(); setNav(); window.scrollTo(0, KEEP_SCROLL ? y : 0); KEEP_SCROLL = false; }
 
 function route() {
   const parts = location.hash.replace(/^#/, '').split('/');
   const p = parts[0];
-  if (p === 'gv') return viewTeacher(parts[1]);
+  if (p === 'gv') { if (PREVIEW) exitPreview(true); return viewTeacher(parts[1]); }
   if (!ME) return viewLogin();
   if (p === 'khaosat') return viewSurvey(parts[1] === 'sau' ? 'SAU' : 'TRUOC');
   if (p === 'chandoan') return viewDiagnostic();
@@ -697,30 +713,31 @@ function gallerySection() {
 /* ---------- Đăng nhập ---------- */
 let LOGIN_TAB = 'hv';
 function viewLogin() {
-  const tabs = `<div class="tabs" style="margin-top:0">
+  const tabs = `<div class="tabs">
     <button class="${LOGIN_TAB === 'hv' ? 'on' : ''}" onclick="LOGIN_TAB='hv';viewLogin()">Học viên</button>
     <button class="${LOGIN_TAB === 'gv' ? 'on' : ''}" onclick="LOGIN_TAB='gv';viewLogin()">Giáo viên – Quản trị</button></div>`;
-  if (LOGIN_TAB === 'gv') return render(`
-  <div class="hero"><h1>Chào mừng đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản vị thành niên</p></div>
-  <div class="card" style="max-width:480px;margin:0 auto">${tabs}${teacherLoginForm()}</div>
-  ${gallerySection()}`);
-  render(`
-  <div class="hero"><h1>Chào mừng em đến với lớp học số</h1><p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản vị thành niên</p></div>
-  <div class="card" style="max-width:480px;margin:0 auto">
-    ${tabs}
+  const intro = `<div class="login-intro">
+    <h1>${LOGIN_TAB === 'gv' ? 'Chào mừng thầy cô đến với lớp học số' : 'Chào mừng em đến với lớp học số'}</h1>
+    <p>Chủ đề "Sinh học tế bào" gắn với giáo dục sức khỏe sinh sản vị thành niên</p>
+    <ul>
+      <li><span class="ic">1</span><span><b>Học theo mức của em:</b> Nền tảng, Vận dụng hoặc Mở rộng, tự điều chỉnh sau mỗi bài.</span></li>
+      <li><span class="ic">2</span><span><b>6 bài học</b> gắn kiến thức tế bào với dậy thì, tế bào sinh dục, phòng tránh HIV, HPV, mang thai sớm.</span></li>
+      <li><span class="ic">3</span><span><b>Tự chọn nhiệm vụ</b>, nộp sản phẩm, viết nhật kí tự học, xem nhận xét của giáo viên.</span></li>
+      <li><span class="ic">4</span><span><b>Hỏi đáp ẩn danh</b> những điều em ngại hỏi trực tiếp.</span></li>
+    </ul></div>`;
+  const form = LOGIN_TAB === 'gv' ? teacherLoginForm() : `
     <form onsubmit="doLogin(event)">
-      <label class="f" for="lgMa">Mã học viên</label>
+      <label class="f" for="lgMa" style="margin-top:4px">Mã học viên</label>
       <input type="text" id="lgMa" required autocomplete="username" placeholder="Ví dụ: HV001">
       <label class="f" for="lgPw">Mật khẩu</label>
-      <div class="pwwrap"><input type="password" id="lgPw" required autocomplete="current-password" style="padding-right:64px">
+      <div class="pwwrap"><input type="password" id="lgPw" required autocomplete="current-password" style="padding-right:70px">
         <button type="button" onclick="const i=document.getElementById('lgPw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
       <p class="small muted">Mã học viên và mật khẩu do giáo viên cấp. Quên mật khẩu, em hãy báo giáo viên để được cấp lại.</p>
-      ${ONLINE() ? '' : '<div class="note small" style="margin-bottom:10px">Chế độ thử: dùng tài khoản <b>HV001</b> / <b>123456</b> hoặc tài khoản giáo viên tạo ở trang giáo viên.</div>'}
+      ${ONLINE() ? '' : '<div class="note small" style="margin-bottom:12px">Chế độ thử: dùng tài khoản <b>HV001</b> / <b>123456</b> hoặc tài khoản giáo viên tạo ở trang quản trị.</div>'}
       <div id="lgErr" class="small" style="color:var(--danger);margin-bottom:8px"></div>
-      <button class="btn" type="submit" id="lgBtn">Vào lớp</button>
-    </form>
-  </div>
-  ${gallerySection()}`);
+      <button class="btn" type="submit" id="lgBtn" style="width:100%;justify-content:center;padding:12px 16px;font-size:18px">Vào lớp</button>
+    </form>`;
+  render(`<div class="login-wrap">${intro}<div class="card login-card">${tabs}${form}</div></div>${gallerySection()}`);
 }
 async function doLogin(ev) {
   ev.preventDefault();
@@ -757,7 +774,7 @@ function viewHome() {
   maybeReloadContent();
   const tn = ME.Nhom === 'TN';
   const s1 = hasDone('KhaoSat', 'TRUOC');
-  const s2 = hasDone('KiemTra', 'TRUOC');
+  const s2 = PREVIEW || hasDone('KiemTra', 'TRUOC');
   const s4a = hasDone('KiemTra', 'SAU');
   const s4b = hasDone('KhaoSat', 'SAU');
   const lv = currentLevel();
@@ -777,7 +794,7 @@ function viewHome() {
     <p>Mã ${esc(ME.MaHV)} · Lớp ${esc(ME.Lop)} · ${tn ? 'Mức hiện tại: ' + (lv ? LEVELS[lv].ten : 'chưa xếp') : 'Lớp đối chứng'}</p>
   </div>
   <h2>Các bước của em</h2>
-  <div class="grid g2">
+  <div class="grid steps">
     ${stepCard(1, s1, 'Khảo sát đầu kì', 'Cho biết hứng thú và cách tự học hiện tại của em (khoảng 5 phút).', '#khaosat/truoc')}
     ${stepCard(2, s2, 'Kiểm tra và chẩn đoán đầu vào', `${TEST.length} câu trắc nghiệm và vài câu hỏi về cách học. Kết quả giúp xếp lộ trình phù hợp với em.`, '#chandoan', !s1, 'Làm bước 1 trước')}
     ${tn ? `<div class="card step ${doneLessons === LESSONS.length ? 'done' : ''}"><div class="n">${doneLessons === LESSONS.length ? '✓' : 3}</div><div style="flex:1">
@@ -790,7 +807,7 @@ function viewHome() {
   if (tn) {
     html += `<h2>Lộ trình học ${lv ? lvBadge(lv) : ''}</h2>
     ${!s2 ? '<div class="warnbox">Em hãy hoàn thành bước 1 và 2 để mở các bài học.</div>' : ''}
-    <div class="grid g3" style="margin-top:10px">
+    <div class="grid lessons-grid" style="margin-top:12px">
     ${LESSONS.map(l => {
       const st = lessonStatus(l.id);
       return `<div class="card lesson">
@@ -799,7 +816,7 @@ function viewHome() {
         <span class="tag">SKSS: ${esc(l.skvtn)}</span>
         <div class="prog"><i style="width:${st.parts / 3 * 100}%"></i></div>
         <div class="small muted">${st.done ? 'Đã hoàn thành' : st.parts + '/3 phần (kiểm tra, nhiệm vụ, nhật kí)'}${st.best != null ? ' · Điểm cao nhất: ' + fx(st.best) : ''}</div>
-        ${s2 && lessonOpen(l.id) ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : `<span class="badge b-lock">${s2 ? lessonLockText(l.id) : 'Chưa mở'}</span>`}
+        ${s2 && lessonOpen(l.id) ? `<a class="btn sm ${st.done ? 'ghost' : ''}" href="#bai/${l.id}">${st.parts ? 'Học tiếp' : 'Vào học'}</a>` : `<span class="badge b-lock">${s2 ? lessonLockText(l.id) + (lessonRule(l.id).mode === 'closed' ? ' (giáo viên chưa mở bài)' : '') : 'Làm xong bước 1 và 2 để mở'}</span>`}
       </div>`;
     }).join('')}
     </div>`;
@@ -954,7 +971,7 @@ let LESSON_LV = {};
 let TASK_SEL = null;
 function viewLesson(id, tab) {
   const L = LESSONS.find(l => l.id === id);
-  if (!L || !hasDone('KiemTra', 'TRUOC')) return go('#');
+  if (!L || (!PREVIEW && !hasDone('KiemTra', 'TRUOC'))) return go('#');
   if (!lessonOpen(id)) return render(`<div class="card"><h2 style="margin-top:0">Bài ${id} chưa mở</h2><p>${lessonLockText(id)}. Em hãy học các bài đang mở trước nhé.</p><a class="btn" href="#">Về trang chính</a></div>`);
   if (tab === 'nhiemvu') refreshMine(() => { if (location.hash === '#bai/' + id + '/nhiemvu') { KEEP_SCROLL = true; viewLesson(id, 'nhiemvu'); } });
   const lv = currentLevel() || 'nen';
@@ -1147,14 +1164,14 @@ async function viewTeacher(tab) {
 }
 function teacherLoginForm() {
   return `<form onsubmit="teacherLogin(event)">
-    <label class="f" for="gvUser">Tên đăng nhập</label><input type="text" id="gvUser" required autocomplete="username" placeholder="Ví dụ: admin">
+    <label class="f" for="gvUser" style="margin-top:4px">Tên đăng nhập</label><input type="text" id="gvUser" required autocomplete="username" placeholder="Ví dụ: admin">
     <label class="f" for="gvPw">Mật khẩu</label>
     <div class="pwwrap"><input type="password" id="gvPw" required autocomplete="current-password" style="padding-right:64px">
       <button type="button" onclick="const i=document.getElementById('gvPw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
     <p class="small muted">Dành cho giáo viên, cán bộ quản lí: quản lí tài khoản học viên, theo dõi tiến độ, trả lời hỏi đáp, xem và xuất số liệu thực nghiệm.</p>
     ${ONLINE() ? '' : `<div class="note small" style="margin-bottom:10px">Chế độ thử: dùng <b>${DEMO_ADMIN.user}</b> / <b>${DEMO_ADMIN.pass}</b>.</div>`}
     <div id="gvErr" class="small" style="color:var(--danger);margin-bottom:8px"></div>
-    <button class="btn" type="submit" id="gvBtn">Vào trang quản trị</button></form>`;
+    <button class="btn" type="submit" id="gvBtn" style="width:100%;justify-content:center;padding:12px 16px;font-size:18px">Vào trang quản trị</button></form>`;
 }
 async function teacherLogin(ev) {
   ev.preventDefault();
@@ -1321,6 +1338,7 @@ function renderTeacher() {
   }
   render(`<h1>Bảng điều khiển giáo viên</h1>
   <div class="row"><span class="muted small">${ONLINE() ? 'Dữ liệu từ Google Sheets' : 'Chế độ thử – dữ liệu trên trình duyệt này'}</span>
+    <button class="btn sm" onclick="enterPreview()">Xem như học viên</button>
     <select style="width:auto" onchange="TEACHER.filterLop=this.value;renderTeacher()"><option value="">Tất cả lớp</option>${CONFIG.LOP.map(l => `<option ${lopF === l.ma ? 'selected' : ''} value="${esc(l.ma)}">${esc(l.ma)} (${l.nhom})</option>`).join('')}</select>
     ${ONLINE() ? '<button class="btn sm ghost" onclick="teacherRefresh()">Tải lại dữ liệu</button>' : ''}</div>
   <div class="gvtabs">${GROUPS.map(([g, list]) => `<div class="tg"><span class="tgl">${g}</span>${list.map(([k, n]) => `<a class="${k === t ? 'on' : ''}" href="#gv/${k}">${n}</a>`).join('')}</div>`).join('')}</div>
@@ -1348,7 +1366,14 @@ function accountsView() {
         <div class="row" style="margin-top:10px"><button class="btn sm" type="submit">Thêm / cập nhật</button></div>
       </form></div>
     <div class="card"><h3>Nhập cả danh sách</h3>
-      <p class="small muted" style="margin-top:0">Mỗi dòng một học viên: <code>Mã học viên, Họ và tên, Lớp, Mật khẩu</code>. Có thể sao chép 4 cột từ Excel rồi dán vào. Bỏ trống cột mật khẩu để hệ thống tự tạo. Mã đã có sẽ được cập nhật.</p>
+      <p class="small muted" style="margin-top:0"><b>Cách 1 – Tải file Excel:</b> file có các cột <code>Mã học viên | Họ và tên | Lớp | Mật khẩu</code> (nhận .xlsx, .xls, .csv). Bỏ trống cột mật khẩu để hệ thống tự tạo.</p>
+      <div class="row" style="margin-bottom:8px">
+        <label class="btn sm" for="acFile" style="cursor:pointer">Chọn file Excel</label>
+        <input type="file" id="acFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="accFile(this)">
+        <button class="btn sm ghost" type="button" onclick="accTemplate()">Tải file mẫu</button>
+      </div>
+      <div id="acFileMsg" class="small" style="margin-bottom:8px"></div>
+      <p class="small muted" style="margin-top:0"><b>Cách 2 – Dán trực tiếp:</b> mỗi dòng một học viên, có thể sao chép 4 cột từ Excel rồi dán vào. Mã đã có sẽ được cập nhật.</p>
       <form onsubmit="accImport(event)"><textarea id="acList" style="min-height:150px" placeholder="HV001, Nguyễn Văn An, 10A1, &#10;HV002, Trần Thị Bình, 10A1, abc123"></textarea>
       <div class="row" style="margin-top:10px"><button class="btn sm" type="submit">Lưu danh sách</button></div></form></div>
   </div>
@@ -1585,6 +1610,9 @@ function qbView() {
   ${used ? `<div class="warnbox" style="margin-top:10px"><b>Đã có ${used} lượt học viên làm bộ câu hỏi này.</b> Chỉ nên sửa lỗi chính tả. Thêm, bớt hoặc đổi nội dung câu sẽ làm số liệu trước – sau không còn so sánh được${cur[0] === 'TEST' || cur[0].startsWith('SURVEY') ? ' (bộ này dùng chung cho đầu kì và cuối kì)' : ''}.</div>` : ''}
   <div class="grid g2" style="margin-top:14px;align-items:start">
     <div class="card"><h3>Đăng tải cả bộ</h3><p class="small muted" style="margin-top:0">${help}</p>
+      <div class="row" style="margin-bottom:8px"><label class="btn sm ghost" for="qbFile" style="cursor:pointer">Chọn file Excel</label>
+        <input type="file" id="qbFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="qbFile(this)">
+        <button class="btn sm ghost" type="button" onclick="qbTemplate()">Tải file mẫu</button></div>
       <textarea id="qbImport" style="min-height:150px" placeholder="${sample}"></textarea>
       <div class="row" style="margin-top:10px"><button class="btn sm" onclick="qbImport(false)">Thay thế toàn bộ</button><button class="btn sm ghost" onclick="qbImport(true)">Thêm vào cuối</button></div>
       <div id="qbImportMsg" class="small" style="margin-top:8px"></div></div>
@@ -1730,7 +1758,7 @@ function lsView() {
   return `<p class="muted small" style="margin-top:0">Sửa nội dung từng bài rồi bấm <b>Lưu lên hệ thống</b>. Trong học liệu, mỗi dòng là một ý; viết <b>**chữ đậm**</b> để in đậm. Câu hỏi kiểm tra nhanh của bài sửa ở thẻ <a href="#gv/nganhang" onclick="TEACHER.qb={key:'QUIZ_${id}',draft:null,dirty:false}">Ngân hàng câu hỏi</a>.</p>
   <div class="row"><select onchange="lsSwitch(+this.value)" style="width:auto;max-width:100%">${LESSONS.map(L => `<option value="${L.id}" ${L.id === id ? 'selected' : ''}>Bài ${L.id}. ${esc(L.ten)}</option>`).join('')}</select>
     ${metaBadge(key)}<span class="badge b-lock" id="lsDirty" style="${TEACHER.ls.dirty ? '' : 'display:none'}">Có thay đổi chưa lưu</span></div>
-  <div class="row" style="margin-top:12px"><button class="btn" onclick="lsSave()">Lưu lên hệ thống</button><button class="btn sm ghost" onclick="lsPreview()">Xem trước</button><button class="btn sm ghost" onclick="lsCancel()">Hủy thay đổi chưa lưu</button><button class="btn sm ghost" onclick="lsReset()">Khôi phục nội dung mặc định</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="lsSave()">Lưu lên hệ thống</button><button class="btn sm ghost" onclick="lsPreview()">Xem trước</button><button class="btn sm ghost" onclick="${TEACHER.ls.dirty ? "alert('Hãy lưu thay đổi trước khi xem như học viên.')" : `enterPreview('#bai/${id}/khoidong')`}">Mở bài này như học viên</button><button class="btn sm ghost" onclick="lsCancel()">Hủy thay đổi chưa lưu</button><button class="btn sm ghost" onclick="lsReset()">Khôi phục nội dung mặc định</button></div>
   <div id="lsPrev"></div>
   <div class="card" style="margin-top:14px"><h3>1. Thông tin chung</h3>
     <label class="f">Tên bài</label><input type="text" value="${esc(d.ten)}" oninput="TEACHER.ls.draft.ten=this.value;lsDirty()">
@@ -1802,10 +1830,10 @@ let SETTINGS = { final: !!CONFIG.MO_GIAI_DOAN_CUOI, lessons: {} };
 DEFAULTS.SETTINGS = clone(SETTINGS);
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function lessonRule(id) { return (SETTINGS.lessons && SETTINGS.lessons[id]) || { mode: 'open', date: '' }; }
-function lessonOpen(id) { const r = lessonRule(id); if (r.mode === 'closed') return false; if (r.mode === 'date') return !!r.date && todayStr() >= r.date; return true; }
+function lessonOpen(id) { if (PREVIEW) return true; const r = lessonRule(id); if (r.mode === 'closed') return false; if (r.mode === 'date') return !!r.date && todayStr() >= r.date; return true; }
 function fmtDate(s) { if (!s) return ''; const p = s.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : s; }
 function lessonLockText(id) { const r = lessonRule(id); return r.mode === 'date' && r.date ? 'Mở từ ' + fmtDate(r.date) : 'Chưa mở'; }
-function finalOpen() { return !!SETTINGS.final; }
+function finalOpen() { return PREVIEW || !!SETTINGS.final; }
 function qsig(list) { let h = 0; const s = list.map(q => q.q + '#' + q.a.length).join('|'); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 
 /* ---------- Thẻ Cài đặt lớp học ---------- */
@@ -1991,6 +2019,106 @@ function testItemSection(D) {
   <div class="tablewrap" style="margin-top:10px"><table><tr><th>Câu</th><th>Nội dung</th><th>Độ khó</th><th style="width:130px">TN trước</th><th style="width:130px">TN sau</th><th style="width:130px">ĐC trước</th><th style="width:130px">ĐC sau</th></tr>
   ${TEST.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.q)}</td><td>${diff(preAll.rate[i])}</td><td>${rateBar(tnT.rate[i], 50)}</td><td>${rateBar(tnS.rate[i], 50)}</td><td>${rateBar(dcT.rate[i], 50)}</td><td>${rateBar(dcS.rate[i], 50)}</td></tr>`).join('')}</table></div>
   <p class="small muted">Số bài: TN trước ${tnT.n}, TN sau ${tnS.n}, ĐC trước ${dcT.n}, ĐC sau ${dcS.n}.${preAll.skipped ? ' Một số bài làm với bộ câu hỏi cũ không được tính.' : ''}</p>`;
+}
+
+
+/* ---------- Đọc file Excel (tải thư viện SheetJS khi cần) ---------- */
+let XLSX_LOADING = null;
+function loadXLSX() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (!XLSX_LOADING) XLSX_LOADING = new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    sc.onload = () => res(window.XLSX);
+    sc.onerror = () => { XLSX_LOADING = null; rej(new Error('Không tải được bộ đọc Excel. Kiểm tra kết nối mạng rồi thử lại.')); };
+    document.head.appendChild(sc);
+  });
+  return XLSX_LOADING;
+}
+async function readSheetFile(file) {
+  const X = await loadXLSX();
+  const buf = await file.arrayBuffer();
+  const wb = X.read(buf, { type: 'array', codepage: 65001 });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  return X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' }).map(r => r.map(c => String(c == null ? '' : c).replace(/[\t\r\n]+/g, ' ').trim())).filter(r => r.some(c => c));
+}
+async function downloadXlsx(name, rows, widths) {
+  try {
+    const X = await loadXLSX(); const ws = X.utils.aoa_to_sheet(rows);
+    if (widths) ws['!cols'] = widths.map(w => ({ wch: w }));
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'DanhSach'); X.writeFile(wb, name);
+  } catch (e) { toast(e.message, 5000); }
+}
+const normH = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+function accRowsFromSheet(rows) {
+  let start = 0, idx = { ma: 0, ten: 1, lop: 2, mk: 3 };
+  for (let i = 0; i < Math.min(rows.length, 6); i++) {
+    const h = rows[i].map(normH);
+    const f = re => h.findIndex(x => re.test(x));
+    const ma = f(/^(ma|mahv|ma hoc vien|ma hv|ma so)/), ten = f(/(ho va ten|ho ten|ten hoc vien|^ten$|^ho ten)/), lop = f(/^lop/), mk = f(/(mat khau|password|^mk$)/);
+    if (ma >= 0 && ten >= 0) { idx = { ma, ten, lop, mk }; start = i + 1; break; }
+  }
+  const out = [], bad = [];
+  rows.slice(start).forEach((r, k) => {
+    const ma = (r[idx.ma] || '').trim(), ten = (r[idx.ten] || '').trim();
+    if (!ma && !ten) return;
+    if (!ma || !ten) { bad.push(start + k + 1); return; }
+    out.push([ma, ten, idx.lop >= 0 ? (r[idx.lop] || '') : '', idx.mk >= 0 ? (r[idx.mk] || '') : '']);
+  });
+  return { out, bad };
+}
+async function accFile(input) {
+  const file = input.files && input.files[0]; const msg = document.getElementById('acFileMsg'); if (!file) return;
+  msg.innerHTML = '<span class="muted">Đang đọc file…</span>';
+  try {
+    const { out, bad } = accRowsFromSheet(await readSheetFile(file));
+    if (!out.length) { msg.innerHTML = '<span style="color:var(--danger)">Không đọc được học viên nào. Hãy kiểm tra file có cột Mã học viên và Họ và tên.</span>'; return; }
+    document.getElementById('acList').value = out.map(r => r.join('\t')).join('\n');
+    const lops = [...new Set(out.map(r => r[2]).filter(Boolean))];
+    msg.innerHTML = `<span style="color:var(--ok)">Đã đọc <b>${out.length}</b> học viên từ file <b>${esc(file.name)}</b>${lops.length ? ' (lớp ' + esc(lops.join(', ')) + ')' : ''}.</span>${bad.length ? ` <span style="color:var(--danger)">Bỏ qua dòng ${bad.join(', ')} vì thiếu mã hoặc họ tên.</span>` : ''} Kiểm tra danh sách bên dưới rồi bấm <b>Lưu danh sách</b>.`;
+  } catch (e) { msg.innerHTML = `<span style="color:var(--danger)">${esc(e.message)}</span>`; }
+  finally { input.value = ''; }
+}
+function accTemplate() {
+  const lop = (CONFIG.LOP[0] || { ma: '10A1' }).ma;
+  downloadXlsx('MauDanhSachHocVien.xlsx', [['Mã học viên', 'Họ và tên', 'Lớp', 'Mật khẩu'], ['HV001', 'Nguyễn Văn An', lop, ''], ['HV002', 'Trần Thị Bình', lop, 'abc123']], [14, 28, 10, 14]);
+}
+async function qbFile(input) {
+  const file = input.files && input.files[0]; if (!file) return;
+  const msg = document.getElementById('qbImportMsg'); msg.innerHTML = '<span class="muted">Đang đọc file…</span>';
+  try {
+    const rows = await readSheetFile(file); const cur = qbCur();
+    let lines;
+    if (cur[2] === 'likert') lines = rows.map(r => r.find(c => c && !/^\d+$/.test(c)) || '').filter(t => t && !/^(noi dung|cau hoi|cau)$/.test(normH(t)));
+    else lines = rows.filter(r => r.length >= 6).map(r => r.slice(0, 7).join('\t'));
+    if (!lines.length) { msg.innerHTML = `<span style="color:var(--danger)">Không đọc được câu nào. ${cur[2] === 'likert' ? 'Mỗi dòng của file là một câu.' : 'File cần 7 cột: Câu hỏi | A | B | C | D | Đáp án | Giải thích.'}</span>`; return; }
+    document.getElementById('qbImport').value = lines.join('\n');
+    msg.innerHTML = `<span style="color:var(--ok)">Đã đọc ${lines.length} dòng từ file <b>${esc(file.name)}</b>.</span> Bấm <b>Thay thế toàn bộ</b> hoặc <b>Thêm vào cuối</b>.`;
+  } catch (e) { msg.innerHTML = `<span style="color:var(--danger)">${esc(e.message)}</span>`; }
+  finally { input.value = ''; }
+}
+function qbTemplate() {
+  const cur = qbCur();
+  if (cur[2] === 'likert') downloadXlsx('MauKhaoSat.xlsx', [['Nội dung câu hỏi'], ['Tôi thấy các bài học Sinh học tế bào có ích cho cuộc sống của tôi.'], ['Tôi mong đến giờ học Sinh học.']], [80]);
+  else downloadXlsx('MauCauHoiTracNghiem.xlsx', [['Câu hỏi', 'A', 'B', 'C', 'D', 'Đáp án', 'Giải thích'], ['Bào quan tổng hợp protein là', 'Ribosome', 'Lysosome', 'Không bào', 'Trung thể', 'A', 'Ribosome lắp ráp amino acid thành protein.']], [50, 18, 18, 18, 18, 8, 40]);
+}
+
+
+/* ---------- Giáo viên xem như học viên ---------- */
+function enterPreview(target) {
+  if (PREVIEW) return;
+  DB_REAL = DB; DB = {}; TYPES.forEach(t => DB[t] = []);
+  const tn = CONFIG.LOP.find(l => l.nhom === 'TN') || CONFIG.LOP[0] || { ma: '' };
+  ME = { MaHV: 'GV-XEMTRUOC', HoTen: (TEACHER.ten || 'Giáo viên') + ' (xem trước)', Lop: tn.ma, Nhom: 'TN', token: 'preview' };
+  PREVIEW = true;
+  location.hash = target || '#';
+  route();
+}
+function exitPreview(silent) {
+  if (!PREVIEW) return;
+  PREVIEW = false; DB = DB_REAL || DB; DB_REAL = null;
+  ME = store.get('lhs_me', null); if (ME && !ME.token) ME = null; if (ME) ME.Nhom = nhomOf(ME.Lop);
+  if (!silent) go('#gv/' + (TEACHER.tab || 'tongquan'));
 }
 
 /* ---------- Chú thích khi rê chuột ---------- */
